@@ -23,8 +23,10 @@ def create_app(test_config: dict | None = None) -> Flask:
     if test_config:
         app.config.update(test_config)
 
+    from .credit_routes import credit_api
     from .routes import api, register_route_error_handlers
     app.register_blueprint(api)
+    app.register_blueprint(credit_api)
     register_route_error_handlers(app)
 
     @app.errorhandler(Exception)
