@@ -1,0 +1,137 @@
+{
+  "source": "Phase 9.1 credit_scored.csv export (held_out_test rows only)",
+  "population": "held_out_test",
+  "model": {
+    "name": "Credit Risk XGBoost Classifier",
+    "version": "1.0.0",
+    "decision_threshold": 0.45
+  },
+  "export_rows": 32411,
+  "in_sample_rows_excluded": 25928,
+  "applications": 6483,
+  "observed_defaults": 1418,
+  "observed_default_rate": 0.2187258985037791,
+  "mean_predicted_default_probability": 0.21944623374466987,
+  "tier_distribution": [
+    {
+      "tier": "Tier 1 (Prime)",
+      "lower_bound": 0.0,
+      "upper_bound": 0.15,
+      "applications": 4530,
+      "observed_defaults": 196,
+      "observed_default_rate": 0.04326710816777042,
+      "mean_predicted_default_probability": 0.050042561966996746
+    },
+    {
+      "tier": "Tier 2 (Moderate)",
+      "lower_bound": 0.15,
+      "upper_bound": 0.45,
+      "applications": 874,
+      "observed_defaults": 191,
+      "observed_default_rate": 0.21853546910755148,
+      "mean_predicted_default_probability": 0.22917095302242538
+    },
+    {
+      "tier": "Tier 3 (High Default Risk)",
+      "lower_bound": 0.45,
+      "upper_bound": 1.0,
+      "applications": 1079,
+      "observed_defaults": 1031,
+      "observed_default_rate": 0.9555143651529193,
+      "mean_predicted_default_probability": 0.922781941348099
+    }
+  ],
+  "score_bands": [
+    {
+      "lower_bound": 0.0,
+      "upper_bound": 0.1,
+      "applications": 3905,
+      "observed_defaults": 122,
+      "observed_default_rate": 0.031241997439180536,
+      "mean_predicted_default_probability": 0.038728252672162664
+    },
+    {
+      "lower_bound": 0.1,
+      "upper_bound": 0.2,
+      "applications": 1033,
+      "observed_defaults": 144,
+      "observed_default_rate": 0.1393998063891578,
+      "mean_predicted_default_probability": 0.14117891124327203
+    },
+    {
+      "lower_bound": 0.2,
+      "upper_bound": 0.3,
+      "applications": 324,
+      "observed_defaults": 74,
+      "observed_default_rate": 0.22839506172839505,
+      "mean_predicted_default_probability": 0.23832402185123475
+    },
+    {
+      "lower_bound": 0.3,
+      "upper_bound": 0.4,
+      "applications": 105,
+      "observed_defaults": 29,
+      "observed_default_rate": 0.2761904761904762,
+      "mean_predicted_default_probability": 0.35232553737047606
+    },
+    {
+      "lower_bound": 0.4,
+      "upper_bound": 0.5,
+      "applications": 60,
+      "observed_defaults": 25,
+      "observed_default_rate": 0.4166666666666667,
+      "mean_predicted_default_probability": 0.4437518775433334
+    },
+    {
+      "lower_bound": 0.5,
+      "upper_bound": 0.6,
+      "applications": 24,
+      "observed_defaults": 12,
+      "observed_default_rate": 0.5,
+      "mean_predicted_default_probability": 0.5415015369666667
+    },
+    {
+      "lower_bound": 0.6,
+      "upper_bound": 0.7,
+      "applications": 19,
+      "observed_defaults": 10,
+      "observed_default_rate": 0.5263157894736842,
+      "mean_predicted_default_probability": 0.6362257066526315
+    },
+    {
+      "lower_bound": 0.7,
+      "upper_bound": 0.8,
+      "applications": 53,
+      "observed_defaults": 48,
+      "observed_default_rate": 0.9056603773584906,
+      "mean_predicted_default_probability": 0.7633855826415097
+    },
+    {
+      "lower_bound": 0.8,
+      "upper_bound": 0.9,
+      "applications": 122,
+      "observed_defaults": 116,
+      "observed_default_rate": 0.9508196721311475,
+      "mean_predicted_default_probability": 0.8538766410508201
+    },
+    {
+      "lower_bound": 0.9,
+      "upper_bound": 1.0,
+      "applications": 838,
+      "observed_defaults": 838,
+      "observed_default_rate": 1.0,
+      "mean_predicted_default_probability": 0.9726077599158711
+    }
+  ],
+  "confusion_matrix": {
+    "TP": 1031,
+    "FP": 48,
+    "FN": 387,
+    "TN": 5017
+  },
+  "checks": {
+    "predicted_class_matches_threshold": true,
+    "risk_tier_matches_rules": true,
+    "confusion_matches_model_metadata": true
+  }
+}

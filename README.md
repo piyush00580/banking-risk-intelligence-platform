@@ -34,7 +34,7 @@ An integrated financial risk analytics platform combining credit risk prediction
 
 ## Status
 
-Phase 9.2 - React frontend foundation implemented; detailed analytics and live database integration pending
+Phase 9.3 - Credit Risk Intelligence Workspace implemented; live PostgreSQL validation of the portfolio views pending
 
 ## Implementation Progress
 
@@ -281,6 +281,30 @@ Phase 9.2 - React frontend foundation implemented; detailed analytics and live d
   - The credit benchmark and fraud benchmark remain independent; do not join them or combine their scores. See `docs/powerbi/POWER_BI_DATA_GUIDE.md` for connection steps, exports, report suggestions, and caveats.
   - **Phase 9.2 - React Frontend Foundation and Design System**: Added a standalone React 18, TypeScript, and Vite application under `dashboard/`. The responsive shell provides Overview, Credit Intelligence, Fraud Intelligence, Model Intelligence, and Portfolio Analytics navigation; the latter four detailed workspaces are explicitly marked in development. The Overview reads live service health from the Phase 8 `GET /api/health` endpoint and separately reads an aggregate JSON snapshot generated from Phase 9.1 exports by `dashboard/scripts/build_overview_snapshot.py`. It displays only the original held-out credit partition (6,483 applications; 1,418 observed defaults; 21.87% observed default rate; 21.94% mean estimated default probability) and the independent fraud held-out metrics at threshold 0.35 (56,746 transactions; 95 frauds; TP=71, FP=2, TN=56,649, FN=24; precision=97.26%, recall=74.74%, F1=84.52%, PR-AUC=82.97%, ROC-AUC=97.25%). This is benchmark data, not live portfolio activity; no underlying customer rows are displayed. The dashboard does not call scoring endpoints or combine the credit and fraud benchmarks.
   - Start the Flask API from the repository root with `python -m src.api.app`, then run the frontend with `cd dashboard; npm install; npm run dev`. The Vite development proxy forwards `/api` requests to `http://127.0.0.1:5000`; set `VITE_API_BASE_URL` when using a separately hosted API. Refresh the aggregate snapshot after regenerating Phase 9.1 exports with `python scripts/build_overview_snapshot.py` from `dashboard/`. Frontend verification: `npm run build` passes; `npm test` passes all three overview, API-offline fallback, and navigation checks. Detailed analytical dashboard workspaces and live database integration remain future work.
+  - **Phase 9.3 - Credit Risk Intelligence Workspace**: The Credit Intelligence navigation item now opens a working workspace. Fraud, Model Intelligence and Portfolio Analytics remain placeholders, and fraud code is unchanged. The page keeps three credit populations separate and labels each one: live scoring through the model API, the 6,483-row held-out test split of the 32,411-row cleaned Phase 9.1 export, and the PostgreSQL loans table (observed outcomes only). They are never joined or blended.
+    - **Applicant assessment** calls the unchanged `POST /api/credit-risk/score` with exactly the 11 contract fields. Dropdowns offer only the categories learned by the fitted encoder. `loan_percent_income` is pre-filled as an editable suggestion (`loan_amnt / person_income`, 2 dp); manual entry is required when income is blank or zero. Blank employment length or interest rate is sent as `null` for the fitted imputers. The score, tier, class and threshold are displayed exactly as the API returns them. Threshold 0.45 and the tiers (Tier 1 < 0.15 ≤ Tier 2 < 0.45 ≤ Tier 3) are unchanged.
+    - **New read-only GET endpoints**:
+      - `/api/credit-risk/model` reads model metadata without loading the artifact.
+      - `/api/credit-risk/portfolio/summary`, `/by-grade`, `/by-intent` and `/segments` read only the four aggregated `vw_credit_*` views in `sql/powerbi_views.sql`. `vw_credit_loan_details` and customer identifiers are not exposed.
+      - Database access (`src/api/database.py`) uses a fixed allowlist and a read-only session with `default_transaction_read_only=on`, a 5 s `statement_timeout` and one connection per request. NUMERIC values are converted from `Decimal`, and NULL groups pass through as `null`.
+      - An unconfigured or unreachable database returns `503 DATABASE_UNAVAILABLE` without leaking details.
+    - **Held-out snapshot**: `dashboard/scripts/build_credit_snapshot.py` aggregates `held_out_test` rows from `credit_scored.csv` into `dashboard/public/data/credit_heldout.json` (tier distribution, 0.1-wide score bands, confusion counts). It aborts without writing if any of these disagree: threshold, exported classes, tier labels, or the metadata confusion matrix (TP=1031, FP=48, FN=387, TN=5017). Until the file exists, the workspace shows an unavailable state, never substitute values.
+    - **Local verification** (from the repository root):
+      ```powershell
+      # Apply and check the views (requires the local postgres password)
+      $env:PGPASSWORD = "<your password>"
+      & "C:\Program Files\PostgreSQL\18\bin\psql.exe" -U postgres -d banking_risk_intelligence -f sql/powerbi_views.sql
+      & "C:\Program Files\PostgreSQL\18\bin\psql.exe" -U postgres -d banking_risk_intelligence -c "SELECT * FROM vw_credit_portfolio_summary;"
+      # Regenerate the held-out snapshot from the Phase 9.1 export
+      cd dashboard; python scripts/build_credit_snapshot.py; cd ..
+      # Backend and frontend tests
+      python -m unittest discover -s tests -v
+      cd dashboard; npm test; npm run build; cd ..
+      # Run the API (same shell, so PGPASSWORD is visible) and the dashboard
+      python -m src.api.app
+      cd dashboard; npm run dev
+      ```
+      The API reads `PGHOST`, `PGPORT`, `PGDATABASE` and `PGUSER` (defaults `localhost`, `5432`, `banking_risk_intelligence`, `postgres`) and requires `PGPASSWORD`.
 
 ## Database Execution
 
