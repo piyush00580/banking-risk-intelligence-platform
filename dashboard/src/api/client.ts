@@ -1,5 +1,6 @@
 import type {
   CreditApplicant, CreditHeldoutSnapshot, CreditModelInfo, CreditPortfolio, CreditScore, DataSource,
+  FraudHeldoutSnapshot, FraudModelInfo, FraudScore, FraudTransaction,
   GradeRow, Health, IntentRow, PortfolioSummary, SegmentRow, Snapshot,
 } from '../types'
 
@@ -74,5 +75,29 @@ export async function getCreditHeldoutSnapshot(): Promise<CreditHeldoutSnapshot>
   const valid = snapshot && snapshot.population === 'held_out_test' && Array.isArray(snapshot.tier_distribution)
     && Array.isArray(snapshot.score_bands) && typeof snapshot.applications === 'number' && snapshot.confusion_matrix
   if (!valid) throw new ApiError('The held-out credit snapshot file is not in the expected format', undefined, 'SNAPSHOT_INVALID')
+  return snapshot
+}
+
+/* Phase 9.4 fraud workspace */
+export const getFraudModel = () => unwrap<FraudModelInfo>(`${base}/api/fraud-risk/model`)
+
+/** Scores one transaction through the unchanged Phase 8 endpoint; the payload must contain exactly the 30 raw features. */
+export const scoreFraud = (transaction: FraudTransaction) => unwrap<FraudScore>(`${base}/api/fraud-risk/score`, {
+  method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(transaction),
+}, 20000)
+
+/** Static aggregate built by dashboard/scripts/build_fraud_snapshot.py from the Phase 9.1 held-out export. */
+export async function getFraudHeldoutSnapshot(): Promise<FraudHeldoutSnapshot> {
+  let snapshot: FraudHeldoutSnapshot
+  try {
+    snapshot = await json<FraudHeldoutSnapshot>('/data/fraud_heldout.json')
+  } catch (error) {
+    throw new ApiError('The held-out fraud snapshot has not been generated', error instanceof ApiError ? error.status : undefined, 'SNAPSHOT_MISSING')
+  }
+  const valid = snapshot && snapshot.population === 'held_out_test' && typeof snapshot.transactions === 'number'
+    && snapshot.confusion_matrix && snapshot.metrics && Array.isArray(snapshot.risk_bands) && snapshot.risk_bands.length === 4
+    && Array.isArray(snapshot.score_distribution) && snapshot.curves && Array.isArray(snapshot.curves.roc)
+    && snapshot.amount_analysis && Array.isArray(snapshot.amount_analysis.bins) && Array.isArray(snapshot.feature_reference)
+  if (!valid) throw new ApiError('The held-out fraud snapshot file is not in the expected format', undefined, 'SNAPSHOT_INVALID')
   return snapshot
 }

@@ -34,7 +34,7 @@ An integrated financial risk analytics platform combining credit risk prediction
 
 ## Status
 
-Phase 9.3 - Credit Risk Intelligence Workspace implemented; live PostgreSQL validation of the portfolio views pending
+Phase 9.4 - Fraud Intelligence Workspace implemented (Phase 9.3 Credit Intelligence complete; live PostgreSQL validation of the credit portfolio views pending)
 
 ## Implementation Progress
 
@@ -305,6 +305,48 @@ Phase 9.3 - Credit Risk Intelligence Workspace implemented; live PostgreSQL vali
       cd dashboard; npm run dev
       ```
       The API reads `PGHOST`, `PGPORT`, `PGDATABASE` and `PGUSER` (defaults `localhost`, `5432`, `banking_risk_intelligence`, `postgres`) and requires `PGPASSWORD`.
+  - **Phase 9.4 - Fraud Intelligence Workspace**: The Fraud Intelligence navigation item now opens a working workspace. The fraud model, feature engineering, threshold, risk bands and `POST /api/fraud-risk/score` contract are unchanged, and nothing was retrained or recalibrated. Credit and fraud data are never combined. The page keeps three things separate and labels each one:
+    1. **Held-out evaluation**: historical benchmark transactions with known labels, summarised in a static snapshot.
+    2. **Individual scoring**: the live API scores what the user enters; no outcome is known and nothing is stored.
+    3. **Live operational monitoring**: *not implemented*. The PostgreSQL `transactions` and `fraud_alerts` tables have no V1–V28 columns and no loader, so they cannot feed this model and are not used.
+    - **Model rules**: decision threshold 0.35 (selected on the validation partition). Score bands: Low < 0.10 ≤ Moderate < 0.35 ≤ High < 0.75 ≤ Very High. Bands group model scores; they are not confirmed outcomes or calibrated financial-loss probabilities.
+    - **Sections**, in page order:
+      1. KPI overview: test transactions, prevalence, precision, recall, F1, PR-AUC, ROC-AUC and threshold.
+      2. Model performance: labelled confusion matrix, class balance, ROC (with a 0–1% FPR zoom) and precision–recall curves with the 0.35 operating point, and score distribution by observed class.
+      3. Risk category distribution, with observed-label counts per band.
+      4. Transaction amount analytics: per-class summary statistics and log-spaced amount ranges.
+      5. Model explainability: global mean |SHAP|, signed contributions by class, interpretation notes and provenance.
+      6. Individual transaction assessment: 30 strictly validated inputs, a paste helper, held-out 1st–99th percentile hints, and the API's score, class, band and threshold shown exactly as returned.
+    - **Held-out verification**: verified against the Phase 9.1 export and both metadata files, the held-out figures are:
+      - 56,746 test transactions, 95 fraud;
+      - TP=71, FP=2, FN=24, TN=56,649;
+      - precision 97.26%, recall 74.74%, F1 84.52%, PR-AUC 82.97%, ROC-AUC 97.25%;
+      - band counts Low 56,664, Moderate 9, High 3, Very High 70.
+    - **New endpoint**: `GET /api/fraud-risk/model` (read-only) summarises `models/fraud_detection_metadata.json` without loading the artifact: threshold, band definitions, the 30-field input order and field guidance. Missing or inconsistent metadata returns `503 MODEL_NOT_READY`. No database endpoints were added.
+    - **Snapshot**: `dashboard/scripts/build_fraud_snapshot.py` writes aggregates only (no `dataset_row_id`) to `dashboard/public/data/fraud_heldout.json`. It aborts without writing if any of these fail:
+      - the threshold, `predicted_class` or `risk_category` disagree with the established rules;
+      - the recomputed confusion counts or metrics differ from the Phase 9.1 KPIs;
+      - the ROC and PR points do not reproduce the AUC values;
+      - the packaged model does not reproduce the exported scores;
+      - the SHAP values fail the additivity check.
+    - **Explainability**: SHAP values come from XGBoost's native TreeSHAP (`pred_contribs`) on the packaged model over all held-out rows. The top five features (V4, V14, V10, V12, V12_V11_interaction) match the Phase 6.6 notebook's 1,000-row sample.
+      - SHAP values are model-margin (log-odds) contributions, not percentage points of probability, and not causal.
+      - V1–V28 are anonymized PCA components with no business meaning attached.
+      - The scoring API returns no per-transaction explanation, so individual assessments show only the score and band.
+    - **Other limitations**:
+      - `Time` is elapsed seconds, not a timestamp.
+      - The amount unit (EUR) is as documented for the source benchmark.
+      - Per-band rates outside Low rest on very few transactions.
+      - The ROC path is simplified to 0.002 resolution for plotting; the AUC is computed on the full curve.
+      - The existing API `score_interpretation` text calls the score an "estimated probability"; the page adds an explicit not-calibrated caveat.
+    - **Local verification** (from the repository root):
+      ```powershell
+      cd dashboard; python scripts/build_fraud_snapshot.py; cd ..   # requires the Phase 9.1 fraud export and packaged model
+      python -m unittest discover -s tests -v
+      cd dashboard; npm test; npm run build; cd ..
+      python -m src.api.app                                        # terminal 1
+      cd dashboard; npm run dev                                    # terminal 2 -> Fraud Intelligence
+      ```
 
 ## Database Execution
 
