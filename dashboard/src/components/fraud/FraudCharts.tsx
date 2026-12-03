@@ -1,4 +1,4 @@
-import { useMemo, useState, type MouseEvent } from 'react'
+import { useState, type MouseEvent } from 'react'
 import { formatInteger, formatPercent } from '../../lib/format'
 
 type Point = { x: number; y: number }
@@ -22,8 +22,10 @@ export function CurveChart({ id, points, xLabel, yLabel, operating, baseline, de
   const xMax = zooms[zoom].xMax
   const sx = (x: number) => L + (x / xMax) * pw
   const sy = (y: number) => T + (1 - y) * ph
-  const sorted = useMemo(() => [...points].sort((a, b) => a.x - b.x || a.y - b.y), [points])
-  const path = sorted.map((p, i) => `${i ? 'L' : 'M'}${sx(p.x).toFixed(2)},${sy(p.y).toFixed(2)}`).join('')
+  // Points are drawn in the order supplied by the verified snapshot (ROC vertices from roc_curve,
+  // PR points by ascending recall). They are never re-sorted: points can share an x value, and
+  // reordering them would change the curve's path.
+  const path = points.map((p, i) => `${i ? 'L' : 'M'}${sx(p.x).toFixed(2)},${sy(p.y).toFixed(2)}`).join('')
   const ticks = [0, 0.25, 0.5, 0.75, 1]
   const xFmt = (v: number) => xMax < 1 ? `${(v * 100).toFixed(v * 100 < 1 ? 2 : 1)}%` : `${Math.round(v * 100)}%`
 
@@ -31,8 +33,8 @@ export function CurveChart({ id, points, xLabel, yLabel, operating, baseline, de
     const box = event.currentTarget.getBoundingClientRect()
     const x = ((event.clientX - box.left) / box.width * W - L) / pw * xMax
     if (x < 0 || x > xMax) { setHover(null); return }
-    let best = sorted[0]
-    for (const p of sorted) if (Math.abs(p.x - x) < Math.abs(best.x - x)) best = p
+    let best = points[0]
+    for (const p of points) if (Math.abs(p.x - x) < Math.abs(best.x - x)) best = p
     setHover(best)
   }
 

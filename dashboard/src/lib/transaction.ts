@@ -35,6 +35,12 @@ export function buildTransaction(form: TransactionForm): { transaction: FraudTra
   return Object.keys(errors).length ? { transaction: null, errors } : { transaction, errors }
 }
 
+/** Paste-time check that Time and Amount are not negative; V1–V28 may be negative. */
+function negativeField(valueOf: (field: FraudField) => number): string | null {
+  const fields = (['Time', 'Amount'] as const).filter(f => valueOf(f) < 0)
+  return fields.length ? fields.map(f => `${f} must be 0 or greater (pasted value ${valueOf(f)}).`).join(' ') : null
+}
+
 /**
  * Parses a pasted transaction: either 30 numbers in API order (comma, tab, semicolon or
  * whitespace separated), or a JSON object with exactly the 30 feature keys. The target
@@ -57,6 +63,8 @@ export function parsePastedTransaction(text: string): { form: TransactionForm | 
     const record = parsed as Record<string, unknown>
     const bad = FRAUD_FIELDS.filter(f => typeof record[f] !== 'number' || !Number.isFinite(record[f] as number))
     if (bad.length) return { form: null, error: `Non-numeric values for ${bad.join(', ')}.` }
+    const negative = negativeField(f => record[f] as number)
+    if (negative) return { form: null, error: negative }
     return { form: Object.fromEntries(FRAUD_FIELDS.map(f => [f, String(record[f])])), error: null }
   }
   const tokens = trimmed.split(/[\s,;]+/).filter(Boolean)
@@ -65,6 +73,8 @@ export function parsePastedTransaction(text: string): { form: TransactionForm | 
   }
   const invalid = tokens.map((t, i) => parseStrictNumber(t) === null ? FRAUD_FIELDS[i] : null).filter(Boolean)
   if (invalid.length) return { form: null, error: `Non-numeric values for ${invalid.join(', ')}.` }
+  const negative = negativeField(f => parseStrictNumber(tokens[FRAUD_FIELDS.indexOf(f)]) as number)
+  if (negative) return { form: null, error: negative }
   return { form: Object.fromEntries(FRAUD_FIELDS.map((f, i) => [f, tokens[i]])), error: null }
 }
 

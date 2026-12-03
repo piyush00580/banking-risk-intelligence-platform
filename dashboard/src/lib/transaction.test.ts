@@ -48,6 +48,32 @@ describe('fraud transaction form logic', () => {
     expect(parsePastedTransaction('   ').error).toMatch(/Paste/)
   })
 
+  it('rejects negative Time or Amount at paste time in both formats, but accepts negative PCA values', () => {
+    const values = FRAUD_FIELDS.map((f, i) => f === 'Time' ? '406' : f === 'Amount' ? '12.5' : String(-(i + 0.5)))
+    const withValue = (field: string, value: string) => values.map((v, i) => FRAUD_FIELDS[i] === field ? value : v)
+    const asObject = (list: string[]) => JSON.stringify(Object.fromEntries(FRAUD_FIELDS.map((f, i) => [f, Number(list[i])])))
+
+    for (const [text, kind] of [[withValue('Time', '-1').join(','), 'delimited'], [asObject(withValue('Time', '-1')), 'JSON']] as const) {
+      const result = parsePastedTransaction(text)
+      expect(result.form, kind).toBeNull()
+      expect(result.error, kind).toMatch(/^Time must be 0 or greater/)
+    }
+    for (const [text, kind] of [[withValue('Amount', '-0.01').join('\t'), 'delimited'], [asObject(withValue('Amount', '-0.01')), 'JSON']] as const) {
+      const result = parsePastedTransaction(text)
+      expect(result.form, kind).toBeNull()
+      expect(result.error, kind).toMatch(/^Amount must be 0 or greater/)
+      expect(result.error, kind).not.toMatch(/Time/)
+    }
+    for (const text of [values.join(', '), asObject(values)]) {
+      const result = parsePastedTransaction(text)
+      expect(result.error).toBeNull()
+      expect(Number(result.form!.V1)).toBe(-1.5)
+      expect(Number(result.form!.V28)).toBe(-28.5)
+    }
+    // Submission validation remains a second layer for values typed or edited after pasting.
+    expect(buildTransaction({ ...parsePastedTransaction(values.join(',')).form!, Time: '-3' }).errors).toEqual({ Time: 'Must be 0 or greater' })
+  })
+
   it('flags values outside the held-out reference range without blocking them', () => {
     const ref = { p01: -2, p99: 2 }
     expect(outsideReference('2.5', ref)).toBe(true)
