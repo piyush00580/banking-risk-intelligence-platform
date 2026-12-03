@@ -14,7 +14,13 @@ describe('dashboard foundation', () => {
     expect(container.querySelector('.grade-row')).toHaveAttribute('title', expect.stringContaining('2,143 held-out applications'));
     expect(screen.getByText('71')).toBeInTheDocument(); expect(screen.getByText('PHASE 9.1 EXPORTS')).toBeInTheDocument()
   })
-  it('labels unfinished sections clearly', () => { render(<App/>); fireEvent.click(screen.getByRole('button', { name: /Fraud Intelligence/ })); expect(screen.getByText('This workspace is in development')).toBeInTheDocument() })
+  it('labels unfinished sections clearly', () => { render(<App/>); fireEvent.click(screen.getByRole('button', { name: /Model Intelligence/ })); expect(screen.getByText('This workspace is in development')).toBeInTheDocument() })
+  it('opens the Fraud Intelligence workspace from navigation', () => {
+    vi.stubGlobal('fetch', vi.fn(() => new Promise(() => {})) as unknown as typeof fetch)
+    render(<App/>); fireEvent.click(screen.getByRole('button', { name: /Fraud Intelligence/ }))
+    expect(screen.getByRole('heading', { name: 'Fraud Intelligence' })).toBeInTheDocument()
+    expect(screen.queryByText('This workspace is in development')).not.toBeInTheDocument()
+  })
   it('opens the Credit Intelligence workspace from navigation', () => {
     vi.stubGlobal('fetch', vi.fn(() => new Promise(() => {})) as unknown as typeof fetch)
     render(<App/>); fireEvent.click(screen.getByRole('button', { name: /Credit Intelligence/ }))

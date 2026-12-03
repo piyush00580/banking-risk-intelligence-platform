@@ -18,15 +18,18 @@ def create_app(test_config: dict | None = None) -> Flask:
         CREDIT_ARTIFACT_PATH=str(PROJECT_ROOT / "models" / "credit_risk_xgb.joblib"),
         CREDIT_METADATA_PATH=str(PROJECT_ROOT / "models" / "credit_risk_metadata.json"),
         FRAUD_ARTIFACT_PATH=str(PROJECT_ROOT / "models" / "fraud_detection_xgb.joblib"),
+        FRAUD_METADATA_PATH=str(PROJECT_ROOT / "models" / "fraud_detection_metadata.json"),
     )
     app.json.sort_keys = False
     if test_config:
         app.config.update(test_config)
 
     from .credit_routes import credit_api
+    from .fraud_routes import fraud_api
     from .routes import api, register_route_error_handlers
     app.register_blueprint(api)
     app.register_blueprint(credit_api)
+    app.register_blueprint(fraud_api)
     register_route_error_handlers(app)
 
     @app.errorhandler(Exception)
