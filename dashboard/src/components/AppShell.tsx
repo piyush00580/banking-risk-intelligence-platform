@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react'
 
 const links = [
-  ['Overview', 'overview', '◫'], ['Credit Intelligence', 'credit', '◈'], ['Fraud Intelligence', 'fraud', '⌁'],
+  ['Overview', 'overview', '◫'], ['Integrated Risk', 'integrated', '◎'], ['Credit Intelligence', 'credit', '◈'], ['Fraud Intelligence', 'fraud', '⌁'],
   ['Model Intelligence', 'models', '⌘'], ['Portfolio Analytics', 'portfolio', '▥'],
 ] as const
 export default function AppShell({ page, onNavigate, children }: { page: string; onNavigate: (page: string) => void; children: ReactNode }) {

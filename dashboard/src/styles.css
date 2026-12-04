@@ -983,3 +983,97 @@ h1,h2,h3,p{margin-top:0}
   .pca-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .provenance-list div{grid-template-columns:1fr;gap:2px}
 }
+
+/* Phase 9.5 Integrated Risk Intelligence workspace: extends the existing tokens only.
+   Domain identity: credit = forest green, fraud = copper (used as a thin edge marker only). */
+.integrated-workspace{--domain-credit:var(--green);--domain-fraud:var(--copper)}
+.domain-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;align-items:start}
+.domain-panel{border-top:3px solid var(--line)}
+.domain-credit,.domain-credit-edge{border-top:3px solid var(--domain-credit,#215b43)}
+.domain-fraud,.domain-fraud-edge{border-top:3px solid var(--domain-fraud,#b47551)}
+.domain-panel .panel-heading{gap:12px}
+.domain-panel .ghost-button{white-space:nowrap}
+.domain-panel .empty-state{margin-bottom:12px}
+.domain-kpi-group{margin-bottom:14px}
+.domain-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(112px,1fr));gap:6px;margin:0}
+.domain-kpis div{background:#f7f9f6;border-radius:7px;padding:9px 10px;min-width:0}
+.domain-kpis dt{font-size:8px;letter-spacing:.06em;text-transform:uppercase;color:#8b968c;font-weight:700}
+.domain-kpis dd{margin:5px 0 0;font:700 17px system-ui,sans-serif;color:#27322a;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.domain-kpis small{display:block;font-size:9px;color:#9aa29b;margin-top:2px}
+.domain-source{display:flex;gap:7px;align-items:baseline;font-size:9px;line-height:1.45;color:#7e8781;margin:6px 0 0}
+.domain-source span{flex:none;font-size:7px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#a1a9a3}
+.domain-categories{list-style:none;padding:0;margin:0 0 14px;display:grid;gap:6px}
+.domain-categories li{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.domain-categories code,.dist-badge code,.flow-steps code,.flow-shared code,.comparison-table code{font:600 9px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:#f3f5f2;color:#4d5a51;padding:1px 5px;border-radius:4px}
+.rule-check{display:flex;align-items:flex-start;gap:9px;font-size:9px;line-height:1.5;color:#7e8781;margin:0;border-top:1px solid #f0f2ef;padding-top:10px}
+.rule-check .status-badge{flex:none}
+.rule-mismatch{color:#a14e44}
+/* Comparison */
+.comparison-scroll{overflow-x:auto}
+.comparison-table{width:100%;border-collapse:collapse;font-size:10px;line-height:1.5;min-width:560px}
+.comparison-table th,.comparison-table td{padding:9px 10px;border-top:1px solid #f1f3f0;text-align:left;vertical-align:top}
+.comparison-table thead th{border-top:0;font-size:9px;letter-spacing:.08em;text-transform:uppercase;font-weight:700}
+.comparison-table .col-credit{color:var(--domain-credit,#215b43);box-shadow:inset 0 -2px 0 var(--domain-credit,#215b43)}
+.comparison-table .col-fraud{color:#8f5434;box-shadow:inset 0 -2px 0 var(--domain-fraud,#b47551)}
+.comparison-table tbody th{width:170px;font-weight:600;color:#7e8781}
+.comparison-table td{color:#3f4b43;width:calc(50% - 85px)}
+/* Methodology flow */
+.flow{display:grid;gap:10px}
+.flow-lane{display:grid;grid-template-columns:120px minmax(0,1fr);gap:12px;align-items:stretch;border-radius:9px;padding:10px;background:#fafbf9;border-left:3px solid var(--line)}
+.lane-credit{border-left-color:var(--domain-credit,#215b43)}
+.lane-fraud{border-left-color:var(--domain-fraud,#b47551)}
+.lane-label{font-size:10px;font-weight:700;color:#3f4b43;align-self:center}
+.flow-steps{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;counter-reset:none}
+.flow-steps li{position:relative;background:#fff;border:1px solid var(--line);border-radius:7px;padding:9px 10px;min-width:0}
+.flow-steps li:not(:last-child)::after{content:'→';position:absolute;right:-9px;top:50%;transform:translateY(-50%);font-size:10px;color:#a1a9a3;background:#fafbf9;line-height:1}
+.flow-num{display:inline-grid;place-items:center;width:16px;height:16px;border-radius:50%;background:#edf4ef;color:var(--deep);font-size:8px;font-weight:700;margin-right:6px}
+.lane-fraud .flow-num{background:#faf1ec;color:#8f5434}
+.flow-steps b{font-size:10px;color:#27322a}
+.flow-steps p{font-size:9px;line-height:1.5;color:#7e8781;margin:5px 0 6px}
+.flow-steps code{display:inline-block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.flow-shared{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px;position:relative}
+.flow-shared div{border:1px dashed #d9dfd9;border-radius:7px;padding:10px 11px}
+.flow-shared b{font-size:10px;color:#27322a}
+.flow-shared p{font-size:9px;line-height:1.55;color:#7e8781;margin:5px 0 0}
+.not-implemented{font-size:9px;line-height:1.5;color:#7e8781;margin:12px 0 0;border-top:1px solid #f0f2ef;padding-top:10px}
+/* Distribution */
+.dist-chart{display:grid;gap:4px}
+.dist-row{display:grid;grid-template-columns:minmax(150px,auto) minmax(0,1fr) 92px;gap:12px;align-items:center;padding:8px 4px;border-top:1px solid #f1f3f0;border-radius:4px;cursor:help}
+.dist-row:hover,.dist-row:focus-visible{background:#fafbf9}
+.dist-badge{display:flex;flex-direction:column;align-items:flex-start;gap:4px}
+.dist-outcome{font-size:10px;color:#56625a;text-align:right;font-variant-numeric:tabular-nums}
+.domain-fraud-edge .share-bar{background:linear-gradient(90deg,#d3a27f,#b47551)}
+/* Notes, drill-through, provenance */
+.scoring-note{display:flex;gap:10px;align-items:center;font-size:10px;line-height:1.5;color:#7e8781;margin:12px 0 0;background:#fff;border:1px solid var(--line);border-radius:9px;padding:10px 13px}
+.scoring-note .source-tag{flex:none}
+.drill-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+.drill-card{background:#fff;border:1px solid var(--line);border-radius:9px;padding:15px 16px;display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+.drill-card b{font:700 13px system-ui,sans-serif;color:#27322a}
+.drill-card p{font-size:10px;line-height:1.5;color:#7e8781;margin:0 0 6px;flex:1}
+.drill-credit{border-top:3px solid var(--domain-credit,#215b43)}
+.drill-fraud{border-top:3px solid var(--domain-fraud,#b47551)}
+.drill-overview .primary-button{background:#fff;color:var(--deep);border:1px solid var(--line);box-shadow:none}
+.drill-overview .primary-button:hover{background:#f6f8f6}
+.prov-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px}
+.prov-col{border-radius:7px;padding:10px 12px;background:#fafbf9;border-left:3px solid var(--line)}
+.prov-credit{border-left-color:var(--domain-credit,#215b43)}
+.prov-fraud{border-left-color:var(--domain-fraud,#b47551)}
+.prov-col b{font-size:10px;color:#27322a}
+.prov-col p{font-size:9px;line-height:1.55;color:#56625a;margin:5px 0 0}
+.prov-col code{font:600 9px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.prov-list{margin:12px 0 0;padding-left:16px;display:grid;gap:6px;font-size:10px;line-height:1.55;color:#4d5a51}
+@media (max-width:1180px){
+  .flow-steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .flow-steps li:nth-child(2)::after{display:none}
+}
+@media (max-width:1050px){.domain-grid,.drill-grid{grid-template-columns:1fr}}
+@media (max-width:680px){
+  .domain-panel .panel-heading{flex-direction:column}
+  .flow-lane{grid-template-columns:1fr}
+  .flow-steps,.flow-shared,.prov-grid{grid-template-columns:1fr}
+  .flow-steps li::after{display:none}
+  .dist-row{grid-template-columns:1fr;gap:6px}
+  .dist-outcome{text-align:left}
+  .scoring-note{flex-direction:column;align-items:flex-start}
+  .rule-check{flex-direction:column}
+}

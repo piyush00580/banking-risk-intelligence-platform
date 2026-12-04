@@ -34,7 +34,7 @@ An integrated financial risk analytics platform combining credit risk prediction
 
 ## Status
 
-Phase 9.4 - Fraud Intelligence Workspace implemented (Phase 9.3 Credit Intelligence complete; live PostgreSQL validation of the credit portfolio views pending)
+Phase 9.5 - Integrated Risk Intelligence Workspace implemented (Phases 9.3 Credit and 9.4 Fraud Intelligence complete; live PostgreSQL validation of the credit portfolio views pending)
 
 ## Implementation Progress
 
@@ -346,6 +346,48 @@ Phase 9.4 - Fraud Intelligence Workspace implemented (Phase 9.3 Credit Intellige
       cd dashboard; npm test; npm run build; cd ..
       python -m src.api.app                                        # terminal 1
       cd dashboard; npm run dev                                    # terminal 2 -> Fraud Intelligence
+      ```
+  - **Phase 9.5 - Integrated Risk Intelligence Workspace**: The new **Integrated Risk** navigation item gives an executive view of the platform's two independent risk models. It is a presentation and navigation layer, not a new model. **No composite risk score is calculated**: credit and fraud scores, counts and rates are never added, averaged, weighted or compared as if they measured the same thing, and the two datasets are never joined.
+    - **Independent models**:
+
+      | | Credit default risk | Transaction fraud risk |
+      |---|---|---|
+      | Unit of analysis | One loan application (11 fields) | One card transaction (Time, V1–V28, Amount) |
+      | Pipeline | scikit-learn `Pipeline`: `ColumnTransformer` (imputation + scaling / one-hot encoding) → `XGBClassifier` | `FraudFeatureEngineer` (35 features) → `XGBClassifier` |
+      | Engine function | `score_credit_risk()` | `score_transaction_fraud()` |
+      | Threshold | 0.45 (F1, 5-fold CV on training partition) | 0.35 (F1 on validation partition) |
+      | Categories | Tier 1 < 0.15 ≤ Tier 2 < 0.45 ≤ Tier 3 | Low < 0.10 ≤ Moderate < 0.35 ≤ High < 0.75 ≤ Very High |
+      | Held-out population | 6,483 applications (of the 32,411-row export) | 56,746 transactions (of 283,726 cleaned rows) |
+
+    - **Sections**:
+      1. Executive overview: one panel per domain.
+         - Credit: applications, observed default rate, mean predicted risk and threshold from the snapshot; precision, recall, F1, ROC-AUC and PR-AUC from the model metadata.
+         - Fraud: transactions, prevalence, precision, recall, F1, PR-AUC and ROC-AUC from the fraud snapshot.
+         - Each panel lists its own categories, and every figure names its source and population.
+      2. Domain comparison: attributes side by side (objective, unit, model, preprocessing, population, threshold, categories), never scores.
+      3. Methodology: the two scoring pathways and the shared engine, API and dashboard layers.
+      4. Two separate risk-distribution charts on separate scales.
+      5. Separate held-out confusion matrices.
+      6. Drill-through to Credit Intelligence, Fraud Intelligence and Overview.
+      7. Provenance and limitations.
+    - **Data sources** (read-only; no new endpoints, backend code, database access or scoring calls):
+      - `dashboard/public/data/credit_heldout.json` and `dashboard/public/data/fraud_heldout.json`;
+      - the existing `GET /api/credit-risk/model` and `GET /api/fraud-risk/model`.
+    - **Rule cross-check**: the page checks each snapshot's threshold and category bounds against the live model metadata and shows one of three states:
+      - *Rules verified*: they match.
+      - *Rules mismatch*: an alert.
+      - *Not cross-checked*: the metadata API is down.
+    - **Unavailable sources**: each domain handles a missing source on its own. A missing snapshot or an offline API hides only the affected figures; no values are substituted.
+    - **Limitations**:
+      - Credit ROC-AUC, PR-AUC, precision, recall and F1 exist only in the model metadata, so they need the Flask API running.
+      - Architecture descriptions on the page are written from the inspected code, not generated at runtime.
+      - Live operational monitoring is not implemented.
+    - **Local verification** (from the repository root):
+      ```powershell
+      python -m unittest discover -s tests
+      cd dashboard; npm test; npm run build; cd ..
+      python -m src.api.app                                        # terminal 1
+      cd dashboard; npm run dev                                    # terminal 2 -> Integrated Risk
       ```
 
 ## Database Execution
