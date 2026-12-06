@@ -34,7 +34,7 @@ An integrated financial risk analytics platform combining credit risk prediction
 
 ## Status
 
-Phase 9.5 - Integrated Risk Intelligence Workspace implemented (Phases 9.3 Credit and 9.4 Fraud Intelligence complete; live PostgreSQL validation of the credit portfolio views pending)
+Phase 9.6 - Credit Risk Power BI dashboard assets and BRI Ledger visual identity prepared; the report itself still has to be built and validated in Power BI Desktop (not available in the build environment). Phases 9.3–9.5 React workspaces complete; live PostgreSQL validation of the credit portfolio views pending.
 
 ## Implementation Progress
 
@@ -388,6 +388,35 @@ Phase 9.5 - Integrated Risk Intelligence Workspace implemented (Phases 9.3 Credi
       cd dashboard; npm test; npm run build; cd ..
       python -m src.api.app                                        # terminal 1
       cd dashboard; npm run dev                                    # terminal 2 -> Integrated Risk
+      ```
+  - **Phase 9.6 - Credit Risk Power BI Dashboard**: import-ready assets for a four-page Power BI report, plus the platform's new visual identity. **No `.pbix` or `.pbip` file is included.** Power BI Desktop was not available where this phase was built, so the report pages, slicers and interactions have not been created or tested in Power BI. [`docs/powerbi/credit_risk/README.md`](docs/powerbi/credit_risk/README.md) gives the build steps.
+    - **Report design**:
+      1. Portfolio overview.
+      2. Credit risk analysis: eight default-rate small multiples.
+      3. Portfolio segmentation: risk tiers, with held-out and training default rates shown separately.
+      4. Held-out model performance: confusion matrix, metrics, score distribution and threshold trade-off.
+    - **Deliverables** in `docs/powerbi/credit_risk/`:
+      - Power Query M for 19 tables, with refresh-time integrity checks;
+      - 61 documented DAX measures plus validation queries (`dax/credit_measures.dax`);
+      - the `BRI_Ledger_theme.json` theme, validated against Microsoft's theme schema;
+      - the data model, a page specification and a validation checklist.
+    - **Data source**: the Phase 9.1 `credit_scored.csv` export and `models/credit_risk_metadata.json` only. No fraud data, no composite score, no retraining, and no change to thresholds, tiers, the engine, the API or the React app.
+    - **Held-out integrity**: every held-out aggregate base measure explicitly applies `REMOVEFILTERS` to `Credit Loans` and to each of its 14 connected dimensions, then selects the 6,483 `held_out_test` rows. Derived metrics only combine those measures. The two score-distribution measures keep only their own chart axis (`ISINSCOPE`), never slicer context. Tests derive the connected tables from the semantic model, so a new dimension that is missing from the isolation fails the build. DAX validation query 3 checks the figures under eight simulated filters. These checks are static; the DAX has not been executed in Power BI. `src/build_powerbi_credit_reference.py` recomputes the expected value of every measure from the export, and refuses to write output unless the held-out confusion matrix, precision, recall, F1, ROC-AUC and PR-AUC match the saved metadata (TP 1,031, FP 48, FN 387, TN 5,017; 95.55%, 72.71%, 82.58%, 94.09%, 89.55%).
+    - **Visual identity**: [`docs/design/VISUAL_IDENTITY.md`](docs/design/VISUAL_IDENTITY.md) and [`docs/design/design_tokens.json`](docs/design/design_tokens.json) define BRI Ledger:
+      - ivory paper, ink type and hairline rules;
+      - a Georgia / Segoe UI pairing in Power BI (Source Serif 4 / IBM Plex on the web);
+      - colour-blind-validated data palettes and risk colour semantics;
+      - table, chart and status conventions;
+      - the Phase 9.9 brief for replacing the React shell and sidebar.
+    - **Tests**: `tests/test_powerbi_credit_dashboard.py` (44 tests) covers:
+      - export reproducibility (byte-for-byte);
+      - band and tier rules, KPI calculations and null handling;
+      - held-out isolation, including explicit filter removal across all connected dimensions and a regression guard for new dimensions;
+      - consistency of the M, DAX, model and theme files.
+    - **Verification**:
+      ```powershell
+      python src/build_powerbi_credit_reference.py     # needs the local Phase 9.1 export
+      python -m unittest discover -s tests
       ```
 
 ## Database Execution

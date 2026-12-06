@@ -1,0 +1,77 @@
+{
+  "name": "BRI Ledger",
+  "version": "1.0.0",
+  "description": "Visual identity tokens for the Banking Risk Intelligence Platform. Source of truth for the Power BI theme (Phase 9.6) and the React redesign (Phase 9.9). Colour values were checked with the dataviz palette validator against the paper surface; see docs/design/VISUAL_IDENTITY.md.",
+  "color": {
+    "surface": {
+      "paper": "#F6F2E9",
+      "paperRaised": "#FBF9F4",
+      "paperSunken": "#EFEADF",
+      "rule": "#D9D3C5",
+      "ruleStrong": "#BDB5A4",
+      "gridline": "#E4DFD3"
+    },
+    "text": {
+      "ink": "#1B2433",
+      "inkSecondary": "#4B5363",
+      "inkTertiary": "#62677A",
+      "inkOnDark": "#F6F2E9"
+    },
+    "accent": {
+      "forest": "#2F6B4F",
+      "teal": "#1E6E6B",
+      "riskRed": "#A23B32"
+    },
+    "data": {
+      "primary": "#2E5C94",
+      "categorical": ["#2E5C94", "#14938D", "#CA9740", "#864A81", "#6E9B55", "#79B0E8"],
+      "outcome": { "nonDefault": "#73A9E1", "default": "#A04037" },
+      "riskTier": { "tier1": "#58B483", "tier2": "#B26F19", "tier3": "#96372F" },
+      "population": { "heldOut": "#2E5C94", "inSample": "#6FB2E9", "portfolio": "#4B5363" },
+      "sequentialTeal": ["#60B9B8", "#1D989A", "#00767B", "#00535D", "#003540"],
+      "heatRisk": ["#EFE3D6", "#E7C6B9", "#DBA595"],
+      "heatNeutral": ["#F0EEE6", "#D5E7E3", "#A9D2CC"],
+      "missing": "#C8C1B1"
+    },
+    "status": {
+      "verified": "#2F6B4F",
+      "caution": "#B26F19",
+      "mismatch": "#A23B32",
+      "unavailable": "#62677A"
+    }
+  },
+  "typography": {
+    "powerBi": {
+      "display": "Georgia",
+      "heading": "Segoe UI Semibold",
+      "body": "Segoe UI",
+      "numeric": "Segoe UI"
+    },
+    "web": {
+      "display": "'Source Serif 4', Georgia, serif",
+      "body": "'IBM Plex Sans', 'Segoe UI', system-ui, sans-serif",
+      "mono": "'IBM Plex Mono', ui-monospace, Consolas, monospace",
+      "numericFeature": "tabular-nums"
+    },
+    "scalePt": { "kicker": 8, "label": 9, "body": 10, "visualTitle": 11, "sectionTitle": 14, "pageTitle": 22, "kpi": 26 },
+    "scalePx": { "kicker": 11, "label": 12, "body": 14, "visualTitle": 15, "sectionTitle": 19, "pageTitle": 30, "kpi": 36 }
+  },
+  "space": {
+    "unitPx": 8,
+    "scalePx": [4, 8, 12, 16, 24, 32, 48, 64],
+    "powerBiCanvas": { "width": 1280, "height": 720, "margin": 32, "gutter": 16, "columns": 12 }
+  },
+  "shape": {
+    "radiusPx": { "none": 0, "control": 2, "mark": 2 },
+    "ruleWidthPx": { "hairline": 1, "section": 2 },
+    "shadow": "none"
+  },
+  "chart": {
+    "lineWidthPx": 2,
+    "markerMinPx": 8,
+    "barGapRatio": 0.35,
+    "segmentGapPx": 2,
+    "gridlines": "value axis only, hairline, gridline token",
+    "dataLabels": "selective: totals and the bars a reader must compare"
+  }
+}
