@@ -14,7 +14,7 @@ The expected value of each measure on the unfiltered model is in [`validation/ex
   | Name pattern | Population | Responds to report filters? |
   |---|---|---|
   | No prefix | Rows in the current filter context (the whole 32,411-row portfolio when unfiltered) | Yes |
-  | `HO …` | Always the 6,483 `held_out_test` rows | **No.** `REMOVEFILTERS('Credit Loans')` clears filters on the fact table and on every related dimension (expanded-table semantics). Validation query 3 in the `.dax` file shows this. |
+  | `HO …` | Always the 6,483 `held_out_test` rows | **No.** The measure explicitly removes filters from `Credit Loans` and from each of the 14 connected dimensions. See [Held-out filter isolation](#held-out-filter-isolation). |
   | `… (Filtered)` | Held-out or in-sample rows that also match the current slicers | Yes, and the name says so |
 
 - **No fraud data and no composite score.** No measure reads fraud data or combines model outputs into a new score. The tests check both.
@@ -106,12 +106,41 @@ The tier rules are the existing ones and are not changed here:
 | `Saved Metric Display` | `Saved Metric Value` formatted as a percentage or count | | Threshold-comparison matrix |
 | `HO Confusion Count` | TP / FP / FN / TN for the `Confusion Matrix Layout` cell in context | | Confusion matrix |
 | `HO Confusion Share of Actual` | Cell ÷ its actual-outcome row total | TP 72.7% of defaults; TN 99.1% of non-defaults | |
-| `HO Loans in Score Band` | Held-out loans for the score band, tier and outcome on the visual. Other filters ignored. | 20 bands sum to 6,483 | |
-| `HO Default Rate in Score Band` | Held-out defaults in the band ÷ held-out loans in the band | | |
+| `HO Loans in Score Band` | Held-out loans for the score band, tier and outcome the visual **groups by** (`ISINSCOPE`). Slicers on any connected table are ignored. | 20 bands sum to 6,483 | |
+| `HO Default Rate in Score Band` | Held-out defaults ÷ held-out loans, with the same axis rule | | |
 
 ROC-AUC and PR-AUC are read from the saved metadata rather than recomputed in DAX. A DAX trapezoid over thousands of thresholds would be slow, and the reference script has already recomputed both from the held-out rows. Precision, recall, F1 and the confusion matrix are recomputed in DAX and checked against the metadata by `HO Metrics Check`.
 
-> `HO Loans in Score Band` re-applies only the score band, risk tier and outcome from the visual's axis or legend. Put **no slicers** on the model-performance page and do not sync slicers to it ([REPORT_PAGES.md](REPORT_PAGES.md) §4).
+## Held-out filter isolation
+
+The model has 15 connected tables: the fact table `Credit Loans` and the 14 dimensions related to it in `semantic_model.json`. Any of them can carry a filter into the fact table:
+
+`Loan Grade`, `Loan Purpose`, `Home Ownership`, `Prior Default`, `Loan Outcome`, `Model Partition`, `Risk Tier`, `Income Band`, `Age Band`, `Employment Band`, `Loan Amount Band`, `Loan-to-Income Band`, `Interest Rate Band`, `Score Band`.
+
+The held-out measures handle those filters in three ways.
+
+| Kind | Measures | Isolation |
+|---|---|---|
+| **Aggregate base** | `HO Applicants`, `HO Observed Defaults`, `HO Mean Predicted Default Probability`, `HO True Positives`, `HO False Positives`, `HO False Negatives`, `HO True Negatives` | `CALCULATE` with 15 explicit `REMOVEFILTERS(...)` arguments, one per connected table, then `'Credit Loans'[Model Partition] = "held_out_test"` (and the status or class condition). The partition condition is applied **after** the filters are cleared, so it cannot be overridden. |
+| **Derived** | `HO Observed Default Rate`, `HO Precision`, `HO Recall`, `HO F1 Score`, `HO Confusion Count`, `HO Confusion Share of Actual`, plus `HO ROC-AUC`, `HO PR-AUC`, `Decision Threshold`, `Saved Metric Value`, `Saved Metric Display` | Combine only isolated base measures, or read the disconnected metadata tables (`Credit Model Metrics`, `Credit Model Info`). They never reference a connected table, so the isolation carries through. |
+| **Visual-axis** | `HO Loans in Score Band`, `HO Default Rate in Score Band` | See below |
+
+How the two visual-axis measures work:
+
+1. Before clearing anything, they capture the score band, risk tier and outcome, but only when the visual groups by that column (`ISINSCOPE`). `ISINSCOPE` is true for an axis, legend or matrix row, and false for a slicer, page filter or cross-filter.
+2. They clear the same 15 tables.
+3. They select `held_out_test`.
+4. They re-apply each captured member to the matching fact column with `FILTER(ALL('Credit Loans'[col]), NOT InScope || 'Credit Loans'[col] = AxisValue)`. An axis that is not in scope is not filtered at all.
+
+A Risk Tier slicer therefore does **not** change the score histogram: the 20 bands still sum to 6,483. A chart that groups by tier still splits the held-out rows by tier (4,530 / 874 / 1,079). On the matrix total row nothing is in scope, so the total is 6,483.
+
+`TREATAS` was considered for step 4. A DAX `IF` cannot return a table, so the "re-apply only when in scope" choice is written as the equivalent `FILTER(ALL(...))` condition. `TREATAS` is used in the validation queries to simulate slicers.
+
+`Confusion Matrix Layout` is a disconnected helper table, so its filters are **not** removed. `HO Confusion Count` needs the layout cell in context to choose TP, FP, FN or TN, and each of those counts is an isolated base measure.
+
+**Why explicit removal.** DAX expanded-table semantics mean `REMOVEFILTERS('Credit Loans')` alone is normally expected to clear filters from related dimensions too. The explicit list removes any dependence on that subtlety, makes the intent readable, and is checked by tests. A test derives the connected tables from `semantic_model.json` and fails if any held-out base or axis measure omits one, so adding a new dimension to the model without updating these measures breaks the build.
+
+The page design keeps the model-performance page free of slicers anyway ([REPORT_PAGES.md](REPORT_PAGES.md) §4). The isolation does not depend on that.
 
 ## Checks and labels
 
@@ -123,7 +152,7 @@ ROC-AUC and PR-AUC are read from the saved metadata rather than recomputed in DA
 | `Filter Context Label` | Subtitle, e.g. "Showing 6,436 of 32,411 cleaned benchmark loans (filtered)". |
 | `Interest Rate Coverage Note` | "29,317 of 32,411 loans have a recorded interest rate; the other 3,094 are excluded from rate averages, not counted as 0%." |
 | `Held-out Scope Note` | Population statement for the model page. |
-| `Page Filter Notice` | States that portfolio filters do not change held-out figures. |
+| `Page Filter Notice` | Checks `ISFILTERED` on all 15 connected tables, including `Score Band`, `Loan Outcome` and `Risk Tier`. When any is filtered, it states that held-out metrics and the confusion matrix ignore those filters, and that the held-out score chart keeps only its own axis. |
 | `Risk Tier Colour` | Tier hex colour for conditional formatting ("Field value"). |
 | `Score Band Colour` | Colours each score-histogram bar by the tier it falls in. |
 

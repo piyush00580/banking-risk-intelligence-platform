@@ -11,10 +11,13 @@
 //   (DAX query view does not carry those properties). DAX_MEASURES.md lists them too.
 //
 // RULES THESE MEASURES FOLLOW
-//   * Portfolio measures respond to report filters. Model-performance (HO …) measures use
-//     REMOVEFILTERS('Credit Loans'), which clears filters on the fact table AND on every
-//     dimension related to it (expanded-table semantics), then select held_out_test rows.
-//     No slicer, cross-filter or page filter can change them. Query 3 below proves it.
+//   * Portfolio measures respond to report filters.
+//   * Held-out (HO …) aggregate measures explicitly REMOVEFILTERS from 'Credit Loans' and from
+//     each of the 14 connected dimensions listed in model/semantic_model.json, then select
+//     held_out_test rows. No slicer, cross-filter or page filter on a connected table can change
+//     them. Derived HO measures only combine those base measures. Validation query 3 checks this.
+//   * HO Loans in Score Band / HO Default Rate in Score Band clear the same tables and re-apply only
+//     the score band, risk tier or outcome that the visual groups by (ISINSCOPE), never a slicer.
 //   * Every ratio uses DIVIDE with the stated denominator. Averages use AVERAGE, which skips
 //     missing values; missing interest rates or employment lengths never count as 0.
 //   * No measure combines credit with fraud data, and there is no composite score.
@@ -155,12 +158,34 @@ DEFINE
     MEASURE 'Credit Measures'[In-sample Default Rate (Filtered)] =
         CALCULATE ( [Default Rate], KEEPFILTERS ( 'Model Partition'[Model Partition Key] = "train_in_sample" ) )
 
-    // ---------------------------------------------------------------- Model performance (held-out; ignores all filters)
+    // ---------------------------------------------------------------- Model performance (held-out; ignores all report filters)
+    // Two kinds of held-out measure:
+    //   * Aggregate base measures (HO Applicants … HO Mean Predicted Default Probability) clear the fact
+    //     table and all 14 connected dimensions with explicit REMOVEFILTERS, then select held_out_test.
+    //   * Derived measures (precision, recall, F1, rates, confusion cells) only combine base measures
+    //     or read the disconnected metadata tables, so they inherit the same isolation.
+    //   * Axis measures (HO Loans in Score Band, HO Default Rate in Score Band) clear the same tables,
+    //     then re-apply ONLY the score band / risk tier / outcome that the visual itself groups by.
     /// Model Performance | #,0 | Held-out test applicants (6,483). Ignores every report filter.
     MEASURE 'Credit Measures'[HO Applicants] =
         CALCULATE (
             COUNTROWS ( 'Credit Loans' ),
+            -- Held-out isolation: clear the fact table and all 14 connected dimensions explicitly.
             REMOVEFILTERS ( 'Credit Loans' ),
+            REMOVEFILTERS ( 'Loan Grade' ),
+            REMOVEFILTERS ( 'Loan Purpose' ),
+            REMOVEFILTERS ( 'Home Ownership' ),
+            REMOVEFILTERS ( 'Prior Default' ),
+            REMOVEFILTERS ( 'Loan Outcome' ),
+            REMOVEFILTERS ( 'Model Partition' ),
+            REMOVEFILTERS ( 'Risk Tier' ),
+            REMOVEFILTERS ( 'Income Band' ),
+            REMOVEFILTERS ( 'Age Band' ),
+            REMOVEFILTERS ( 'Employment Band' ),
+            REMOVEFILTERS ( 'Loan Amount Band' ),
+            REMOVEFILTERS ( 'Loan-to-Income Band' ),
+            REMOVEFILTERS ( 'Interest Rate Band' ),
+            REMOVEFILTERS ( 'Score Band' ),
             'Credit Loans'[Model Partition] = "held_out_test"
         )
 
@@ -168,7 +193,22 @@ DEFINE
     MEASURE 'Credit Measures'[HO Observed Defaults] =
         CALCULATE (
             COUNTROWS ( 'Credit Loans' ),
+            -- Held-out isolation: clear the fact table and all 14 connected dimensions explicitly.
             REMOVEFILTERS ( 'Credit Loans' ),
+            REMOVEFILTERS ( 'Loan Grade' ),
+            REMOVEFILTERS ( 'Loan Purpose' ),
+            REMOVEFILTERS ( 'Home Ownership' ),
+            REMOVEFILTERS ( 'Prior Default' ),
+            REMOVEFILTERS ( 'Loan Outcome' ),
+            REMOVEFILTERS ( 'Model Partition' ),
+            REMOVEFILTERS ( 'Risk Tier' ),
+            REMOVEFILTERS ( 'Income Band' ),
+            REMOVEFILTERS ( 'Age Band' ),
+            REMOVEFILTERS ( 'Employment Band' ),
+            REMOVEFILTERS ( 'Loan Amount Band' ),
+            REMOVEFILTERS ( 'Loan-to-Income Band' ),
+            REMOVEFILTERS ( 'Interest Rate Band' ),
+            REMOVEFILTERS ( 'Score Band' ),
             'Credit Loans'[Model Partition] = "held_out_test",
             'Credit Loans'[Loan Status] = 1
         ) + 0
@@ -181,7 +221,22 @@ DEFINE
     MEASURE 'Credit Measures'[HO Mean Predicted Default Probability] =
         CALCULATE (
             AVERAGE ( 'Credit Loans'[Predicted Default Probability] ),
+            -- Held-out isolation: clear the fact table and all 14 connected dimensions explicitly.
             REMOVEFILTERS ( 'Credit Loans' ),
+            REMOVEFILTERS ( 'Loan Grade' ),
+            REMOVEFILTERS ( 'Loan Purpose' ),
+            REMOVEFILTERS ( 'Home Ownership' ),
+            REMOVEFILTERS ( 'Prior Default' ),
+            REMOVEFILTERS ( 'Loan Outcome' ),
+            REMOVEFILTERS ( 'Model Partition' ),
+            REMOVEFILTERS ( 'Risk Tier' ),
+            REMOVEFILTERS ( 'Income Band' ),
+            REMOVEFILTERS ( 'Age Band' ),
+            REMOVEFILTERS ( 'Employment Band' ),
+            REMOVEFILTERS ( 'Loan Amount Band' ),
+            REMOVEFILTERS ( 'Loan-to-Income Band' ),
+            REMOVEFILTERS ( 'Interest Rate Band' ),
+            REMOVEFILTERS ( 'Score Band' ),
             'Credit Loans'[Model Partition] = "held_out_test"
         )
 
@@ -189,7 +244,22 @@ DEFINE
     MEASURE 'Credit Measures'[HO True Positives] =
         CALCULATE (
             COUNTROWS ( 'Credit Loans' ),
+            -- Held-out isolation: clear the fact table and all 14 connected dimensions explicitly.
             REMOVEFILTERS ( 'Credit Loans' ),
+            REMOVEFILTERS ( 'Loan Grade' ),
+            REMOVEFILTERS ( 'Loan Purpose' ),
+            REMOVEFILTERS ( 'Home Ownership' ),
+            REMOVEFILTERS ( 'Prior Default' ),
+            REMOVEFILTERS ( 'Loan Outcome' ),
+            REMOVEFILTERS ( 'Model Partition' ),
+            REMOVEFILTERS ( 'Risk Tier' ),
+            REMOVEFILTERS ( 'Income Band' ),
+            REMOVEFILTERS ( 'Age Band' ),
+            REMOVEFILTERS ( 'Employment Band' ),
+            REMOVEFILTERS ( 'Loan Amount Band' ),
+            REMOVEFILTERS ( 'Loan-to-Income Band' ),
+            REMOVEFILTERS ( 'Interest Rate Band' ),
+            REMOVEFILTERS ( 'Score Band' ),
             'Credit Loans'[Model Partition] = "held_out_test",
             'Credit Loans'[Loan Status] = 1,
             'Credit Loans'[Predicted Class] = 1
@@ -199,7 +269,22 @@ DEFINE
     MEASURE 'Credit Measures'[HO False Positives] =
         CALCULATE (
             COUNTROWS ( 'Credit Loans' ),
+            -- Held-out isolation: clear the fact table and all 14 connected dimensions explicitly.
             REMOVEFILTERS ( 'Credit Loans' ),
+            REMOVEFILTERS ( 'Loan Grade' ),
+            REMOVEFILTERS ( 'Loan Purpose' ),
+            REMOVEFILTERS ( 'Home Ownership' ),
+            REMOVEFILTERS ( 'Prior Default' ),
+            REMOVEFILTERS ( 'Loan Outcome' ),
+            REMOVEFILTERS ( 'Model Partition' ),
+            REMOVEFILTERS ( 'Risk Tier' ),
+            REMOVEFILTERS ( 'Income Band' ),
+            REMOVEFILTERS ( 'Age Band' ),
+            REMOVEFILTERS ( 'Employment Band' ),
+            REMOVEFILTERS ( 'Loan Amount Band' ),
+            REMOVEFILTERS ( 'Loan-to-Income Band' ),
+            REMOVEFILTERS ( 'Interest Rate Band' ),
+            REMOVEFILTERS ( 'Score Band' ),
             'Credit Loans'[Model Partition] = "held_out_test",
             'Credit Loans'[Loan Status] = 0,
             'Credit Loans'[Predicted Class] = 1
@@ -209,7 +294,22 @@ DEFINE
     MEASURE 'Credit Measures'[HO False Negatives] =
         CALCULATE (
             COUNTROWS ( 'Credit Loans' ),
+            -- Held-out isolation: clear the fact table and all 14 connected dimensions explicitly.
             REMOVEFILTERS ( 'Credit Loans' ),
+            REMOVEFILTERS ( 'Loan Grade' ),
+            REMOVEFILTERS ( 'Loan Purpose' ),
+            REMOVEFILTERS ( 'Home Ownership' ),
+            REMOVEFILTERS ( 'Prior Default' ),
+            REMOVEFILTERS ( 'Loan Outcome' ),
+            REMOVEFILTERS ( 'Model Partition' ),
+            REMOVEFILTERS ( 'Risk Tier' ),
+            REMOVEFILTERS ( 'Income Band' ),
+            REMOVEFILTERS ( 'Age Band' ),
+            REMOVEFILTERS ( 'Employment Band' ),
+            REMOVEFILTERS ( 'Loan Amount Band' ),
+            REMOVEFILTERS ( 'Loan-to-Income Band' ),
+            REMOVEFILTERS ( 'Interest Rate Band' ),
+            REMOVEFILTERS ( 'Score Band' ),
             'Credit Loans'[Model Partition] = "held_out_test",
             'Credit Loans'[Loan Status] = 1,
             'Credit Loans'[Predicted Class] = 0
@@ -219,7 +319,22 @@ DEFINE
     MEASURE 'Credit Measures'[HO True Negatives] =
         CALCULATE (
             COUNTROWS ( 'Credit Loans' ),
+            -- Held-out isolation: clear the fact table and all 14 connected dimensions explicitly.
             REMOVEFILTERS ( 'Credit Loans' ),
+            REMOVEFILTERS ( 'Loan Grade' ),
+            REMOVEFILTERS ( 'Loan Purpose' ),
+            REMOVEFILTERS ( 'Home Ownership' ),
+            REMOVEFILTERS ( 'Prior Default' ),
+            REMOVEFILTERS ( 'Loan Outcome' ),
+            REMOVEFILTERS ( 'Model Partition' ),
+            REMOVEFILTERS ( 'Risk Tier' ),
+            REMOVEFILTERS ( 'Income Band' ),
+            REMOVEFILTERS ( 'Age Band' ),
+            REMOVEFILTERS ( 'Employment Band' ),
+            REMOVEFILTERS ( 'Loan Amount Band' ),
+            REMOVEFILTERS ( 'Loan-to-Income Band' ),
+            REMOVEFILTERS ( 'Interest Rate Band' ),
+            REMOVEFILTERS ( 'Score Band' ),
             'Credit Loans'[Model Partition] = "held_out_test",
             'Credit Loans'[Loan Status] = 0,
             'Credit Loans'[Predicted Class] = 0
@@ -274,7 +389,7 @@ DEFINE
                 IF ( SELECTEDVALUE ( 'Credit Model Metrics'[Value Kind] ) = "count", FORMAT ( V, "#,0" ), FORMAT ( V, "0.00%" ) )
             )
 
-    /// Model Performance | #,0 | Confusion-matrix cell count for the Cell in context (Confusion Matrix Layout).
+    /// Model Performance | #,0 | Confusion-matrix cell count for the Cell in context. Keeps the disconnected 'Confusion Matrix Layout' context on purpose; the counts themselves are isolated base measures.
     MEASURE 'Credit Measures'[HO Confusion Count] =
         SWITCH (
             SELECTEDVALUE ( 'Confusion Matrix Layout'[Cell] ),
@@ -291,23 +406,83 @@ DEFINE
             SWITCH ( Actual, "Default", [HO Observed Defaults], "Non-default", [HO Applicants] - [HO Observed Defaults] )
         RETURN DIVIDE ( [HO Confusion Count], RowTotal )
 
-    /// Model Performance | #,0 | Held-out loans for the Score Band / Risk Tier / Outcome on the visual's axis or legend. Other report filters are ignored.
+    /// Model Performance | #,0 | Held-out loans for the Score Band / Risk Tier / Outcome the visual groups by. Slicers and other filters on any connected table are ignored; the 20 bands sum to 6,483.
     MEASURE 'Credit Measures'[HO Loans in Score Band] =
-        CALCULATE (
-            COUNTROWS ( 'Credit Loans' ),
-            REMOVEFILTERS ( 'Credit Loans' ),
-            VALUES ( 'Score Band'[Score Band] ),
-            VALUES ( 'Risk Tier'[Risk Tier] ),
-            VALUES ( 'Loan Outcome'[Loan Status] ),
-            'Credit Loans'[Model Partition] = "held_out_test"
-        )
+        -- 1. Capture only the visual's own grouping (ISINSCOPE is true for axis/legend/matrix
+        --    groupings, false for slicers, page filters and cross-filters).
+        VAR BandInScope = ISINSCOPE ( 'Score Band'[Score Band] )
+        VAR AxisBand = SELECTEDVALUE ( 'Score Band'[Score Band] )
+        VAR TierInScope = ISINSCOPE ( 'Risk Tier'[Risk Tier] ) || ISINSCOPE ( 'Risk Tier'[Tier Short Name] )
+        VAR AxisTier = SELECTEDVALUE ( 'Risk Tier'[Risk Tier] )
+        VAR OutcomeInScope = ISINSCOPE ( 'Loan Outcome'[Outcome] ) || ISINSCOPE ( 'Loan Outcome'[Loan Status] )
+        VAR AxisOutcome = SELECTEDVALUE ( 'Loan Outcome'[Loan Status] )
+        -- 2. Clear every connected table, select held-out rows, then re-apply only the captured
+        --    axis members on the matching fact columns. Axes not in scope are not filtered.
+        VAR HeldOutRows =
+            CALCULATETABLE (
+                'Credit Loans',
+                REMOVEFILTERS ( 'Credit Loans' ),
+                REMOVEFILTERS ( 'Loan Grade' ),
+                REMOVEFILTERS ( 'Loan Purpose' ),
+                REMOVEFILTERS ( 'Home Ownership' ),
+                REMOVEFILTERS ( 'Prior Default' ),
+                REMOVEFILTERS ( 'Loan Outcome' ),
+                REMOVEFILTERS ( 'Model Partition' ),
+                REMOVEFILTERS ( 'Risk Tier' ),
+                REMOVEFILTERS ( 'Income Band' ),
+                REMOVEFILTERS ( 'Age Band' ),
+                REMOVEFILTERS ( 'Employment Band' ),
+                REMOVEFILTERS ( 'Loan Amount Band' ),
+                REMOVEFILTERS ( 'Loan-to-Income Band' ),
+                REMOVEFILTERS ( 'Interest Rate Band' ),
+                REMOVEFILTERS ( 'Score Band' ),
+                'Credit Loans'[Model Partition] = "held_out_test",
+                -- Re-apply a captured axis member only when that axis is in scope; otherwise keep all values.
+                FILTER ( ALL ( 'Credit Loans'[Score Band] ), NOT BandInScope || 'Credit Loans'[Score Band] = AxisBand ),
+                FILTER ( ALL ( 'Credit Loans'[Risk Tier] ), NOT TierInScope || 'Credit Loans'[Risk Tier] = AxisTier ),
+                FILTER ( ALL ( 'Credit Loans'[Loan Status] ), NOT OutcomeInScope || 'Credit Loans'[Loan Status] = AxisOutcome )
+            )
+        RETURN
+            COUNTROWS ( HeldOutRows )
 
-    /// Model Performance | 0.0% | Observed default rate of held-out loans in the score band in context.
+    /// Model Performance | 0.0% | Observed default rate of held-out loans in the score band (and tier) the visual groups by. Same isolation as HO Loans in Score Band.
     MEASURE 'Credit Measures'[HO Default Rate in Score Band] =
-        DIVIDE (
-            COALESCE ( CALCULATE ( [HO Loans in Score Band], 'Loan Outcome'[Loan Status] = 1 ), 0 ),
-            [HO Loans in Score Band]
-        )
+        -- 1. Capture only the visual's own grouping (ISINSCOPE is true for axis/legend/matrix
+        --    groupings, false for slicers, page filters and cross-filters).
+        VAR BandInScope = ISINSCOPE ( 'Score Band'[Score Band] )
+        VAR AxisBand = SELECTEDVALUE ( 'Score Band'[Score Band] )
+        VAR TierInScope = ISINSCOPE ( 'Risk Tier'[Risk Tier] ) || ISINSCOPE ( 'Risk Tier'[Tier Short Name] )
+        VAR AxisTier = SELECTEDVALUE ( 'Risk Tier'[Risk Tier] )
+        VAR OutcomeInScope = ISINSCOPE ( 'Loan Outcome'[Outcome] ) || ISINSCOPE ( 'Loan Outcome'[Loan Status] )
+        VAR AxisOutcome = SELECTEDVALUE ( 'Loan Outcome'[Loan Status] )
+        -- 2. Clear every connected table, select held-out rows, then re-apply only the captured
+        --    axis members on the matching fact columns. Axes not in scope are not filtered.
+        VAR HeldOutRows =
+            CALCULATETABLE (
+                'Credit Loans',
+                REMOVEFILTERS ( 'Credit Loans' ),
+                REMOVEFILTERS ( 'Loan Grade' ),
+                REMOVEFILTERS ( 'Loan Purpose' ),
+                REMOVEFILTERS ( 'Home Ownership' ),
+                REMOVEFILTERS ( 'Prior Default' ),
+                REMOVEFILTERS ( 'Loan Outcome' ),
+                REMOVEFILTERS ( 'Model Partition' ),
+                REMOVEFILTERS ( 'Risk Tier' ),
+                REMOVEFILTERS ( 'Income Band' ),
+                REMOVEFILTERS ( 'Age Band' ),
+                REMOVEFILTERS ( 'Employment Band' ),
+                REMOVEFILTERS ( 'Loan Amount Band' ),
+                REMOVEFILTERS ( 'Loan-to-Income Band' ),
+                REMOVEFILTERS ( 'Interest Rate Band' ),
+                REMOVEFILTERS ( 'Score Band' ),
+                'Credit Loans'[Model Partition] = "held_out_test",
+                -- Re-apply a captured axis member only when that axis is in scope; otherwise keep all values.
+                FILTER ( ALL ( 'Credit Loans'[Score Band] ), NOT BandInScope || 'Credit Loans'[Score Band] = AxisBand ),
+                FILTER ( ALL ( 'Credit Loans'[Risk Tier] ), NOT TierInScope || 'Credit Loans'[Risk Tier] = AxisTier ),
+                FILTER ( ALL ( 'Credit Loans'[Loan Status] ), NOT OutcomeInScope || 'Credit Loans'[Loan Status] = AxisOutcome )
+            )
+        RETURN
+            DIVIDE ( COUNTROWS ( FILTER ( HeldOutRows, 'Credit Loans'[Loan Status] = 1 ) ), COUNTROWS ( HeldOutRows ) )
 
     // ---------------------------------------------------------------- Checks and labels
     /// Checks & Labels | General | "Verified" when the DAX-recomputed held-out confusion matrix, precision, recall and F1 equal the saved metadata.
@@ -371,18 +546,18 @@ DEFINE
             & FORMAT ( [Decision Threshold], "0.00" )
             & ". These figures ignore every report filter."
 
-    /// Checks & Labels | General | Warns when portfolio filters are active, and states they do not change held-out metrics.
+    /// Checks & Labels | General | States whether any connected table is filtered and that held-out figures ignore those filters.
     MEASURE 'Credit Measures'[Page Filter Notice] =
-        VAR AnyPortfolioFilter =
+        VAR AnyReportFilter =
             ISFILTERED ( 'Credit Loans' ) || ISFILTERED ( 'Loan Grade' ) || ISFILTERED ( 'Loan Purpose' )
-                || ISFILTERED ( 'Home Ownership' ) || ISFILTERED ( 'Income Band' ) || ISFILTERED ( 'Employment Band' )
-                || ISFILTERED ( 'Loan Amount Band' ) || ISFILTERED ( 'Model Partition' ) || ISFILTERED ( 'Prior Default' )
-                || ISFILTERED ( 'Age Band' ) || ISFILTERED ( 'Loan-to-Income Band' ) || ISFILTERED ( 'Interest Rate Band' )
+                || ISFILTERED ( 'Home Ownership' ) || ISFILTERED ( 'Prior Default' ) || ISFILTERED ( 'Loan Outcome' ) || ISFILTERED ( 'Model Partition' )
+                || ISFILTERED ( 'Risk Tier' ) || ISFILTERED ( 'Income Band' ) || ISFILTERED ( 'Age Band' ) || ISFILTERED ( 'Employment Band' )
+                || ISFILTERED ( 'Loan Amount Band' ) || ISFILTERED ( 'Loan-to-Income Band' ) || ISFILTERED ( 'Interest Rate Band' ) || ISFILTERED ( 'Score Band' )
         RETURN
             IF (
-                AnyPortfolioFilter,
-                "Portfolio filters are active, but they do not change the held-out figures on this page.",
-                "Held-out figures are fixed to the original test population."
+                AnyReportFilter,
+                "Report filters are active. Held-out metrics and the confusion matrix ignore them; the held-out score chart keeps only its own score-band, tier or outcome axis.",
+                "Held-out figures are fixed to the original " & FORMAT ( [HO Applicants], "#,0" ) & "-row test population."
             )
 
     /// Checks & Labels | General | Hex colour of the risk tier in context (conditional formatting: Format style = Field value).
@@ -436,12 +611,15 @@ SUMMARIZECOLUMNS (
     "Default Rate", [Default Rate]
 )
 
-// 3. Held-out metrics must be identical with and without heavy portfolio filters
-//    →  "held_out_model_performance". Every row must show the same numbers.
+// 3. Held-out filter isolation  →  "held_out_filter_isolation" in expected_measure_values.json.
+//    Each row simulates a dimension filter. "Portfolio Loans" must CHANGE (proves the filter took
+//    effect); every HO column must be IDENTICAL in all rows:
+//    6,483 · TP 1,031 · FP 48 · FN 387 · TN 5,017 · P 0.9555 · R 0.7271 · F1 0.8258.
 EVALUATE
 UNION (
     ROW (
-        "Context", "No filters",
+        "Scenario", "No filters",
+        "Portfolio Loans (control, must change)", [Total Loans],
         "HO Applicants", [HO Applicants], "HO TP", [HO True Positives], "HO FP", [HO False Positives],
         "HO FN", [HO False Negatives], "HO TN", [HO True Negatives],
         "HO Precision", [HO Precision], "HO Recall", [HO Recall], "HO F1", [HO F1 Score],
@@ -449,26 +627,84 @@ UNION (
     ),
     CALCULATETABLE (
         ROW (
-            "Context", "Grade G + Tier 1 + training rows only",
+            "Scenario", "Loan Grade D",
+            "Portfolio Loans (control, must change)", [Total Loans],
             "HO Applicants", [HO Applicants], "HO TP", [HO True Positives], "HO FP", [HO False Positives],
             "HO FN", [HO False Negatives], "HO TN", [HO True Negatives],
             "HO Precision", [HO Precision], "HO Recall", [HO Recall], "HO F1", [HO F1 Score],
             "HO ROC-AUC", [HO ROC-AUC], "HO PR-AUC", [HO PR-AUC]
         ),
-        'Loan Grade'[Loan Grade] = "G",
-        'Risk Tier'[Tier Short Name] = "Tier 1",
-        'Model Partition'[Model Partition Key] = "train_in_sample"
+        TREATAS ( { "D" }, 'Loan Grade'[Loan Grade] )
     ),
     CALCULATETABLE (
         ROW (
-            "Context", "Annual Income < 25,000 + Medical",
+            "Scenario", "Rent home ownership",
+            "Portfolio Loans (control, must change)", [Total Loans],
             "HO Applicants", [HO Applicants], "HO TP", [HO True Positives], "HO FP", [HO False Positives],
             "HO FN", [HO False Negatives], "HO TN", [HO True Negatives],
             "HO Precision", [HO Precision], "HO Recall", [HO Recall], "HO F1", [HO F1 Score],
             "HO ROC-AUC", [HO ROC-AUC], "HO PR-AUC", [HO PR-AUC]
         ),
-        'Credit Loans'[Annual Income] < 25000,
-        'Loan Purpose'[Loan Purpose Code] = "MEDICAL"
+        TREATAS ( { "RENT" }, 'Home Ownership'[Home Ownership Code] )
+    ),
+    CALCULATETABLE (
+        ROW (
+            "Scenario", "Income band under 25k",
+            "Portfolio Loans (control, must change)", [Total Loans],
+            "HO Applicants", [HO Applicants], "HO TP", [HO True Positives], "HO FP", [HO False Positives],
+            "HO FN", [HO False Negatives], "HO TN", [HO True Negatives],
+            "HO Precision", [HO Precision], "HO Recall", [HO Recall], "HO F1", [HO F1 Score],
+            "HO ROC-AUC", [HO ROC-AUC], "HO PR-AUC", [HO PR-AUC]
+        ),
+        TREATAS ( { "Under 25k" }, 'Income Band'[Income Band] )
+    ),
+    CALCULATETABLE (
+        ROW (
+            "Scenario", "Tier 3",
+            "Portfolio Loans (control, must change)", [Total Loans],
+            "HO Applicants", [HO Applicants], "HO TP", [HO True Positives], "HO FP", [HO False Positives],
+            "HO FN", [HO False Negatives], "HO TN", [HO True Negatives],
+            "HO Precision", [HO Precision], "HO Recall", [HO Recall], "HO F1", [HO F1 Score],
+            "HO ROC-AUC", [HO ROC-AUC], "HO PR-AUC", [HO PR-AUC]
+        ),
+        TREATAS ( { "Tier 3" }, 'Risk Tier'[Tier Short Name] )
+    ),
+    CALCULATETABLE (
+        ROW (
+            "Scenario", "Training partition",
+            "Portfolio Loans (control, must change)", [Total Loans],
+            "HO Applicants", [HO Applicants], "HO TP", [HO True Positives], "HO FP", [HO False Positives],
+            "HO FN", [HO False Negatives], "HO TN", [HO True Negatives],
+            "HO Precision", [HO Precision], "HO Recall", [HO Recall], "HO F1", [HO F1 Score],
+            "HO ROC-AUC", [HO ROC-AUC], "HO PR-AUC", [HO PR-AUC]
+        ),
+        TREATAS ( { "train_in_sample" }, 'Model Partition'[Model Partition Key] )
+    ),
+    CALCULATETABLE (
+        ROW (
+            "Scenario", "Score band 0.95-1.00 + Default outcome",
+            "Portfolio Loans (control, must change)", [Total Loans],
+            "HO Applicants", [HO Applicants], "HO TP", [HO True Positives], "HO FP", [HO False Positives],
+            "HO FN", [HO False Negatives], "HO TN", [HO True Negatives],
+            "HO Precision", [HO Precision], "HO Recall", [HO Recall], "HO F1", [HO F1 Score],
+            "HO ROC-AUC", [HO ROC-AUC], "HO PR-AUC", [HO PR-AUC]
+        ),
+        TREATAS ( { "0.95-1.00" }, 'Score Band'[Score Band] ),
+        TREATAS ( { 1 }, 'Loan Outcome'[Loan Status] )
+    ),
+    CALCULATETABLE (
+        ROW (
+            "Scenario", "Grade D + Rent + Tier 3 + annual income < 25,000",
+            "Portfolio Loans (control, must change)", [Total Loans],
+            "HO Applicants", [HO Applicants], "HO TP", [HO True Positives], "HO FP", [HO False Positives],
+            "HO FN", [HO False Negatives], "HO TN", [HO True Negatives],
+            "HO Precision", [HO Precision], "HO Recall", [HO Recall], "HO F1", [HO F1 Score],
+            "HO ROC-AUC", [HO ROC-AUC], "HO PR-AUC", [HO PR-AUC]
+        ),
+        TREATAS ( { "D" }, 'Loan Grade'[Loan Grade] ),
+        TREATAS ( { "RENT" }, 'Home Ownership'[Home Ownership Code] ),
+        TREATAS ( { "Tier 3" }, 'Risk Tier'[Tier Short Name] ),
+        'Credit Loans'[Annual Income] < 25000
     )
 )
 
@@ -476,12 +712,32 @@ UNION (
 EVALUATE
 ROW ( "HO Metrics Check", [HO Metrics Check], "Tier Rule Check", [Tier Rule Check] )
 
-// 5. Held-out score histogram  →  "score_bands_0_05"
+// 5. Held-out score distribution  →  "score_bands_0_05". Three runs; each must list the same 20
+//    bands and its total row ("Is Total" = TRUE) must be exactly 6,483. Slicers on tier, grade or
+//    partition must not change the bands, because only the visual's own axis is preserved.
 EVALUATE
 SUMMARIZECOLUMNS (
-    'Score Band'[Score Band],
-    'Score Band'[Tier of Band],
+    ROLLUPADDISSUBTOTAL ( 'Score Band'[Score Band], "Is Total" ),
     "HO Loans", [HO Loans in Score Band],
     "HO Default Rate", [HO Default Rate in Score Band]
 )
-ORDER BY 'Score Band'[Score Band]
+ORDER BY [Is Total], 'Score Band'[Score Band]
+
+EVALUATE
+SUMMARIZECOLUMNS (
+    ROLLUPADDISSUBTOTAL ( 'Score Band'[Score Band], "Is Total" ),
+    TREATAS ( { "D" }, 'Loan Grade'[Loan Grade] ),
+    TREATAS ( { "Tier 3" }, 'Risk Tier'[Tier Short Name] ),
+    TREATAS ( { "train_in_sample" }, 'Model Partition'[Model Partition Key] ),
+    "HO Loans", [HO Loans in Score Band]
+)
+ORDER BY [Is Total], 'Score Band'[Score Band]
+
+// 5c. Axis context is preserved where the visual groups by tier: Tier 1 4,530 · Tier 2 874 · Tier 3 1,079.
+EVALUATE
+SUMMARIZECOLUMNS (
+    ROLLUPADDISSUBTOTAL ( 'Risk Tier'[Risk Tier], "Is Total" ),
+    TREATAS ( { "A" }, 'Loan Grade'[Loan Grade] ),
+    "HO Loans", [HO Loans in Score Band]
+)
+ORDER BY [Is Total], 'Risk Tier'[Risk Tier]

@@ -20,7 +20,14 @@ This page separates what has been verified from what still needs checking in Pow
 | The fact query reads exactly the 17 export columns and renames them to the model's columns | Test parses `04_Credit_Loans.pq` | Pass |
 | The column lists in every dimension and helper query match `semantic_model.json` | Test | Pass |
 | Every relationship joins existing columns; disconnected tables have none | Test | Pass |
-| 61 DAX measures: unique names; every `[measure]` and `'Table'[Column]` reference resolves; no `/` operator (DIVIDE only); held-out measures use `REMOVEFILTERS('Credit Loans')` with `held_out_test`; portfolio measures never remove filters | Test (static parse) | Pass |
+| 61 DAX measures: unique names; every `[measure]` and `'Table'[Column]` reference resolves; no `/` operator (DIVIDE only); portfolio measures never remove filters | Test (static parse) | Pass |
+| Held-out isolation (base measures): each of the 7 aggregate base measures explicitly clears all 15 connected tables, which the test derives from `semantic_model.json` relationships, then applies `'Credit Loans'[Model Partition] = "held_out_test"` | Test (static parse) | Pass |
+| Held-out isolation (regression): adding a dimension to the model without adding it to every held-out base and axis measure, and to `Page Filter Notice`, fails the build | Test injects a "Branch Region" dimension into a copy of the model | Pass |
+| Derived held-out measures reference only isolated measures or disconnected metadata tables | Test | Pass |
+| The two axis measures re-apply only Score Band, Risk Tier and Loan Status, and only when that axis is `ISINSCOPE`; no `VALUES` or `KEEPFILTERS` that could capture slicer context | Test | Pass |
+| `Page Filter Notice` checks all 15 connected tables, including Score Band, Loan Outcome and Risk Tier | Test | Pass |
+| The validation queries simulate the required filters, and each `TREATAS` target column exists in the model | Test | Pass |
+| Mutation check: deleting one `REMOVEFILTERS`, adding `VALUES(...)` to an axis measure, or dropping one `ISFILTERED` table is caught | Run by hand while developing the correction | Pass (all three caught) |
 | No fraud file, fraud measure or composite score in the M, DAX or model files | Test | Pass |
 | The theme's colours all come from `design_tokens.json`; text tokens reach ≥ 4.5 : 1 on paper | Test | Pass |
 | The theme validates against Microsoft `reportThemeSchema-2.142.json`, and every visual-style card and property name exists in the schema | One-off check with `jsonschema` and a stricter property-name walk (schema downloaded, not committed) | Pass (0 errors) |
@@ -47,9 +54,24 @@ Tick these in order after following the build steps in [README.md](README.md):
 | 1 | Total Loans 32,411 · Total Loan Amount 310,937,900 · Average Loan Amount 9,593.59 · Defaulted 7,089 · Non-defaulted 25,322 · Default Rate 0.21872 · Average Interest Rate 0.11017 · Loans with Interest Rate 29,317 · Average Annual Income 65,897.96 · Median Annual Income 55,000 · Average LTI 0.17026 |
 | 2a (grade) | A 10,703 / 9.96% · B 10,384 / 16.32% · C 6,436 / 20.76% · D 3,620 / 59.06% · E 963 / 64.49% · F 241 / 70.54% · G 64 / 98.44% |
 | 2b (tier × population) | Held-out 4,530 / 874 / 1,079 loans at 4.33% / 21.85% / 95.55% · Training 18,185 / 3,425 / 4,318 at 3.55% / 23.85% / 97.45% |
-| 3 | **Three identical rows:** 6,483 · TP 1,031 · FP 48 · FN 387 · TN 5,017 · P 0.95551 · R 0.72708 · F1 0.82579 · ROC-AUC 0.9409 · PR-AUC 0.8955. Any difference between rows means a filter is leaking into held-out measures. |
+| 3 | **Eight scenario rows** (see the table below). The `Portfolio Loans` control column must change from row to row, which proves each simulated filter took effect. Every held-out column must be **identical in all eight rows**: 6,483 · TP 1,031 · FP 48 · FN 387 · TN 5,017 · Precision 0.9555 · Recall 0.7271 · F1 0.8258 · ROC-AUC 0.9409 · PR-AUC 0.8955. Any difference means a filter is leaking into held-out measures. |
 | 4 | "Verified: …" and "Tier rules match the saved threshold 0.45" |
-| 5 | 20 score bands summing to 6,483 (2,525 in 0.00-0.05; 681 in 0.95-1.00) |
+| 5a | 20 score bands (2,525 in 0.00-0.05; 681 in 0.95-1.00), with the total row ("Is Total" = TRUE) **exactly 6,483** |
+| 5b | The same 20 values and total 6,483 under Grade D + Tier 3 + training-partition filters. Slicer context is not preserved. |
+| 5c | Grouped by risk tier with a Grade A filter: 4,530 / 874 / 1,079, total 6,483. The visual's own axis is preserved, while the slicer is not. |
+
+**Query 3 scenarios** (also in `expected_measure_values.json` → `held_out_filter_isolation`):
+
+| Scenario | Simulated filter | Portfolio Loans (control) | Held-out columns |
+|---|---|---|---|
+| No filters | n/a | 32,411 | 6,483 · 1,031 · 48 · 387 · 5,017 · 0.9555 · 0.7271 · 0.8258 |
+| Loan Grade D | `'Loan Grade'[Loan Grade]` = D | 3,620 | identical |
+| Rent home ownership | `'Home Ownership'[Home Ownership Code]` = RENT | 16,375 | identical |
+| Income band under 25k | `'Income Band'[Income Band]` = Under 25k | 2,225 | identical |
+| Tier 3 | `'Risk Tier'[Tier Short Name]` = Tier 3 | 5,397 | identical |
+| Training partition | `'Model Partition'[Model Partition Key]` = train_in_sample | 25,928 | identical |
+| Score band 0.95-1.00 + Default outcome | `'Score Band'[Score Band]`, `'Loan Outcome'[Loan Status]` = 1 | 3,441 | identical |
+| Grade D + Rent + Tier 3 + annual income < 25,000 | Four filters, including a fact-column filter | 179 | identical |
 
 All other breakdowns are in `validation/expected_measure_values.json` under `portfolio_breakdowns`.
 

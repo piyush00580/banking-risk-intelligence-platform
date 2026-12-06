@@ -872,5 +872,103 @@
         "f1_score": 0.8258
       }
     }
-  }
+  },
+  "held_out_filter_isolation": [
+    {
+      "Scenario": "No filters",
+      "Portfolio Loans (control, must change)": 32411,
+      "HO Applicants": 6483,
+      "HO True Positives": 1031,
+      "HO False Positives": 48,
+      "HO False Negatives": 387,
+      "HO True Negatives": 5017,
+      "HO Precision": 0.9555143652,
+      "HO Recall": 0.7270803949,
+      "HO F1 Score": 0.8257909491
+    },
+    {
+      "Scenario": "Loan Grade D",
+      "Portfolio Loans (control, must change)": 3620,
+      "HO Applicants": 6483,
+      "HO True Positives": 1031,
+      "HO False Positives": 48,
+      "HO False Negatives": 387,
+      "HO True Negatives": 5017,
+      "HO Precision": 0.9555143652,
+      "HO Recall": 0.7270803949,
+      "HO F1 Score": 0.8257909491
+    },
+    {
+      "Scenario": "Rent home ownership",
+      "Portfolio Loans (control, must change)": 16375,
+      "HO Applicants": 6483,
+      "HO True Positives": 1031,
+      "HO False Positives": 48,
+      "HO False Negatives": 387,
+      "HO True Negatives": 5017,
+      "HO Precision": 0.9555143652,
+      "HO Recall": 0.7270803949,
+      "HO F1 Score": 0.8257909491
+    },
+    {
+      "Scenario": "Income band under 25k",
+      "Portfolio Loans (control, must change)": 2225,
+      "HO Applicants": 6483,
+      "HO True Positives": 1031,
+      "HO False Positives": 48,
+      "HO False Negatives": 387,
+      "HO True Negatives": 5017,
+      "HO Precision": 0.9555143652,
+      "HO Recall": 0.7270803949,
+      "HO F1 Score": 0.8257909491
+    },
+    {
+      "Scenario": "Tier 3",
+      "Portfolio Loans (control, must change)": 5397,
+      "HO Applicants": 6483,
+      "HO True Positives": 1031,
+      "HO False Positives": 48,
+      "HO False Negatives": 387,
+      "HO True Negatives": 5017,
+      "HO Precision": 0.9555143652,
+      "HO Recall": 0.7270803949,
+      "HO F1 Score": 0.8257909491
+    },
+    {
+      "Scenario": "Training partition",
+      "Portfolio Loans (control, must change)": 25928,
+      "HO Applicants": 6483,
+      "HO True Positives": 1031,
+      "HO False Positives": 48,
+      "HO False Negatives": 387,
+      "HO True Negatives": 5017,
+      "HO Precision": 0.9555143652,
+      "HO Recall": 0.7270803949,
+      "HO F1 Score": 0.8257909491
+    },
+    {
+      "Scenario": "Score band 0.95-1.00 + Default outcome",
+      "Portfolio Loans (control, must change)": 3441,
+      "HO Applicants": 6483,
+      "HO True Positives": 1031,
+      "HO False Positives": 48,
+      "HO False Negatives": 387,
+      "HO True Negatives": 5017,
+      "HO Precision": 0.9555143652,
+      "HO Recall": 0.7270803949,
+      "HO F1 Score": 0.8257909491
+    },
+    {
+      "Scenario": "Grade D + Rent + Tier 3 + annual income < 25,000",
+      "Portfolio Loans (control, must change)": 179,
+      "HO Applicants": 6483,
+      "HO True Positives": 1031,
+      "HO False Positives": 48,
+      "HO False Negatives": 387,
+      "HO True Negatives": 5017,
+      "HO Precision": 0.9555143652,
+      "HO Recall": 0.7270803949,
+      "HO F1 Score": 0.8257909491
+    }
+  ]
 }

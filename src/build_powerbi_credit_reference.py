@@ -251,6 +251,36 @@ def validate_export(frame: pd.DataFrame, export_metadata: dict[str, Any], model_
     return threshold
 
 
+# Simulated report filters for validation query 3 in credit_measures.dax. Each is a mask on the
+# banded export. Portfolio "Total Loans" must change under each filter, while every held-out
+# aggregate must stay equal to the unfiltered held-out values.
+FILTER_SCENARIOS: dict[str, Any] = {
+    "No filters": lambda d: pd.Series(True, index=d.index),
+    "Loan Grade D": lambda d: d["loan_grade"] == "D",
+    "Rent home ownership": lambda d: d["person_home_ownership"] == "RENT",
+    "Income band under 25k": lambda d: d["income_band"] == "Under 25k",
+    "Tier 3": lambda d: d["risk_tier"] == TIERS[2],
+    "Training partition": lambda d: d["model_partition"] == IN_SAMPLE,
+    "Score band 0.95-1.00 + Default outcome": lambda d: (d["score_band"] == "0.95-1.00") & (d["loan_status"] == 1),
+    "Grade D + Rent + Tier 3 + annual income < 25,000": lambda d: (d["loan_grade"] == "D") & (d["person_home_ownership"] == "RENT")
+        & (d["risk_tier"] == TIERS[2]) & (d["person_income"] < 25000),
+}
+HELD_OUT_AGGREGATES = ("HO Applicants", "HO True Positives", "HO False Positives", "HO False Negatives",
+                       "HO True Negatives", "HO Precision", "HO Recall", "HO F1 Score")
+
+
+def filter_isolation_scenarios(banded: pd.DataFrame, held_out: dict[str, Any]) -> list[dict[str, Any]]:
+    """Expected rows of DAX validation query 3: the filter changes the portfolio count, never held-out figures."""
+    rows = []
+    for name, mask in FILTER_SCENARIOS.items():
+        selected = banded.loc[mask(banded)]
+        if name != "No filters" and len(selected) == len(banded):
+            raise ReferenceIntegrityError(f"Scenario '{name}' does not filter anything.")
+        rows.append({"Scenario": name, "Portfolio Loans (control, must change)": int(len(selected)),
+                     **{key: held_out[key] for key in HELD_OUT_AGGREGATES}})
+    return rows
+
+
 def verify_held_out(measures: dict[str, Any], model_metadata: dict[str, Any]) -> dict[str, Any]:
     saved = model_metadata["test_set_metrics"]["selected_threshold_0_45"]
     expected_confusion = {k: int(v) for k, v in saved["confusion_matrix"].items()}
@@ -333,6 +363,7 @@ def build_reference(frame: pd.DataFrame, export_metadata: dict[str, Any], model_
             "score_bands_0_05": score_bands,
             "verification": verification,
         },
+        "held_out_filter_isolation": filter_isolation_scenarios(data, ho),
     }
 
 

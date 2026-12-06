@@ -13,6 +13,7 @@ import re
 import sys
 import tempfile
 import unittest
+import unittest.mock
 from pathlib import Path
 
 import numpy as np
@@ -119,6 +120,46 @@ def dax_measures() -> dict[str, dict]:
 def strip_strings_and_comments(dax: str) -> str:
     dax = re.sub(r'"[^"]*"', '""', dax)
     return re.sub(r"(//|--)[^\n]*", "", dax)
+
+
+# Held-out measures that count fact rows directly (aggregate) and those that keep a visual axis.
+HO_BASE = {"HO Applicants", "HO Observed Defaults", "HO Mean Predicted Default Probability", "HO True Positives",
+           "HO False Positives", "HO False Negatives", "HO True Negatives"}
+HO_AXIS = {"HO Loans in Score Band", "HO Default Rate in Score Band"}
+
+
+def connected_tables(model: dict) -> set[str]:
+    """The fact table plus every table related to it: all of them can carry report filters into it."""
+    tables = set()
+    for rel in model["relationships"]:
+        tables |= {rel["from"].split("[")[0], rel["to"].split("[")[0]}
+    return tables
+
+
+def classify_held_out(measures: dict) -> tuple[set, set, set]:
+    """Base = reads fact rows with held_out_test; axis = base that also re-applies a visual axis; derived = other HO measures."""
+    # The fixed held-out population is selected on the FACT column. "(Filtered)" segmentation measures
+    # filter the Model Partition dimension instead and are meant to respond to slicers.
+    reads_fact = {n for n, m in measures.items() if "'Credit Loans'[Model Partition] = \"held_out_test\"" in m["body"]}
+    axis = {n for n in reads_fact if "ISINSCOPE" in measures[n]["body"]}
+    derived = {n for n, m in measures.items() if n.startswith("HO ") and m["folder"] == "Model Performance"} - reads_fact
+    return reads_fact - axis, axis, derived
+
+
+def held_out_isolation_gaps(measures: dict, model: dict) -> dict[str, set]:
+    """For each base/axis held-out measure, the connected tables it fails to REMOVEFILTERS from."""
+    base, axis, _ = classify_held_out(measures)
+    gaps = {}
+    for name in base | axis:
+        cleared = set(re.findall(r"REMOVEFILTERS \( '([^']+)' \)", measures[name]["body"]))
+        missing = connected_tables(model) - cleared
+        if missing:
+            gaps[name] = missing
+    return gaps
+
+
+def page_filter_notice_gaps(body: str, model: dict) -> set:
+    return connected_tables(model) - set(re.findall(r"ISFILTERED \( '([^']+)' \)", body))
 
 
 def m_table_columns(text: str) -> list[str]:
@@ -249,6 +290,21 @@ class ReferenceCalculationTests(unittest.TestCase):
         with self.assertRaises(ref.ReferenceIntegrityError):
             ref.build_reference(self.frame, self.export_meta, model)
 
+    def test_filter_scenarios_change_portfolio_but_never_held_out_figures(self):
+        banded = ref.add_report_bands(self.frame)
+        held = ref.held_out_measures(banded[banded["model_partition"] == "held_out_test"])
+        rows = ref.filter_isolation_scenarios(banded, held)
+        self.assertEqual([r["Scenario"] for r in rows], list(ref.FILTER_SCENARIOS))
+        self.assertEqual(rows[0]["Portfolio Loans (control, must change)"], 12)
+        self.assertTrue(all(r["Portfolio Loans (control, must change)"] < 12 for r in rows[1:]))
+        for r in rows:
+            for key in ref.HELD_OUT_AGGREGATES:
+                self.assertEqual(r[key], held[key], f"{r['Scenario']}: {key}")
+        with self.assertRaises(ref.ReferenceIntegrityError):
+            no_op = dict(ref.FILTER_SCENARIOS, **{"Loan Grade D": lambda d: pd.Series(True, index=d.index)})
+            with unittest.mock.patch.object(ref, "FILTER_SCENARIOS", no_op):
+                ref.filter_isolation_scenarios(banded, held)
+
     def test_load_export_reads_empty_fields_as_missing(self):
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / "x.csv"
@@ -375,25 +431,96 @@ class DaxMeasureDefinitionTests(unittest.TestCase):
             code = strip_strings_and_comments(m["body"])
             self.assertNotIn("/", code, f"{name} uses '/', use DIVIDE")
 
-    def test_held_out_measures_ignore_report_filters_and_use_test_rows_only(self):
+    def test_connected_tables_are_the_fact_and_its_fourteen_dimensions(self):
+        self.assertEqual(connected_tables(MODEL), {
+            "Credit Loans", "Loan Grade", "Loan Purpose", "Home Ownership", "Prior Default", "Loan Outcome",
+            "Model Partition", "Risk Tier", "Income Band", "Age Band", "Employment Band", "Loan Amount Band",
+            "Loan-to-Income Band", "Interest Rate Band", "Score Band"})
+
+    def test_held_out_measures_are_classified_and_use_test_rows_only(self):
+        base, axis, derived = classify_held_out(self.measures)
+        self.assertEqual(base, HO_BASE)
+        self.assertEqual(axis, HO_AXIS)
+        for name in base | axis:
+            body = self.measures[name]["body"]
+            self.assertEqual(self.measures[name]["folder"], "Model Performance", name)
+            self.assertIn("'Credit Loans'[Model Partition] = \"held_out_test\"", body, name)
         for name, m in self.measures.items():
-            body = m["body"]
-            if "'Credit Loans'[Model Partition] = \"held_out_test\"" in body:
-                self.assertEqual(m["folder"], "Model Performance", name)
-                self.assertIn("REMOVEFILTERS ( 'Credit Loans' )", body, name)
             if name.startswith("HO "):
                 expected_folder = "Checks & Labels" if name.endswith(" Check") else "Model Performance"
                 self.assertEqual(m["folder"], expected_folder, name)
-                self.assertNotIn("train_in_sample", body, name)
-        for name in ("HO Applicants", "HO Observed Defaults", "HO True Positives", "HO False Positives",
-                     "HO False Negatives", "HO True Negatives", "HO Mean Predicted Default Probability", "HO Loans in Score Band"):
-            self.assertIn('"held_out_test"', self.measures[name]["body"], name)
-            self.assertIn("REMOVEFILTERS ( 'Credit Loans' )", self.measures[name]["body"], name)
+                self.assertNotIn("train_in_sample", m["body"], name)
         for name in ("HO ROC-AUC", "HO PR-AUC"):
             self.assertIn('"selected_threshold_0_45"', self.measures[name]["body"])
         portfolio = [n for n, m in self.measures.items() if m["folder"] in {"Portfolio", "Risk Analysis"}]
         for name in portfolio:
             self.assertNotIn("REMOVEFILTERS", self.measures[name]["body"], f"{name} must respond to filters")
+
+    def test_every_held_out_base_and_axis_measure_clears_every_connected_table(self):
+        self.assertEqual(held_out_isolation_gaps(self.measures, MODEL), {})
+
+    def test_regression_new_dimension_missing_from_held_out_isolation_is_detected(self):
+        extended = json.loads(json.dumps(MODEL))
+        extended["tables"]["Branch Region"] = {"role": "dimension", "columns": {"Branch Region": "Text"}}
+        extended["tables"]["Credit Loans"]["columns"]["Branch Region"] = "Text"
+        extended["relationships"].append({"from": "Credit Loans[Branch Region]", "to": "Branch Region[Branch Region]"})
+        gaps = held_out_isolation_gaps(self.measures, extended)
+        self.assertEqual(set(gaps), HO_BASE | HO_AXIS)
+        self.assertTrue(all(missing == {"Branch Region"} for missing in gaps.values()))
+        self.assertEqual(page_filter_notice_gaps(self.measures["Page Filter Notice"]["body"], extended), {"Branch Region"})
+
+    def test_derived_held_out_measures_only_combine_isolated_measures(self):
+        _base, _axis, derived = classify_held_out(self.measures)
+        isolated = HO_BASE | HO_AXIS | derived | {"Decision Threshold", "Saved Metric Value"}
+        for name in derived:
+            code = strip_strings_and_comments(self.measures[name]["body"])
+            for table in re.findall(r"'([^']+)'", code):
+                self.assertNotIn(table, connected_tables(MODEL), f"{name} reads connected table {table}")
+            for ref_name in re.findall(r"(?<!')\[([^\]]+)\]", re.sub(r"'[^']+'\[[^\]]+\]", "", code)):
+                self.assertIn(ref_name, isolated, f"{name} depends on non-isolated measure [{ref_name}]")
+
+    def test_axis_measures_preserve_only_their_own_visual_axis(self):
+        allowed_axis = {"Score Band", "Risk Tier", "Loan Status"}
+        for name in HO_AXIS:
+            code = strip_strings_and_comments(self.measures[name]["body"])
+            self.assertNotRegex(code, r"VALUES \(", f"{name} must not capture slicer context with VALUES")
+            self.assertNotIn("KEEPFILTERS", code, name)
+            reapplied = set(re.findall(r"FILTER \( ALL \( 'Credit Loans'\[([^\]]+)\] \)", code))
+            self.assertEqual(reapplied, allowed_axis, name)
+            for scope in ("ISINSCOPE ( 'Score Band'[Score Band] )", "ISINSCOPE ( 'Risk Tier'[Risk Tier] )",
+                          "ISINSCOPE ( 'Risk Tier'[Tier Short Name] )", "ISINSCOPE ( 'Loan Outcome'[Outcome] )",
+                          "ISINSCOPE ( 'Loan Outcome'[Loan Status] )"):
+                self.assertIn(scope, code, name)
+            for column in allowed_axis:
+                self.assertRegex(code, rf"NOT \w+InScope \|\| 'Credit Loans'\[{column}\] = Axis\w+",
+                                 f"{name}: {column} must only be re-applied when in scope")
+
+    def test_confusion_measures_keep_layout_context_and_use_isolated_counts(self):
+        body = self.measures["HO Confusion Count"]["body"]
+        self.assertIn("SELECTEDVALUE ( 'Confusion Matrix Layout'[Cell] )", body)
+        self.assertNotIn("REMOVEFILTERS ( 'Confusion Matrix Layout' )", DAX_FILE.read_text(encoding="utf-8"))
+        for count in ("HO True Positives", "HO False Positives", "HO False Negatives", "HO True Negatives"):
+            self.assertIn(f"[{count}]", body)
+            self.assertIn(count, HO_BASE)
+
+    def test_page_filter_notice_covers_every_connected_table(self):
+        self.assertEqual(page_filter_notice_gaps(self.measures["Page Filter Notice"]["body"], MODEL), set())
+
+    def test_validation_query_simulates_required_filters(self):
+        text = DAX_FILE.read_text(encoding="utf-8").split("// VALIDATION QUERIES")[1]
+        q3 = text[text.index("// 3. Held-out filter isolation"):text.index("// 4. Built-in checks")]
+        self.assertEqual(re.findall(r'"Scenario", "([^"]+)"', q3), list(ref.FILTER_SCENARIOS))
+        for table, column in re.findall(r"TREATAS \( \{[^}]*\}, '([^']+)'\[([^\]]+)\] \)", text):
+            self.assertIn(column, MODEL["tables"][table]["columns"])
+        for required in ("'Loan Grade'[Loan Grade]", "'Home Ownership'[Home Ownership Code]", "'Income Band'[Income Band]",
+                         "'Risk Tier'[Tier Short Name]", "'Model Partition'[Model Partition Key]",
+                         "'Score Band'[Score Band]", "'Loan Outcome'[Loan Status]"):
+            self.assertIn(required, q3)
+        for column in ("HO Applicants", "HO TP", "HO FP", "HO FN", "HO TN", "HO Precision", "HO Recall", "HO F1"):
+            self.assertEqual(q3.count(f'"{column}",'), len(ref.FILTER_SCENARIOS), column)
+        q5 = text[text.index("// 5. Held-out score distribution"):]
+        self.assertEqual(q5.count("ROLLUPADDISSUBTOTAL"), 3)
+        self.assertIn("TREATAS ( { \"Tier 3\" }, 'Risk Tier'[Tier Short Name] )", q5)
 
     def test_default_rate_denominator_is_labelled_loans(self):
         self.assertIn("DIVIDE ( COALESCE ( [Defaulted Loans], 0 ), [Labelled Loans] )", self.measures["Default Rate"]["body"])
@@ -489,6 +616,21 @@ class RealExportReferenceTests(unittest.TestCase):
                         if r["model_partition"] == "held_out_test"}
             self.assertEqual(ho_tiers, {t["tier"]: t["applications"] for t in snapshot["tier_distribution"]})
             self.assertEqual(snapshot["confusion_matrix"], {"TP": 1031, "FP": 48, "FN": 387, "TN": 5017})
+
+    def test_filter_isolation_scenarios_expect_fixed_held_out_figures(self):
+        rows = {r["Scenario"]: r for r in self.reference["held_out_filter_isolation"]}
+        controls = {name: r["Portfolio Loans (control, must change)"] for name, r in rows.items()}
+        self.assertEqual(controls, {"No filters": 32411, "Loan Grade D": 3620, "Rent home ownership": 16375,
+                                    "Income band under 25k": 2225, "Tier 3": 5397, "Training partition": 25928,
+                                    "Score band 0.95-1.00 + Default outcome": 3441,
+                                    "Grade D + Rent + Tier 3 + annual income < 25,000": 179})
+        for r in rows.values():
+            self.assertEqual((r["HO Applicants"], r["HO True Positives"], r["HO False Positives"],
+                              r["HO False Negatives"], r["HO True Negatives"]), (6483, 1031, 48, 387, 5017))
+            self.assertEqual((round(r["HO Precision"], 4), round(r["HO Recall"], 4), round(r["HO F1 Score"], 4)),
+                             (0.9555, 0.7271, 0.8258))
+        bands = self.reference["held_out_model_performance"]["score_bands_0_05"]
+        self.assertEqual(sum(b["HO Loans"] for b in bands), 6483)
 
     def test_populations_are_disjoint_and_portfolio_kpis_are_whole_export(self):
         pops = self.reference["populations"]

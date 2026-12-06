@@ -15,7 +15,7 @@ A four-page Power BI report on the credit benchmark portfolio: portfolio overvie
 | Path | What it is |
 |---|---|
 | [`power_query/`](power_query) | M code for 2 parameters, 1 band-definition record, 1 helper function and 19 loaded tables, numbered in creation order |
-| [`dax/credit_measures.dax`](dax/credit_measures.dax) | All 61 measures as a DAX query, plus 5 validation queries. Paste into DAX query view. |
+| [`dax/credit_measures.dax`](dax/credit_measures.dax) | All 61 measures as a DAX query, plus validation queries 1–5 (query 5 has three parts). Paste into DAX query view. |
 | [`theme/BRI_Ledger_theme.json`](theme/BRI_Ledger_theme.json) | Report theme. Validated against Microsoft's theme schema. |
 | [`model/semantic_model.json`](model/semantic_model.json) | Tables, columns, types, relationships and sort-by columns in machine-readable form |
 | [`DATA_MODEL.md`](DATA_MODEL.md) | Star schema, the reasons for the data source choice, populations, data limitations |
@@ -67,7 +67,7 @@ The single data source is the Phase 9.1 export `data/processed/powerbi/credit_sc
    - Hide the `Credit Loans` key and code columns, and the `(measure table)` column.
    - Mark `Credit Measures` as the home table for measures.
 6. **Measures:** open DAX query view, paste all of `dax/credit_measures.dax`, and select **Update model with changes** to add the 61 measures. Then set each measure's format string and display folder from the `///` line above it (also listed in `DAX_MEASURES.md`).
-7. **Validate before designing:** run the five `EVALUATE` queries in the same file and compare them with `validation/expected_measure_values.json`. [VALIDATION.md](VALIDATION.md) has the checklist. Query 3 must return identical held-out figures in all three rows, and query 4 must start with "Verified".
+7. **Validate before designing:** run the validation `EVALUATE` queries (1–4 and 5a–5c) in the same file and compare them with `validation/expected_measure_values.json`. [VALIDATION.md](VALIDATION.md) has the checklist. Query 3 must return identical held-out figures in all eight filter scenarios while its portfolio control column changes, the query 5 totals must be exactly 6,483, and query 4 must start with "Verified".
 8. **Pages:** build pages 1–4 and the tooltip page from [REPORT_PAGES.md](REPORT_PAGES.md). Sync slicers across pages 1–3 only. On pages 1–3, set interactions to Filter; on page 4, set them to None.
 9. **Save as a Power BI project:** File → Save as → *Power BI project (.pbip)* into `docs/powerbi/credit_risk/report/`. The PBIP format writes text definitions (TMDL and report JSON) that can be reviewed in Git. Its generated `.gitignore` keeps the data cache (`.pbi/cache.abf`) and local settings out of the repository; confirm it does before committing. Never commit the CSV data.
 
@@ -83,7 +83,12 @@ Moving the folder only requires changing the two parameters. The report holds no
 ## Filter behaviour (summary)
 
 - Pages 1–3: seven synced slicers (grade, purpose, home ownership, annual income range, employment length, loan amount range, risk tier) filter every visual on those pages. A context line states how many of the 32,411 loans are shown.
-- Page 4: no slicers. Every `HO …` measure removes all filters from the fact table and its dimensions, then selects the held-out rows. A portfolio filter therefore cannot silently redefine precision, recall, F1, ROC-AUC, PR-AUC or the confusion matrix. `Page Filter Notice` states this on the page.
+- Page 4 has no slicers, but the isolation does not depend on that.
+  - **Base measures:** every held-out aggregate base measure explicitly applies `REMOVEFILTERS` to `Credit Loans` and to each of its 14 connected dimensions, then selects the `held_out_test` rows.
+  - **Derived measures:** precision, recall, F1 and the confusion matrix are built only from those base measures.
+  - **Score-distribution measures:** they clear the same tables and keep only the score band, tier or outcome that their own chart groups by (`ISINSCOPE`).
+  - A portfolio filter therefore cannot silently redefine the held-out metrics. `Page Filter Notice` checks all 15 connected tables and says so on the page.
+  - [DAX_MEASURES.md](DAX_MEASURES.md#held-out-filter-isolation) has the details. This has been checked by static tests only: the DAX has not been executed in Power BI.
 
 ## Interpreting model performance
 
