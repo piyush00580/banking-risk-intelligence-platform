@@ -1,0 +1,876 @@
+{
+  "_about": "Expected values for docs/powerbi/credit_risk/dax/credit_measures.dax, computed independently from the Phase 9.1 credit export. Aggregates only; no row identifiers or applicant records.",
+  "source": {
+    "export": "data/processed/powerbi/credit_scored.csv",
+    "model_metadata": "models/credit_risk_metadata.json",
+    "model_name": "Credit Risk XGBoost Classifier",
+    "model_version": "1.0.0",
+    "decision_threshold": 0.45,
+    "risk_tier_rules": {
+      "Tier 1 (Prime)": "score < 0.15",
+      "Tier 2 (Moderate)": "0.15 <= score < 0.45",
+      "Tier 3 (High Default Risk)": "score >= 0.45"
+    }
+  },
+  "populations": {
+    "portfolio_all_cleaned_rows": 32411,
+    "train_in_sample_rows": 25928,
+    "held_out_test_rows": 6483,
+    "partitions_disjoint_and_complete": true
+  },
+  "missing_values": {
+    "person_emp_length": 889,
+    "loan_int_rate": 3094
+  },
+  "portfolio_unfiltered": {
+    "Total Loans": 32411,
+    "Total Loan Amount": 310937900.0,
+    "Average Loan Amount": 9593.591682,
+    "Labelled Loans": 32411,
+    "Defaulted Loans": 7089,
+    "Non-defaulted Loans": 25322,
+    "Default Rate": 0.2187220388,
+    "Defaulted Loan Amount": 76968675.0,
+    "Average Interest Rate": 0.1101711703,
+    "Loans with Interest Rate": 29317,
+    "Interest Rate Coverage": 0.9045385826,
+    "Average Annual Income": 65897.95517,
+    "Median Annual Income": 55000.0,
+    "Average Loan-to-Income Ratio": 0.1702588627,
+    "Average Predicted Default Probability": 0.2188006714
+  },
+  "portfolio_breakdowns": {
+    "loan_grade": [
+      {
+        "key": "A",
+        "Total Loans": 10703,
+        "Share of Loans": 0.3302273919,
+        "Total Loan Amount": 91464650.0,
+        "Share of Loan Amount": 0.2941572899,
+        "Defaulted Loans": 1066,
+        "Default Rate": 0.09959824348,
+        "Average Interest Rate": 0.07328422732,
+        "Average Loan Amount": 8545.70214
+      },
+      {
+        "key": "B",
+        "Total Loans": 10384,
+        "Share of Loans": 0.3203850545,
+        "Total Loan Amount": 103742875.0,
+        "Share of Loan Amount": 0.3336449979,
+        "Defaulted Loans": 1695,
+        "Default Rate": 0.1632318952,
+        "Average Interest Rate": 0.109957429,
+        "Average Loan Amount": 9990.646668
+      },
+      {
+        "key": "C",
+        "Total Loans": 6436,
+        "Share of Loans": 0.198574558,
+        "Total Loan Amount": 59343250.0,
+        "Share of Loan Amount": 0.1908524178,
+        "Defaulted Loans": 1336,
+        "Default Rate": 0.2075823493,
+        "Average Interest Rate": 0.1346468745,
+        "Average Loan Amount": 9220.517402
+      },
+      {
+        "key": "D",
+        "Total Loans": 3620,
+        "Share of Loans": 0.1116904755,
+        "Total Loan Amount": 39297850.0,
+        "Share of Loan Amount": 0.1263848826,
+        "Defaulted Loans": 2138,
+        "Default Rate": 0.5906077348,
+        "Average Interest Rate": 0.153606981,
+        "Average Loan Amount": 10855.75967
+      },
+      {
+        "key": "E",
+        "Total Loans": 963,
+        "Share of Loans": 0.02971213477,
+        "Total Loan Amount": 12441875.0,
+        "Share of Loan Amount": 0.04001401888,
+        "Defaulted Loans": 621,
+        "Default Rate": 0.6448598131,
+        "Average Interest Rate": 0.1700840909,
+        "Average Loan Amount": 12919.91173
+      },
+      {
+        "key": "F",
+        "Total Loans": 241,
+        "Share of Loans": 0.007435747123,
+        "Total Loan Amount": 3546875.0,
+        "Share of Loan Amount": 0.0114070205,
+        "Defaulted Loans": 170,
+        "Default Rate": 0.7053941909,
+        "Average Interest Rate": 0.1860915888,
+        "Average Loan Amount": 14717.32365
+      },
+      {
+        "key": "G",
+        "Total Loans": 64,
+        "Share of Loans": 0.00197463824,
+        "Total Loan Amount": 1100525.0,
+        "Share of Loan Amount": 0.003539372331,
+        "Defaulted Loans": 63,
+        "Default Rate": 0.984375,
+        "Average Interest Rate": 0.2025152542,
+        "Average Loan Amount": 17195.70312
+      }
+    ],
+    "loan_intent": [
+      {
+        "key": "DEBTCONSOLIDATION",
+        "Total Loans": 5189,
+        "Share of Loans": 0.1600999661,
+        "Total Loan Amount": 49841750.0,
+        "Share of Loan Amount": 0.1602948692,
+        "Defaulted Loans": 1488,
+        "Default Rate": 0.2867604548,
+        "Average Interest Rate": 0.1098959214,
+        "Average Loan Amount": 9605.270765
+      },
+      {
+        "key": "EDUCATION",
+        "Total Loans": 6409,
+        "Share of Loans": 0.1977415075,
+        "Total Loan Amount": 60750200.0,
+        "Share of Loan Amount": 0.1953772763,
+        "Defaulted Loans": 1106,
+        "Default Rate": 0.1725698237,
+        "Average Interest Rate": 0.1095466999,
+        "Average Loan Amount": 9478.889062
+      },
+      {
+        "key": "HOMEIMPROVEMENT",
+        "Total Loans": 3594,
+        "Share of Loans": 0.1108882787,
+        "Total Loan Amount": 37241475.0,
+        "Share of Loan Amount": 0.1197714238,
+        "Defaulted Loans": 940,
+        "Default Rate": 0.2615470228,
+        "Average Interest Rate": 0.1120910339,
+        "Average Loan Amount": 10362.12437
+      },
+      {
+        "key": "MEDICAL",
+        "Total Loans": 6042,
+        "Share of Loans": 0.1864181914,
+        "Total Loan Amount": 56018875.0,
+        "Share of Loan Amount": 0.1801609743,
+        "Defaulted Loans": 1617,
+        "Default Rate": 0.2676266137,
+        "Average Interest Rate": 0.1106461666,
+        "Average Loan Amount": 9271.57812
+      },
+      {
+        "key": "PERSONAL",
+        "Total Loans": 5497,
+        "Share of Loans": 0.1696029126,
+        "Total Loan Amount": 52664100.0,
+        "Share of Loan Amount": 0.169371762,
+        "Defaulted Loans": 1094,
+        "Default Rate": 0.199017646,
+        "Average Interest Rate": 0.1100367314,
+        "Average Loan Amount": 9580.516645
+      },
+      {
+        "key": "VENTURE",
+        "Total Loans": 5680,
+        "Share of Loans": 0.1752491438,
+        "Total Loan Amount": 54421500.0,
+        "Share of Loan Amount": 0.1750236944,
+        "Defaulted Loans": 844,
+        "Default Rate": 0.1485915493,
+        "Average Interest Rate": 0.1095304611,
+        "Average Loan Amount": 9581.25
+      }
+    ],
+    "person_home_ownership": [
+      {
+        "key": "MORTGAGE",
+        "Total Loans": 13367,
+        "Share of Loans": 0.4124217087,
+        "Total Loan Amount": 141457475.0,
+        "Share of Loan Amount": 0.4549380278,
+        "Defaulted Loans": 1687,
+        "Default Rate": 0.126206329,
+        "Average Interest Rate": 0.1049500332,
+        "Average Loan Amount": 10582.58959
+      },
+      {
+        "key": "OTHER",
+        "Total Loans": 106,
+        "Share of Loans": 0.003270494585,
+        "Total Loan Amount": 1168975.0,
+        "Share of Loan Amount": 0.003759512752,
+        "Defaulted Loans": 33,
+        "Default Rate": 0.3113207547,
+        "Average Interest Rate": 0.1202870968,
+        "Average Loan Amount": 11028.06604
+      },
+      {
+        "key": "OWN",
+        "Total Loans": 2563,
+        "Share of Loans": 0.07907809077,
+        "Total Loan Amount": 23146700.0,
+        "Share of Loan Amount": 0.07444155248,
+        "Defaulted Loans": 192,
+        "Default Rate": 0.07491221225,
+        "Average Interest Rate": 0.1086485445,
+        "Average Loan Amount": 9031.096371
+      },
+      {
+        "key": "RENT",
+        "Total Loans": 16375,
+        "Share of Loans": 0.505229706,
+        "Total Loan Amount": 145164750.0,
+        "Share of Loan Amount": 0.466860907,
+        "Defaulted Loans": 5177,
+        "Default Rate": 0.3161526718,
+        "Average Interest Rate": 0.1145888851,
+        "Average Loan Amount": 8865.022901
+      }
+    ],
+    "cb_person_default_on_file": [
+      {
+        "key": "N",
+        "Total Loans": 26681,
+        "Share of Loans": 0.8232081701,
+        "Total Loan Amount": 252889300.0,
+        "Share of Loan Amount": 0.8133112753,
+        "Defaulted Loans": 4919,
+        "Default Rate": 0.1843634047,
+        "Average Interest Rate": 0.1026302098,
+        "Average Loan Amount": 9478.254188
+      },
+      {
+        "key": "Y",
+        "Total Loans": 5730,
+        "Share of Loans": 0.1767918299,
+        "Total Loan Amount": 58048600.0,
+        "Share of Loan Amount": 0.1866887247,
+        "Defaulted Loans": 2170,
+        "Default Rate": 0.3787085515,
+        "Average Interest Rate": 0.1451534526,
+        "Average Loan Amount": 10130.64572
+      }
+    ],
+    "risk_tier": [
+      {
+        "key": "Tier 1 (Prime)",
+        "Total Loans": 22715,
+        "Share of Loans": 0.7008423066,
+        "Total Loan Amount": 210051775.0,
+        "Share of Loan Amount": 0.6755425279,
+        "Defaulted Loans": 842,
+        "Default Rate": 0.03706801673,
+        "Average Interest Rate": 0.09948936139,
+        "Average Loan Amount": 9247.271627
+      },
+      {
+        "key": "Tier 2 (Moderate)",
+        "Total Loans": 4299,
+        "Share of Loans": 0.132640153,
+        "Total Loan Amount": 39227325.0,
+        "Share of Loan Amount": 0.1261580689,
+        "Defaulted Loans": 1008,
+        "Default Rate": 0.2344731333,
+        "Average Interest Rate": 0.1346178893,
+        "Average Loan Amount": 9124.755757
+      },
+      {
+        "key": "Tier 3 (High Default Risk)",
+        "Total Loans": 5397,
+        "Share of Loans": 0.1665175403,
+        "Total Loan Amount": 61658800.0,
+        "Share of Loan Amount": 0.1982994032,
+        "Defaulted Loans": 5239,
+        "Default Rate": 0.9707244766,
+        "Average Interest Rate": 0.135525311,
+        "Average Loan Amount": 11424.64332
+      }
+    ],
+    "income_band": [
+      {
+        "key": "Under 25k",
+        "Total Loans": 2225,
+        "Share of Loans": 0.06864953257,
+        "Total Loan Amount": 10091900.0,
+        "Share of Loan Amount": 0.03245632006,
+        "Defaulted Loans": 1215,
+        "Default Rate": 0.5460674157,
+        "Average Interest Rate": 0.112500101,
+        "Average Loan Amount": 4535.685393
+      },
+      {
+        "key": "25k-<50k",
+        "Total Loans": 11002,
+        "Share of Loans": 0.339452655,
+        "Total Loan Amount": 83218225.0,
+        "Share of Loan Amount": 0.2676361582,
+        "Defaulted Loans": 3208,
+        "Default Rate": 0.2915833485,
+        "Average Interest Rate": 0.1113401098,
+        "Average Loan Amount": 7563.917924
+      },
+      {
+        "key": "50k-<100k",
+        "Total Loans": 14636,
+        "Share of Loans": 0.4515750825,
+        "Total Loan Amount": 153474700.0,
+        "Share of Loan Amount": 0.4935863399,
+        "Defaulted Loans": 2259,
+        "Default Rate": 0.1543454496,
+        "Average Interest Rate": 0.108876547,
+        "Average Loan Amount": 10486.10959
+      },
+      {
+        "key": "100k+",
+        "Total Loans": 4548,
+        "Share of Loans": 0.1403227299,
+        "Total Loan Amount": 64153075.0,
+        "Share of Loan Amount": 0.2063211818,
+        "Defaulted Loans": 407,
+        "Default Rate": 0.08948988566,
+        "Average Interest Rate": 0.1103708588,
+        "Average Loan Amount": 14105.77726
+      }
+    ],
+    "age_band": [
+      {
+        "key": "Under 25",
+        "Total Loans": 12222,
+        "Share of Loans": 0.3770941964,
+        "Total Loan Amount": 110900325.0,
+        "Share of Loan Amount": 0.356663903,
+        "Defaulted Loans": 2853,
+        "Default Rate": 0.2334315169,
+        "Average Interest Rate": 0.109601123,
+        "Average Loan Amount": 9073.827933
+      },
+      {
+        "key": "25-34",
+        "Total Loans": 16115,
+        "Share of Loans": 0.4972077381,
+        "Total Loan Amount": 159469775.0,
+        "Share of Loan Amount": 0.5128669583,
+        "Defaulted Loans": 3383,
+        "Default Rate": 0.2099286379,
+        "Average Interest Rate": 0.1102868851,
+        "Average Loan Amount": 9895.73534
+      },
+      {
+        "key": "35-44",
+        "Total Loans": 3320,
+        "Share of Loans": 0.1024343587,
+        "Total Loan Amount": 33008200.0,
+        "Share of Loan Amount": 0.1061568886,
+        "Defaulted Loans": 682,
+        "Default Rate": 0.2054216867,
+        "Average Interest Rate": 0.1117271696,
+        "Average Loan Amount": 9942.228916
+      },
+      {
+        "key": "45-54",
+        "Total Loans": 600,
+        "Share of Loans": 0.0185122335,
+        "Total Loan Amount": 5973975.0,
+        "Share of Loan Amount": 0.0192127592,
+        "Defaulted Loans": 132,
+        "Default Rate": 0.22,
+        "Average Interest Rate": 0.1104751908,
+        "Average Loan Amount": 9956.625
+      },
+      {
+        "key": "55+",
+        "Total Loans": 154,
+        "Share of Loans": 0.004751473265,
+        "Total Loan Amount": 1585625.0,
+        "Share of Loan Amount": 0.005099490927,
+        "Defaulted Loans": 39,
+        "Default Rate": 0.2532467532,
+        "Average Interest Rate": 0.1085913043,
+        "Average Loan Amount": 10296.26623
+      }
+    ],
+    "employment_band": [
+      {
+        "key": "Under 1 year",
+        "Total Loans": 4086,
+        "Share of Loans": 0.1260683101,
+        "Total Loan Amount": 34960975.0,
+        "Share of Loan Amount": 0.1124371619,
+        "Defaulted Loans": 1143,
+        "Default Rate": 0.2797356828,
+        "Average Interest Rate": 0.1122434959,
+        "Average Loan Amount": 8556.283651
+      },
+      {
+        "key": "1-2 years",
+        "Total Loans": 6728,
+        "Share of Loans": 0.207583845,
+        "Total Loan Amount": 61368225.0,
+        "Share of Loan Amount": 0.1973648918,
+        "Defaulted Loans": 1790,
+        "Default Rate": 0.2660523187,
+        "Average Interest Rate": 0.1133727183,
+        "Average Loan Amount": 9121.317628
+      },
+      {
+        "key": "3-5 years",
+        "Total Loans": 9229,
+        "Share of Loans": 0.284749005,
+        "Total Loan Amount": 88201025.0,
+        "Share of Loan Amount": 0.283661223,
+        "Defaulted Loans": 1851,
+        "Default Rate": 0.2005634413,
+        "Average Interest Rate": 0.1105332736,
+        "Average Loan Amount": 9556.942789
+      },
+      {
+        "key": "6-9 years",
+        "Total Loans": 7872,
+        "Share of Loans": 0.2428805035,
+        "Total Loan Amount": 80474450.0,
+        "Share of Loan Amount": 0.2588119686,
+        "Defaulted Loans": 1432,
+        "Default Rate": 0.1819105691,
+        "Average Interest Rate": 0.1083564659,
+        "Average Loan Amount": 10222.87221
+      },
+      {
+        "key": "10+ years",
+        "Total Loans": 3607,
+        "Share of Loans": 0.1112893771,
+        "Total Loan Amount": 39616725.0,
+        "Share of Loan Amount": 0.127410409,
+        "Defaulted Loans": 591,
+        "Default Rate": 0.1638480732,
+        "Average Interest Rate": 0.1073242247,
+        "Average Loan Amount": 10983.28944
+      },
+      {
+        "key": "Not recorded",
+        "Total Loans": 889,
+        "Share of Loans": 0.0274289593,
+        "Total Loan Amount": 6316500.0,
+        "Share of Loan Amount": 0.02031434573,
+        "Defaulted Loans": 282,
+        "Default Rate": 0.3172103487,
+        "Average Interest Rate": 0.1004291971,
+        "Average Loan Amount": 7105.174353
+      }
+    ],
+    "loan_amount_band": [
+      {
+        "key": "Under 5k",
+        "Total Loans": 7396,
+        "Share of Loans": 0.2281941316,
+        "Total Loan Amount": 22604075.0,
+        "Share of Loan Amount": 0.07269642909,
+        "Defaulted Loans": 1539,
+        "Default Rate": 0.2080854516,
+        "Average Interest Rate": 0.1083704287,
+        "Average Loan Amount": 3056.25676
+      },
+      {
+        "key": "5k-<10k",
+        "Total Loans": 11365,
+        "Share of Loans": 0.3506525562,
+        "Total Loan Amount": 77957250.0,
+        "Share of Loan Amount": 0.2507164614,
+        "Defaulted Loans": 2047,
+        "Default Rate": 0.1801143863,
+        "Average Interest Rate": 0.1067304824,
+        "Average Loan Amount": 6859.41487
+      },
+      {
+        "key": "10k-<15k",
+        "Total Loans": 7244,
+        "Share of Loans": 0.2235043658,
+        "Total Loan Amount": 83141175.0,
+        "Share of Loan Amount": 0.2673883595,
+        "Defaulted Loans": 1521,
+        "Default Rate": 0.2099668691,
+        "Average Interest Rate": 0.1081656928,
+        "Average Loan Amount": 11477.24669
+      },
+      {
+        "key": "15k-<20k",
+        "Total Loans": 3264,
+        "Share of Loans": 0.1007065502,
+        "Total Loan Amount": 52750425.0,
+        "Share of Loan Amount": 0.1696493898,
+        "Defaulted Loans": 920,
+        "Default Rate": 0.2818627451,
+        "Average Interest Rate": 0.1167851641,
+        "Average Loan Amount": 16161.28217
+      },
+      {
+        "key": "20k+",
+        "Total Loans": 3142,
+        "Share of Loans": 0.0969423961,
+        "Total Loan Amount": 74484975.0,
+        "Share of Loan Amount": 0.2395493602,
+        "Defaulted Loans": 1062,
+        "Default Rate": 0.3380012731,
+        "Average Interest Rate": 0.1245879944,
+        "Average Loan Amount": 23706.23011
+      }
+    ],
+    "lti_band": [
+      {
+        "key": "Under 10%",
+        "Total Loans": 8904,
+        "Share of Loans": 0.2747215452,
+        "Total Loan Amount": 44262675.0,
+        "Share of Loan Amount": 0.1423521385,
+        "Defaulted Loans": 1032,
+        "Default Rate": 0.115902965,
+        "Average Interest Rate": 0.1054448681,
+        "Average Loan Amount": 4971.100067
+      },
+      {
+        "key": "10%-<20%",
+        "Total Loans": 12456,
+        "Share of Loans": 0.3843139675,
+        "Total Loan Amount": 114421450.0,
+        "Share of Loan Amount": 0.3679881095,
+        "Defaulted Loans": 1836,
+        "Default Rate": 0.1473988439,
+        "Average Interest Rate": 0.1089663346,
+        "Average Loan Amount": 9186.050899
+      },
+      {
+        "key": "20%-<30%",
+        "Total Loans": 6784,
+        "Share of Loans": 0.2093116535,
+        "Total Loan Amount": 85836600.0,
+        "Share of Loan Amount": 0.2760570519,
+        "Defaulted Loans": 1423,
+        "Default Rate": 0.2097582547,
+        "Average Interest Rate": 0.1145114588,
+        "Average Loan Amount": 12652.80071
+      },
+      {
+        "key": "30%-<40%",
+        "Total Loans": 2934,
+        "Share of Loans": 0.09052482182,
+        "Total Loan Amount": 43571575.0,
+        "Share of Loan Amount": 0.1401295082,
+        "Defaulted Loans": 1817,
+        "Default Rate": 0.6192910702,
+        "Average Interest Rate": 0.1169651977,
+        "Average Loan Amount": 14850.57089
+      },
+      {
+        "key": "40%+",
+        "Total Loans": 1333,
+        "Share of Loans": 0.04112801209,
+        "Total Loan Amount": 22845600.0,
+        "Share of Loan Amount": 0.07347319191,
+        "Defaulted Loans": 981,
+        "Default Rate": 0.7359339835,
+        "Average Interest Rate": 0.1160158244,
+        "Average Loan Amount": 17138.48462
+      }
+    ],
+    "interest_band": [
+      {
+        "key": "Under 8%",
+        "Total Loans": 7717,
+        "Share of Loans": 0.2380981765,
+        "Total Loan Amount": 65764650.0,
+        "Share of Loan Amount": 0.2115041299,
+        "Defaulted Loans": 723,
+        "Default Rate": 0.09368925748,
+        "Average Interest Rate": 0.06944632629,
+        "Average Loan Amount": 8522.048724
+      },
+      {
+        "key": "8%-<11%",
+        "Total Loans": 7107,
+        "Share of Loans": 0.2192774058,
+        "Total Loan Amount": 67069900.0,
+        "Share of Loan Amount": 0.2157019135,
+        "Defaulted Loans": 1075,
+        "Default Rate": 0.1512593218,
+        "Average Interest Rate": 0.0988206979,
+        "Average Loan Amount": 9437.160546
+      },
+      {
+        "key": "11%-<14%",
+        "Total Loans": 8935,
+        "Share of Loans": 0.2756780106,
+        "Total Loan Amount": 87673225.0,
+        "Share of Loan Amount": 0.281963778,
+        "Defaulted Loans": 1753,
+        "Default Rate": 0.1961947398,
+        "Average Interest Rate": 0.1249743705,
+        "Average Loan Amount": 9812.336318
+      },
+      {
+        "key": "14%-<17%",
+        "Total Loans": 4717,
+        "Share of Loans": 0.145537009,
+        "Total Loan Amount": 48887925.0,
+        "Share of Loan Amount": 0.1572272952,
+        "Defaulted Loans": 2326,
+        "Default Rate": 0.4931100276,
+        "Average Interest Rate": 0.1527998516,
+        "Average Loan Amount": 10364.19864
+      },
+      {
+        "key": "17%+",
+        "Total Loans": 841,
+        "Share of Loans": 0.02594798062,
+        "Total Loan Amount": 11687150.0,
+        "Share of Loan Amount": 0.03758676572,
+        "Defaulted Loans": 571,
+        "Default Rate": 0.6789536266,
+        "Average Interest Rate": 0.1834117717,
+        "Average Loan Amount": 13896.73008
+      },
+      {
+        "key": "Not recorded",
+        "Total Loans": 3094,
+        "Share of Loans": 0.09546141742,
+        "Total Loan Amount": 29855050.0,
+        "Share of Loan Amount": 0.09601611769,
+        "Defaulted Loans": 641,
+        "Default Rate": 0.2071751778,
+        "Average Interest Rate": null,
+        "Average Loan Amount": 9649.337427
+      }
+    ]
+  },
+  "segmentation": {
+    "risk_tier_by_partition": [
+      {
+        "risk_tier": "Tier 1 (Prime)",
+        "model_partition": "held_out_test",
+        "Total Loans": 4530,
+        "Default Rate": 0.04326710817
+      },
+      {
+        "risk_tier": "Tier 1 (Prime)",
+        "model_partition": "train_in_sample",
+        "Total Loans": 18185,
+        "Default Rate": 0.03552378334
+      },
+      {
+        "risk_tier": "Tier 2 (Moderate)",
+        "model_partition": "held_out_test",
+        "Total Loans": 874,
+        "Default Rate": 0.2185354691
+      },
+      {
+        "risk_tier": "Tier 2 (Moderate)",
+        "model_partition": "train_in_sample",
+        "Total Loans": 3425,
+        "Default Rate": 0.238540146
+      },
+      {
+        "risk_tier": "Tier 3 (High Default Risk)",
+        "model_partition": "held_out_test",
+        "Total Loans": 1079,
+        "Default Rate": 0.9555143652
+      },
+      {
+        "risk_tier": "Tier 3 (High Default Risk)",
+        "model_partition": "train_in_sample",
+        "Total Loans": 4318,
+        "Default Rate": 0.9745252432
+      }
+    ],
+    "loan_grade_by_risk_tier_loans": {
+      "A": {
+        "Tier 1 (Prime)": 9706,
+        "Tier 2 (Moderate)": 296,
+        "Tier 3 (High Default Risk)": 701
+      },
+      "B": {
+        "Tier 1 (Prime)": 8249,
+        "Tier 2 (Moderate)": 1067,
+        "Tier 3 (High Default Risk)": 1068
+      },
+      "C": {
+        "Tier 1 (Prime)": 4154,
+        "Tier 2 (Moderate)": 1536,
+        "Tier 3 (High Default Risk)": 746
+      },
+      "D": {
+        "Tier 1 (Prime)": 485,
+        "Tier 2 (Moderate)": 1050,
+        "Tier 3 (High Default Risk)": 2085
+      },
+      "E": {
+        "Tier 1 (Prime)": 107,
+        "Tier 2 (Moderate)": 289,
+        "Tier 3 (High Default Risk)": 567
+      },
+      "F": {
+        "Tier 1 (Prime)": 14,
+        "Tier 2 (Moderate)": 61,
+        "Tier 3 (High Default Risk)": 166
+      },
+      "G": {
+        "Tier 1 (Prime)": 0,
+        "Tier 2 (Moderate)": 0,
+        "Tier 3 (High Default Risk)": 64
+      }
+    },
+    "tier_rows_note": "Tier assignments on train_in_sample rows are in-sample predictions; compare tiers on held_out_test rows for model assessment."
+  },
+  "held_out_model_performance": {
+    "population": "held_out_test rows only; ignores every report filter",
+    "HO Applicants": 6483,
+    "HO Observed Defaults": 1418,
+    "HO Observed Default Rate": 0.2187258985,
+    "HO Mean Predicted Default Probability": 0.2194462337,
+    "HO True Positives": 1031,
+    "HO False Positives": 48,
+    "HO False Negatives": 387,
+    "HO True Negatives": 5017,
+    "HO Precision": 0.9555143652,
+    "HO Recall": 0.7270803949,
+    "HO F1 Score": 0.8257909491,
+    "Recomputed ROC-AUC": 0.9408792886,
+    "Recomputed PR-AUC (Average Precision)": 0.8954772542,
+    "score_bands_0_05": [
+      {
+        "key": "0.00-0.05",
+        "risk_tier": "Tier 1 (Prime)",
+        "HO Loans": 2525,
+        "HO Observed Defaults": 46
+      },
+      {
+        "key": "0.05-0.10",
+        "risk_tier": "Tier 1 (Prime)",
+        "HO Loans": 1380,
+        "HO Observed Defaults": 76
+      },
+      {
+        "key": "0.10-0.15",
+        "risk_tier": "Tier 1 (Prime)",
+        "HO Loans": 625,
+        "HO Observed Defaults": 74
+      },
+      {
+        "key": "0.15-0.20",
+        "risk_tier": "Tier 2 (Moderate)",
+        "HO Loans": 408,
+        "HO Observed Defaults": 70
+      },
+      {
+        "key": "0.20-0.25",
+        "risk_tier": "Tier 2 (Moderate)",
+        "HO Loans": 218,
+        "HO Observed Defaults": 40
+      },
+      {
+        "key": "0.25-0.30",
+        "risk_tier": "Tier 2 (Moderate)",
+        "HO Loans": 106,
+        "HO Observed Defaults": 34
+      },
+      {
+        "key": "0.30-0.35",
+        "risk_tier": "Tier 2 (Moderate)",
+        "HO Loans": 47,
+        "HO Observed Defaults": 13
+      },
+      {
+        "key": "0.35-0.40",
+        "risk_tier": "Tier 2 (Moderate)",
+        "HO Loans": 58,
+        "HO Observed Defaults": 16
+      },
+      {
+        "key": "0.40-0.45",
+        "risk_tier": "Tier 2 (Moderate)",
+        "HO Loans": 37,
+        "HO Observed Defaults": 18
+      },
+      {
+        "key": "0.45-0.50",
+        "risk_tier": "Tier 3 (High Default Risk)",
+        "HO Loans": 23,
+        "HO Observed Defaults": 7
+      },
+      {
+        "key": "0.50-0.55",
+        "risk_tier": "Tier 3 (High Default Risk)",
+        "HO Loans": 15,
+        "HO Observed Defaults": 8
+      },
+      {
+        "key": "0.55-0.60",
+        "risk_tier": "Tier 3 (High Default Risk)",
+        "HO Loans": 9,
+        "HO Observed Defaults": 4
+      },
+      {
+        "key": "0.60-0.65",
+        "risk_tier": "Tier 3 (High Default Risk)",
+        "HO Loans": 14,
+        "HO Observed Defaults": 7
+      },
+      {
+        "key": "0.65-0.70",
+        "risk_tier": "Tier 3 (High Default Risk)",
+        "HO Loans": 5,
+        "HO Observed Defaults": 3
+      },
+      {
+        "key": "0.70-0.75",
+        "risk_tier": "Tier 3 (High Default Risk)",
+        "HO Loans": 16,
+        "HO Observed Defaults": 14
+      },
+      {
+        "key": "0.75-0.80",
+        "risk_tier": "Tier 3 (High Default Risk)",
+        "HO Loans": 37,
+        "HO Observed Defaults": 34
+      },
+      {
+        "key": "0.80-0.85",
+        "risk_tier": "Tier 3 (High Default Risk)",
+        "HO Loans": 55,
+        "HO Observed Defaults": 50
+      },
+      {
+        "key": "0.85-0.90",
+        "risk_tier": "Tier 3 (High Default Risk)",
+        "HO Loans": 67,
+        "HO Observed Defaults": 66
+      },
+      {
+        "key": "0.90-0.95",
+        "risk_tier": "Tier 3 (High Default Risk)",
+        "HO Loans": 157,
+        "HO Observed Defaults": 157
+      },
+      {
+        "key": "0.95-1.00",
+        "risk_tier": "Tier 3 (High Default Risk)",
+        "HO Loans": 681,
+        "HO Observed Defaults": 681
+      }
+    ],
+    "verification": {
+      "confusion_matches_metadata": true,
+      "metrics_match_metadata_to_4dp": true,
+      "metadata_values": {
+        "roc_auc": 0.9409,
+        "pr_auc": 0.8955,
+        "precision": 0.9555,
+        "recall": 0.7271,
+        "f1_score": 0.8258
+      }
+    }
+  }
+}

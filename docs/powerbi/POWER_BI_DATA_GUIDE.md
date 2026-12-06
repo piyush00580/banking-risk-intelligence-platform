@@ -2,6 +2,8 @@
 
 Phase 9.1 prepares data sources for a later Power BI implementation. No `.pbix` file or finished dashboard is included in this milestone.
 
+> **Phase 9.6:** the Credit Risk dashboard builds on `credit_scored.csv` and is specified in [`credit_risk/README.md`](credit_risk/README.md): Power Query, DAX, theme, data model, page specification and validation. The dashboard uses the CSV, not the PostgreSQL views, because the views hold a differently cleaned population and no model scores ([`credit_risk/DATA_MODEL.md`](credit_risk/DATA_MODEL.md)).
+
 ## Local prerequisites
 
 - PostgreSQL connection details: host `localhost`, port `5432`, database `banking_risk_intelligence`, and a database role authorized to read the credit tables and create views. The repository's credit loader uses the `postgres` role. Supply the password through your local PostgreSQL/Power BI credential prompt; do not put passwords in this guide, SQL files, or source control.
