@@ -27,6 +27,8 @@
       "categorical": ["#2E5C94", "#14938D", "#CA9740", "#864A81", "#6E9B55", "#79B0E8"],
       "outcome": { "nonDefault": "#73A9E1", "default": "#A04037" },
       "riskTier": { "tier1": "#58B483", "tier2": "#B26F19", "tier3": "#96372F" },
+      "fraudRiskCategory": { "low": "#58B483", "moderate": "#CA9740", "high": "#A86018", "veryHigh": "#8C2626" },
+      "fraudOutcome": { "legitimate": "#73A9E1", "fraud": "#A04037" },
       "population": { "heldOut": "#2E5C94", "inSample": "#6FB2E9", "portfolio": "#4B5363" },
       "sequentialTeal": ["#60B9B8", "#1D989A", "#00767B", "#00535D", "#003540"],
       "heatRisk": ["#EFE3D6", "#E7C6B9", "#DBA595"],

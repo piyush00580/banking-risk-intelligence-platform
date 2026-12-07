@@ -1,6 +1,6 @@
 # BRI Ledger: visual identity for the Banking Risk Intelligence Platform
 
-**Status:** adopted for the Phase 9.6 Power BI Credit Risk Dashboard. It is the design foundation for the Phase 9.9 React redesign.
+**Status:** adopted for the Phase 9.6 Power BI Credit Risk Dashboard and reused unchanged, apart from two added fraud colour roles, by the Phase 9.7 Power BI Fraud Intelligence Dashboard. Both reports import the same theme file. It is the design foundation for the Phase 9.9 React redesign.
 **Token source of truth:** [`design_tokens.json`](design_tokens.json). The Power BI theme ([`../powerbi/credit_risk/theme/BRI_Ledger_theme.json`](../powerbi/credit_risk/theme/BRI_Ledger_theme.json)) uses only colours from that file; a test enforces this.
 
 ---
@@ -60,6 +60,8 @@ Every categorical set was checked with the dataviz palette validator (OKLCH ligh
 | Categorical, fixed order (never cycled) | `data.categorical[0..5]` | `#2E5C94` navy · `#14938D` teal · `#CA9740` ochre · `#864A81` plum · `#6E9B55` moss · `#79B0E8` sky | PASS (worst CVD ΔE 12.9) |
 | Observed outcome | `data.outcome` | non-default `#73A9E1` · default `#A04037` | PASS (CVD ΔE 26.1) |
 | Risk tier | `data.riskTier` | Tier 1 `#58B483` · Tier 2 `#B26F19` · Tier 3 `#96372F` | PASS, all pairs (CVD ΔE 12.2) |
+| Fraud risk category (Phase 9.7) | `data.fraudRiskCategory` | Low `#58B483` · Moderate `#CA9740` · High `#A86018` · Very High `#8C2626` | PASS, all pairs (CVD ΔE 8.2, normal-vision ΔE 15.1). Low and Moderate are under 3 : 1, so category names are always shown. |
+| Fraud observed outcome (Phase 9.7) | `data.fraudOutcome` | legitimate `#73A9E1` · fraud `#A04037` | Same validated pair as `data.outcome` (CVD ΔE 26.1) |
 | Population | `data.population` | held-out `#2E5C94` · in-sample `#6FB2E9` · portfolio `#4B5363` | PASS (CVD ΔE 27.1) |
 | Sequential magnitude | `data.sequentialTeal` | `#60B9B8 → #1D989A → #00767B → #00535D → #003540` | PASS ordinal (monotone L, light end 2.06 : 1) |
 | Heat for cells holding risk values | `data.heatRisk` | `#EFE3D6 → #E7C6B9 → #DBA595` | Ink text ≥ 7.3 : 1 on every step |
@@ -82,8 +84,8 @@ Risk colour is a **ladder**: green → ochre → red, with lightness falling as 
 
 Rules:
 
-1. Red means **risk or default**, never "negative change" or "series 4".
-2. Tier colours belong to model tiers only. A Tier 3 bar is red because of its tier, not its value.
+1. Red means **risk, default or fraud**, never "negative change" or "series 4".
+2. Tier colours belong to model tiers only. A Tier 3 bar is red because of its tier, not its value. The fraud report (Phase 9.7) has four risk categories, so it uses its own four-step ladder, `data.fraudRiskCategory`, with the same green → ochre → red order and falling lightness. Credit tiers and fraud categories are different scales and never appear in one legend.
 3. Rates of default use risk red regardless of how high or low they are. Do not grade them green to red: a 10% default rate is not "good".
 4. Never encode risk with colour alone. The tier name, a label or a table column always accompanies it.
 
