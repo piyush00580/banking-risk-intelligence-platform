@@ -1,0 +1,969 @@
+// =====================================================================================
+// Fraud Intelligence Dashboard — DAX measures (Phase 9.7)
+//
+// HOW TO USE
+//   Power BI Desktop > DAX query view > paste this whole file > Run.
+//   * Each MEASURE shows an "Update model: Add new measure" CodeLens; choose
+//     "Update model with changes" to add all of them to the 'Fraud Measures' table.
+//   * The EVALUATE queries at the end return the values to compare with
+//     docs/powerbi/fraud/validation/expected_measure_values.json.
+//   After adding, set each measure's Format and Display folder from the "///" line above it
+//   (DAX query view does not carry those properties). DAX_MEASURES.md lists them too.
+//
+// RULES THESE MEASURES FOLLOW
+//   * Every row of 'Fraud Transactions' is a held-out benchmark test transaction. All figures are
+//     fixed benchmark figures: none of them responds to report filters.
+//   * Base measures (counts, averages, median) explicitly REMOVEFILTERS from 'Fraud Transactions'
+//     and from each of the 5 connected dimensions in model/semantic_model.json, then select
+//     Evaluation Partition = "held_out_test". No slicer, cross-filter or page filter can change them.
+//   * Derived measures (precision, recall, rates, shares) only combine isolated measures or read the
+//     disconnected metadata tables. Validation query 3 checks this under eight simulated filters.
+//   * Axis measures ("... by Risk Category", "... by Probability Band", "... by Amount Band",
+//     "... by Outcome") clear the same tables, then re-apply ONLY the category, band or outcome
+//     that the visual itself groups by (ISINSCOPE), never a slicer.
+//   * Every ratio uses DIVIDE with the stated denominator. Nothing is zero-filled: an empty band
+//     has a count of 0 and a blank rate.
+//   * Accuracy is deliberately not provided: at 0.17% prevalence it would be 99.95% for a model
+//     that flags nothing useful.
+//   * No measure reads credit-risk data, and there is no composite score.
+//
+// "///" line format:  folder | format string | description
+// =====================================================================================
+DEFINE
+
+    // ---------------------------------------------------------------- Benchmark overview (held-out; ignores all report filters)
+    /// Benchmark Overview | #,0 | Held-out benchmark test transactions (56,746). Ignores every report filter.
+    MEASURE 'Fraud Measures'[Total Test Transactions] =
+        CALCULATE (
+            COUNTROWS ( 'Fraud Transactions' ),
+            -- Benchmark isolation: clear the fact table and all 5 connected dimensions explicitly.
+            REMOVEFILTERS ( 'Fraud Transactions' ),
+            REMOVEFILTERS ( 'Actual Outcome' ),
+            REMOVEFILTERS ( 'Predicted Outcome' ),
+            REMOVEFILTERS ( 'Risk Category' ),
+            REMOVEFILTERS ( 'Probability Band' ),
+            REMOVEFILTERS ( 'Amount Band' ),
+            'Fraud Transactions'[Evaluation Partition] = "held_out_test"
+        )
+
+    /// Benchmark Overview | #,0 | Test transactions with observed Class = 1 (fraud).
+    MEASURE 'Fraud Measures'[Actual Fraud Transactions] =
+        CALCULATE (
+            COUNTROWS ( 'Fraud Transactions' ),
+            -- Benchmark isolation: clear the fact table and all 5 connected dimensions explicitly.
+            REMOVEFILTERS ( 'Fraud Transactions' ),
+            REMOVEFILTERS ( 'Actual Outcome' ),
+            REMOVEFILTERS ( 'Predicted Outcome' ),
+            REMOVEFILTERS ( 'Risk Category' ),
+            REMOVEFILTERS ( 'Probability Band' ),
+            REMOVEFILTERS ( 'Amount Band' ),
+            'Fraud Transactions'[Evaluation Partition] = "held_out_test",
+            'Fraud Transactions'[Actual Class] = 1
+        ) + 0
+
+    /// Benchmark Overview | #,0 | Test transactions with observed Class = 0 (legitimate).
+    MEASURE 'Fraud Measures'[Legitimate Transactions] =
+        CALCULATE (
+            COUNTROWS ( 'Fraud Transactions' ),
+            -- Benchmark isolation: clear the fact table and all 5 connected dimensions explicitly.
+            REMOVEFILTERS ( 'Fraud Transactions' ),
+            REMOVEFILTERS ( 'Actual Outcome' ),
+            REMOVEFILTERS ( 'Predicted Outcome' ),
+            REMOVEFILTERS ( 'Risk Category' ),
+            REMOVEFILTERS ( 'Probability Band' ),
+            REMOVEFILTERS ( 'Amount Band' ),
+            'Fraud Transactions'[Evaluation Partition] = "held_out_test",
+            'Fraud Transactions'[Actual Class] = 0
+        ) + 0
+
+    /// Benchmark Overview | 0.000% | Actual fraud / all test transactions. The class imbalance every other metric must be read against.
+    MEASURE 'Fraud Measures'[Fraud Prevalence] =
+        DIVIDE ( [Actual Fraud Transactions], [Total Test Transactions] )
+
+    /// Benchmark Overview | #,0 | Test transactions the model flags as fraud (probability >= 0.35).
+    MEASURE 'Fraud Measures'[Predicted Fraud Transactions] =
+        CALCULATE (
+            COUNTROWS ( 'Fraud Transactions' ),
+            -- Benchmark isolation: clear the fact table and all 5 connected dimensions explicitly.
+            REMOVEFILTERS ( 'Fraud Transactions' ),
+            REMOVEFILTERS ( 'Actual Outcome' ),
+            REMOVEFILTERS ( 'Predicted Outcome' ),
+            REMOVEFILTERS ( 'Risk Category' ),
+            REMOVEFILTERS ( 'Probability Band' ),
+            REMOVEFILTERS ( 'Amount Band' ),
+            'Fraud Transactions'[Evaluation Partition] = "held_out_test",
+            'Fraud Transactions'[Predicted Class] = 1
+        ) + 0
+
+    /// Benchmark Overview | #,0 | Test transactions the model does not flag (probability < 0.35).
+    MEASURE 'Fraud Measures'[Predicted Legitimate Transactions] =
+        CALCULATE (
+            COUNTROWS ( 'Fraud Transactions' ),
+            -- Benchmark isolation: clear the fact table and all 5 connected dimensions explicitly.
+            REMOVEFILTERS ( 'Fraud Transactions' ),
+            REMOVEFILTERS ( 'Actual Outcome' ),
+            REMOVEFILTERS ( 'Predicted Outcome' ),
+            REMOVEFILTERS ( 'Risk Category' ),
+            REMOVEFILTERS ( 'Probability Band' ),
+            REMOVEFILTERS ( 'Amount Band' ),
+            'Fraud Transactions'[Evaluation Partition] = "held_out_test",
+            'Fraud Transactions'[Predicted Class] = 0
+        ) + 0
+
+    /// Benchmark Overview | 0.000% | Mean model score over all test transactions. A model output, not a calibrated loss probability.
+    MEASURE 'Fraud Measures'[Average Fraud Probability] =
+        CALCULATE (
+            AVERAGE ( 'Fraud Transactions'[Fraud Probability] ),
+            -- Benchmark isolation: clear the fact table and all 5 connected dimensions explicitly.
+            REMOVEFILTERS ( 'Fraud Transactions' ),
+            REMOVEFILTERS ( 'Actual Outcome' ),
+            REMOVEFILTERS ( 'Predicted Outcome' ),
+            REMOVEFILTERS ( 'Risk Category' ),
+            REMOVEFILTERS ( 'Probability Band' ),
+            REMOVEFILTERS ( 'Amount Band' ),
+            'Fraud Transactions'[Evaluation Partition] = "held_out_test"
+        )
+
+    /// Benchmark Overview | #,0.00 | Mean benchmark transaction amount (source amount units). Skewed by a few large amounts; see the median.
+    MEASURE 'Fraud Measures'[Average Transaction Amount] =
+        CALCULATE (
+            AVERAGE ( 'Fraud Transactions'[Transaction Amount] ),
+            -- Benchmark isolation: clear the fact table and all 5 connected dimensions explicitly.
+            REMOVEFILTERS ( 'Fraud Transactions' ),
+            REMOVEFILTERS ( 'Actual Outcome' ),
+            REMOVEFILTERS ( 'Predicted Outcome' ),
+            REMOVEFILTERS ( 'Risk Category' ),
+            REMOVEFILTERS ( 'Probability Band' ),
+            REMOVEFILTERS ( 'Amount Band' ),
+            'Fraud Transactions'[Evaluation Partition] = "held_out_test"
+        )
+
+    /// Benchmark Overview | #,0.00 | Median benchmark transaction amount (source amount units).
+    MEASURE 'Fraud Measures'[Median Transaction Amount] =
+        CALCULATE (
+            MEDIAN ( 'Fraud Transactions'[Transaction Amount] ),
+            -- Benchmark isolation: clear the fact table and all 5 connected dimensions explicitly.
+            REMOVEFILTERS ( 'Fraud Transactions' ),
+            REMOVEFILTERS ( 'Actual Outcome' ),
+            REMOVEFILTERS ( 'Predicted Outcome' ),
+            REMOVEFILTERS ( 'Risk Category' ),
+            REMOVEFILTERS ( 'Probability Band' ),
+            REMOVEFILTERS ( 'Amount Band' ),
+            'Fraud Transactions'[Evaluation Partition] = "held_out_test"
+        )
+
+
+    // ---------------------------------------------------------------- Classification performance (held-out; ignores all report filters)
+    /// Classification Performance | #,0 | Held-out: Fraud and flagged.
+    MEASURE 'Fraud Measures'[True Positives] =
+        CALCULATE (
+            COUNTROWS ( 'Fraud Transactions' ),
+            -- Benchmark isolation: clear the fact table and all 5 connected dimensions explicitly.
+            REMOVEFILTERS ( 'Fraud Transactions' ),
+            REMOVEFILTERS ( 'Actual Outcome' ),
+            REMOVEFILTERS ( 'Predicted Outcome' ),
+            REMOVEFILTERS ( 'Risk Category' ),
+            REMOVEFILTERS ( 'Probability Band' ),
+            REMOVEFILTERS ( 'Amount Band' ),
+            'Fraud Transactions'[Evaluation Partition] = "held_out_test",
+            'Fraud Transactions'[Actual Class] = 1,
+            'Fraud Transactions'[Predicted Class] = 1
+        ) + 0
+
+    /// Classification Performance | #,0 | Held-out: Legitimate but flagged (false alarm).
+    MEASURE 'Fraud Measures'[False Positives] =
+        CALCULATE (
+            COUNTROWS ( 'Fraud Transactions' ),
+            -- Benchmark isolation: clear the fact table and all 5 connected dimensions explicitly.
+            REMOVEFILTERS ( 'Fraud Transactions' ),
+            REMOVEFILTERS ( 'Actual Outcome' ),
+            REMOVEFILTERS ( 'Predicted Outcome' ),
+            REMOVEFILTERS ( 'Risk Category' ),
+            REMOVEFILTERS ( 'Probability Band' ),
+            REMOVEFILTERS ( 'Amount Band' ),
+            'Fraud Transactions'[Evaluation Partition] = "held_out_test",
+            'Fraud Transactions'[Actual Class] = 0,
+            'Fraud Transactions'[Predicted Class] = 1
+        ) + 0
+
+    /// Classification Performance | #,0 | Held-out: Legitimate and not flagged.
+    MEASURE 'Fraud Measures'[True Negatives] =
+        CALCULATE (
+            COUNTROWS ( 'Fraud Transactions' ),
+            -- Benchmark isolation: clear the fact table and all 5 connected dimensions explicitly.
+            REMOVEFILTERS ( 'Fraud Transactions' ),
+            REMOVEFILTERS ( 'Actual Outcome' ),
+            REMOVEFILTERS ( 'Predicted Outcome' ),
+            REMOVEFILTERS ( 'Risk Category' ),
+            REMOVEFILTERS ( 'Probability Band' ),
+            REMOVEFILTERS ( 'Amount Band' ),
+            'Fraud Transactions'[Evaluation Partition] = "held_out_test",
+            'Fraud Transactions'[Actual Class] = 0,
+            'Fraud Transactions'[Predicted Class] = 0
+        ) + 0
+
+    /// Classification Performance | #,0 | Held-out: Fraud but not flagged (missed fraud).
+    MEASURE 'Fraud Measures'[False Negatives] =
+        CALCULATE (
+            COUNTROWS ( 'Fraud Transactions' ),
+            -- Benchmark isolation: clear the fact table and all 5 connected dimensions explicitly.
+            REMOVEFILTERS ( 'Fraud Transactions' ),
+            REMOVEFILTERS ( 'Actual Outcome' ),
+            REMOVEFILTERS ( 'Predicted Outcome' ),
+            REMOVEFILTERS ( 'Risk Category' ),
+            REMOVEFILTERS ( 'Probability Band' ),
+            REMOVEFILTERS ( 'Amount Band' ),
+            'Fraud Transactions'[Evaluation Partition] = "held_out_test",
+            'Fraud Transactions'[Actual Class] = 1,
+            'Fraud Transactions'[Predicted Class] = 0
+        ) + 0
+
+    /// Classification Performance | 0.00% | TP / (TP + FP): of the transactions flagged, the share that were fraud.
+    MEASURE 'Fraud Measures'[Precision] =
+        DIVIDE ( [True Positives], [True Positives] + [False Positives] )
+
+    /// Classification Performance | 0.00% | TP / (TP + FN): of the actual frauds, the share the model flagged.
+    MEASURE 'Fraud Measures'[Recall] =
+        DIVIDE ( [True Positives], [True Positives] + [False Negatives] )
+
+    /// Classification Performance | 0.00% | 2PR / (P + R): harmonic mean of precision and recall.
+    MEASURE 'Fraud Measures'[F1 Score] =
+        VAR P = [Precision]
+        VAR R = [Recall]
+        RETURN DIVIDE ( 2 * P * R, P + R )
+
+    /// Classification Performance | 0.0000% | FP / (FP + TN): share of legitimate transactions wrongly flagged.
+    MEASURE 'Fraud Measures'[False Positive Rate] =
+        DIVIDE ( [False Positives], [False Positives] + [True Negatives] )
+
+    /// Classification Performance | 0.00% | FN / (FN + TP): share of actual frauds missed (1 - recall).
+    MEASURE 'Fraud Measures'[False Negative Rate] =
+        DIVIDE ( [False Negatives], [False Negatives] + [True Positives] )
+
+    /// Classification Performance | 0.0000% | TN / (TN + FP): share of legitimate transactions correctly left unflagged.
+    MEASURE 'Fraud Measures'[Specificity] =
+        DIVIDE ( [True Negatives], [True Negatives] + [False Positives] )
+
+    /// Classification Performance | 0.00% | Held-out PR-AUC (average precision) as saved in fraud_kpi_summary.csv (threshold-independent).
+    MEASURE 'Fraud Measures'[PR-AUC] =
+        MAXX ( ALL ( 'Fraud Benchmark KPIs' ), 'Fraud Benchmark KPIs'[PR-AUC (Average Precision)] )
+
+    /// Classification Performance | 0.00% | Held-out ROC-AUC as saved in fraud_kpi_summary.csv (threshold-independent).
+    MEASURE 'Fraud Measures'[ROC-AUC] =
+        MAXX ( ALL ( 'Fraud Benchmark KPIs' ), 'Fraud Benchmark KPIs'[ROC-AUC] )
+
+    /// Classification Performance | 0.00 | Saved decision threshold from the model metadata (0.35).
+    MEASURE 'Fraud Measures'[Decision Threshold] =
+        MAXX ( ALL ( 'Fraud Model Info' ), 'Fraud Model Info'[Decision Threshold] )
+
+    /// Classification Performance | #,0 | Confusion-matrix cell count for the Cell in context. Keeps the disconnected 'Confusion Matrix Layout' context on purpose; the counts themselves are isolated base measures.
+    MEASURE 'Fraud Measures'[Confusion Count] =
+        SWITCH (
+            SELECTEDVALUE ( 'Confusion Matrix Layout'[Cell] ),
+            "TP", [True Positives],
+            "FP", [False Positives],
+            "FN", [False Negatives],
+            "TN", [True Negatives]
+        )
+
+    /// Classification Performance | 0.00% | Cell count / its ACTUAL row total (actual fraud or actual legitimate).
+    MEASURE 'Fraud Measures'[Confusion Share of Actual] =
+        VAR Actual = SELECTEDVALUE ( 'Confusion Matrix Layout'[Actual Outcome] )
+        VAR RowTotal =
+            SWITCH ( Actual, "Fraud", [Actual Fraud Transactions], "Legitimate", [Legitimate Transactions] )
+        RETURN DIVIDE ( [Confusion Count], RowTotal )
+
+
+    // ---------------------------------------------------------------- Risk segmentation (held-out; axis measures keep only their own grouping)
+    /// Risk Segmentation | #,0 | Test transactions in the Low risk category (probability < 0.10).
+    MEASURE 'Fraud Measures'[Low Risk Transactions] =
+        CALCULATE (
+            COUNTROWS ( 'Fraud Transactions' ),
+            -- Benchmark isolation: clear the fact table and all 5 connected dimensions explicitly.
+            REMOVEFILTERS ( 'Fraud Transactions' ),
+            REMOVEFILTERS ( 'Actual Outcome' ),
+            REMOVEFILTERS ( 'Predicted Outcome' ),
+            REMOVEFILTERS ( 'Risk Category' ),
+            REMOVEFILTERS ( 'Probability Band' ),
+            REMOVEFILTERS ( 'Amount Band' ),
+            'Fraud Transactions'[Evaluation Partition] = "held_out_test",
+            'Fraud Transactions'[Risk Category Key] = "low"
+        ) + 0
+
+    /// Risk Segmentation | #,0 | Test transactions in the Moderate risk category (0.10 <= probability < 0.35).
+    MEASURE 'Fraud Measures'[Moderate Risk Transactions] =
+        CALCULATE (
+            COUNTROWS ( 'Fraud Transactions' ),
+            -- Benchmark isolation: clear the fact table and all 5 connected dimensions explicitly.
+            REMOVEFILTERS ( 'Fraud Transactions' ),
+            REMOVEFILTERS ( 'Actual Outcome' ),
+            REMOVEFILTERS ( 'Predicted Outcome' ),
+            REMOVEFILTERS ( 'Risk Category' ),
+            REMOVEFILTERS ( 'Probability Band' ),
+            REMOVEFILTERS ( 'Amount Band' ),
+            'Fraud Transactions'[Evaluation Partition] = "held_out_test",
+            'Fraud Transactions'[Risk Category Key] = "moderate"
+        ) + 0
+
+    /// Risk Segmentation | #,0 | Test transactions in the High risk category (0.35 <= probability < 0.75).
+    MEASURE 'Fraud Measures'[High Risk Transactions] =
+        CALCULATE (
+            COUNTROWS ( 'Fraud Transactions' ),
+            -- Benchmark isolation: clear the fact table and all 5 connected dimensions explicitly.
+            REMOVEFILTERS ( 'Fraud Transactions' ),
+            REMOVEFILTERS ( 'Actual Outcome' ),
+            REMOVEFILTERS ( 'Predicted Outcome' ),
+            REMOVEFILTERS ( 'Risk Category' ),
+            REMOVEFILTERS ( 'Probability Band' ),
+            REMOVEFILTERS ( 'Amount Band' ),
+            'Fraud Transactions'[Evaluation Partition] = "held_out_test",
+            'Fraud Transactions'[Risk Category Key] = "high"
+        ) + 0
+
+    /// Risk Segmentation | #,0 | Test transactions in the Very High risk category (probability >= 0.75).
+    MEASURE 'Fraud Measures'[Very High Risk Transactions] =
+        CALCULATE (
+            COUNTROWS ( 'Fraud Transactions' ),
+            -- Benchmark isolation: clear the fact table and all 5 connected dimensions explicitly.
+            REMOVEFILTERS ( 'Fraud Transactions' ),
+            REMOVEFILTERS ( 'Actual Outcome' ),
+            REMOVEFILTERS ( 'Predicted Outcome' ),
+            REMOVEFILTERS ( 'Risk Category' ),
+            REMOVEFILTERS ( 'Probability Band' ),
+            REMOVEFILTERS ( 'Amount Band' ),
+            'Fraud Transactions'[Evaluation Partition] = "held_out_test",
+            'Fraud Transactions'[Risk Category Key] = "very_high"
+        ) + 0
+
+    /// Risk Segmentation | #,0 | Test transactions for the risk category (and outcome) the visual groups by. Slicers and other filters are ignored; the four categories sum to 56,746.
+    MEASURE 'Fraud Measures'[Transactions by Risk Category] =
+        -- 1. Capture only the visual's own grouping. ISINSCOPE is TRUE for an axis, legend, row or
+        --    column the visual groups by, and FALSE for slicers, page/report filters and cross-filters.
+        VAR CategoryInScope = ISINSCOPE ( 'Risk Category'[Risk Category] ) || ISINSCOPE ( 'Risk Category'[Risk Category Key] )
+        VAR AxisCategory = SELECTEDVALUE ( 'Risk Category'[Risk Category Key] )
+        VAR ActualInScope = ISINSCOPE ( 'Actual Outcome'[Actual Outcome] ) || ISINSCOPE ( 'Actual Outcome'[Actual Class] )
+        VAR AxisActual = SELECTEDVALUE ( 'Actual Outcome'[Actual Class] )
+        VAR PredictedInScope = ISINSCOPE ( 'Predicted Outcome'[Predicted Outcome] ) || ISINSCOPE ( 'Predicted Outcome'[Predicted Class] )
+        VAR AxisPredicted = SELECTEDVALUE ( 'Predicted Outcome'[Predicted Class] )
+        -- 2. Clear every connected table, select the held-out benchmark rows, then re-apply only the
+        --    captured axis members on the matching fact columns. Axes not in scope are not filtered.
+        VAR BenchmarkRows =
+            CALCULATETABLE (
+                'Fraud Transactions',
+                -- Benchmark isolation: clear the fact table and all 5 connected dimensions explicitly.
+                REMOVEFILTERS ( 'Fraud Transactions' ),
+                REMOVEFILTERS ( 'Actual Outcome' ),
+                REMOVEFILTERS ( 'Predicted Outcome' ),
+                REMOVEFILTERS ( 'Risk Category' ),
+                REMOVEFILTERS ( 'Probability Band' ),
+                REMOVEFILTERS ( 'Amount Band' ),
+                'Fraud Transactions'[Evaluation Partition] = "held_out_test",
+                -- Re-apply a captured axis member only when that axis is in scope; otherwise keep all values.
+                FILTER ( ALL ( 'Fraud Transactions'[Risk Category Key] ), NOT CategoryInScope || 'Fraud Transactions'[Risk Category Key] = AxisCategory ),
+                FILTER ( ALL ( 'Fraud Transactions'[Actual Class] ), NOT ActualInScope || 'Fraud Transactions'[Actual Class] = AxisActual ),
+                FILTER ( ALL ( 'Fraud Transactions'[Predicted Class] ), NOT PredictedInScope || 'Fraud Transactions'[Predicted Class] = AxisPredicted )
+            )
+        RETURN
+            COUNTROWS ( BenchmarkRows ) + 0
+
+    /// Risk Segmentation | #,0 | Actual frauds for the risk category the visual groups by. Same isolation as Transactions by Risk Category.
+    MEASURE 'Fraud Measures'[Actual Fraud by Risk Category] =
+        -- 1. Capture only the visual's own grouping. ISINSCOPE is TRUE for an axis, legend, row or
+        --    column the visual groups by, and FALSE for slicers, page/report filters and cross-filters.
+        VAR CategoryInScope = ISINSCOPE ( 'Risk Category'[Risk Category] ) || ISINSCOPE ( 'Risk Category'[Risk Category Key] )
+        VAR AxisCategory = SELECTEDVALUE ( 'Risk Category'[Risk Category Key] )
+        VAR ActualInScope = ISINSCOPE ( 'Actual Outcome'[Actual Outcome] ) || ISINSCOPE ( 'Actual Outcome'[Actual Class] )
+        VAR AxisActual = SELECTEDVALUE ( 'Actual Outcome'[Actual Class] )
+        VAR PredictedInScope = ISINSCOPE ( 'Predicted Outcome'[Predicted Outcome] ) || ISINSCOPE ( 'Predicted Outcome'[Predicted Class] )
+        VAR AxisPredicted = SELECTEDVALUE ( 'Predicted Outcome'[Predicted Class] )
+        -- 2. Clear every connected table, select the held-out benchmark rows, then re-apply only the
+        --    captured axis members on the matching fact columns. Axes not in scope are not filtered.
+        VAR BenchmarkRows =
+            CALCULATETABLE (
+                'Fraud Transactions',
+                -- Benchmark isolation: clear the fact table and all 5 connected dimensions explicitly.
+                REMOVEFILTERS ( 'Fraud Transactions' ),
+                REMOVEFILTERS ( 'Actual Outcome' ),
+                REMOVEFILTERS ( 'Predicted Outcome' ),
+                REMOVEFILTERS ( 'Risk Category' ),
+                REMOVEFILTERS ( 'Probability Band' ),
+                REMOVEFILTERS ( 'Amount Band' ),
+                'Fraud Transactions'[Evaluation Partition] = "held_out_test",
+                -- Re-apply a captured axis member only when that axis is in scope; otherwise keep all values.
+                FILTER ( ALL ( 'Fraud Transactions'[Risk Category Key] ), NOT CategoryInScope || 'Fraud Transactions'[Risk Category Key] = AxisCategory ),
+                FILTER ( ALL ( 'Fraud Transactions'[Actual Class] ), NOT ActualInScope || 'Fraud Transactions'[Actual Class] = AxisActual ),
+                FILTER ( ALL ( 'Fraud Transactions'[Predicted Class] ), NOT PredictedInScope || 'Fraud Transactions'[Predicted Class] = AxisPredicted )
+            )
+        RETURN
+            COUNTROWS ( FILTER ( BenchmarkRows, 'Fraud Transactions'[Actual Class] = 1 ) ) + 0
+
+    /// Risk Segmentation | 0.000% | Category transactions / all test transactions.
+    MEASURE 'Fraud Measures'[Share of Transactions by Risk Category] =
+        DIVIDE ( [Transactions by Risk Category], [Total Test Transactions] )
+
+    /// Risk Segmentation | 0.00% | Actual frauds in the category / transactions in the category. Blank for an empty category.
+    MEASURE 'Fraud Measures'[Actual Fraud Rate by Risk Category] =
+        DIVIDE ( [Actual Fraud by Risk Category], [Transactions by Risk Category] )
+
+    /// Risk Segmentation | 0.0% | Actual frauds in the category / all actual frauds (where the 95 frauds were scored).
+    MEASURE 'Fraud Measures'[Share of Actual Fraud by Risk Category] =
+        DIVIDE ( [Actual Fraud by Risk Category], [Actual Fraud Transactions] )
+
+    /// Risk Segmentation | 0.000% | Mean model score of the transactions in the category the visual groups by.
+    MEASURE 'Fraud Measures'[Average Fraud Score by Risk Category] =
+        -- 1. Capture only the visual's own grouping. ISINSCOPE is TRUE for an axis, legend, row or
+        --    column the visual groups by, and FALSE for slicers, page/report filters and cross-filters.
+        VAR CategoryInScope = ISINSCOPE ( 'Risk Category'[Risk Category] ) || ISINSCOPE ( 'Risk Category'[Risk Category Key] )
+        VAR AxisCategory = SELECTEDVALUE ( 'Risk Category'[Risk Category Key] )
+        VAR ActualInScope = ISINSCOPE ( 'Actual Outcome'[Actual Outcome] ) || ISINSCOPE ( 'Actual Outcome'[Actual Class] )
+        VAR AxisActual = SELECTEDVALUE ( 'Actual Outcome'[Actual Class] )
+        VAR PredictedInScope = ISINSCOPE ( 'Predicted Outcome'[Predicted Outcome] ) || ISINSCOPE ( 'Predicted Outcome'[Predicted Class] )
+        VAR AxisPredicted = SELECTEDVALUE ( 'Predicted Outcome'[Predicted Class] )
+        -- 2. Clear every connected table, select the held-out benchmark rows, then re-apply only the
+        --    captured axis members on the matching fact columns. Axes not in scope are not filtered.
+        VAR BenchmarkRows =
+            CALCULATETABLE (
+                'Fraud Transactions',
+                -- Benchmark isolation: clear the fact table and all 5 connected dimensions explicitly.
+                REMOVEFILTERS ( 'Fraud Transactions' ),
+                REMOVEFILTERS ( 'Actual Outcome' ),
+                REMOVEFILTERS ( 'Predicted Outcome' ),
+                REMOVEFILTERS ( 'Risk Category' ),
+                REMOVEFILTERS ( 'Probability Band' ),
+                REMOVEFILTERS ( 'Amount Band' ),
+                'Fraud Transactions'[Evaluation Partition] = "held_out_test",
+                -- Re-apply a captured axis member only when that axis is in scope; otherwise keep all values.
+                FILTER ( ALL ( 'Fraud Transactions'[Risk Category Key] ), NOT CategoryInScope || 'Fraud Transactions'[Risk Category Key] = AxisCategory ),
+                FILTER ( ALL ( 'Fraud Transactions'[Actual Class] ), NOT ActualInScope || 'Fraud Transactions'[Actual Class] = AxisActual ),
+                FILTER ( ALL ( 'Fraud Transactions'[Predicted Class] ), NOT PredictedInScope || 'Fraud Transactions'[Predicted Class] = AxisPredicted )
+            )
+        RETURN
+            AVERAGEX ( BenchmarkRows, 'Fraud Transactions'[Fraud Probability] )
+
+
+    // ---------------------------------------------------------------- Score distribution (held-out; axis measures keep only their own grouping)
+    /// Score Distribution | #,0 | Test transactions for the probability band (and outcome) the visual groups by. Slicers are ignored; the 10 bands sum to 56,746.
+    MEASURE 'Fraud Measures'[Transactions by Probability Band] =
+        -- 1. Capture only the visual's own grouping. ISINSCOPE is TRUE for an axis, legend, row or
+        --    column the visual groups by, and FALSE for slicers, page/report filters and cross-filters.
+        VAR BandInScope = ISINSCOPE ( 'Probability Band'[Probability Band] )
+        VAR AxisBand = SELECTEDVALUE ( 'Probability Band'[Probability Band] )
+        VAR ActualInScope = ISINSCOPE ( 'Actual Outcome'[Actual Outcome] ) || ISINSCOPE ( 'Actual Outcome'[Actual Class] )
+        VAR AxisActual = SELECTEDVALUE ( 'Actual Outcome'[Actual Class] )
+        VAR PredictedInScope = ISINSCOPE ( 'Predicted Outcome'[Predicted Outcome] ) || ISINSCOPE ( 'Predicted Outcome'[Predicted Class] )
+        VAR AxisPredicted = SELECTEDVALUE ( 'Predicted Outcome'[Predicted Class] )
+        -- 2. Clear every connected table, select the held-out benchmark rows, then re-apply only the
+        --    captured axis members on the matching fact columns. Axes not in scope are not filtered.
+        VAR BenchmarkRows =
+            CALCULATETABLE (
+                'Fraud Transactions',
+                -- Benchmark isolation: clear the fact table and all 5 connected dimensions explicitly.
+                REMOVEFILTERS ( 'Fraud Transactions' ),
+                REMOVEFILTERS ( 'Actual Outcome' ),
+                REMOVEFILTERS ( 'Predicted Outcome' ),
+                REMOVEFILTERS ( 'Risk Category' ),
+                REMOVEFILTERS ( 'Probability Band' ),
+                REMOVEFILTERS ( 'Amount Band' ),
+                'Fraud Transactions'[Evaluation Partition] = "held_out_test",
+                -- Re-apply a captured axis member only when that axis is in scope; otherwise keep all values.
+                FILTER ( ALL ( 'Fraud Transactions'[Probability Band] ), NOT BandInScope || 'Fraud Transactions'[Probability Band] = AxisBand ),
+                FILTER ( ALL ( 'Fraud Transactions'[Actual Class] ), NOT ActualInScope || 'Fraud Transactions'[Actual Class] = AxisActual ),
+                FILTER ( ALL ( 'Fraud Transactions'[Predicted Class] ), NOT PredictedInScope || 'Fraud Transactions'[Predicted Class] = AxisPredicted )
+            )
+        RETURN
+            COUNTROWS ( BenchmarkRows ) + 0
+
+    /// Score Distribution | #,0 | Actual frauds in the probability band the visual groups by.
+    MEASURE 'Fraud Measures'[Actual Fraud Transactions by Probability Band] =
+        -- 1. Capture only the visual's own grouping. ISINSCOPE is TRUE for an axis, legend, row or
+        --    column the visual groups by, and FALSE for slicers, page/report filters and cross-filters.
+        VAR BandInScope = ISINSCOPE ( 'Probability Band'[Probability Band] )
+        VAR AxisBand = SELECTEDVALUE ( 'Probability Band'[Probability Band] )
+        VAR ActualInScope = ISINSCOPE ( 'Actual Outcome'[Actual Outcome] ) || ISINSCOPE ( 'Actual Outcome'[Actual Class] )
+        VAR AxisActual = SELECTEDVALUE ( 'Actual Outcome'[Actual Class] )
+        VAR PredictedInScope = ISINSCOPE ( 'Predicted Outcome'[Predicted Outcome] ) || ISINSCOPE ( 'Predicted Outcome'[Predicted Class] )
+        VAR AxisPredicted = SELECTEDVALUE ( 'Predicted Outcome'[Predicted Class] )
+        -- 2. Clear every connected table, select the held-out benchmark rows, then re-apply only the
+        --    captured axis members on the matching fact columns. Axes not in scope are not filtered.
+        VAR BenchmarkRows =
+            CALCULATETABLE (
+                'Fraud Transactions',
+                -- Benchmark isolation: clear the fact table and all 5 connected dimensions explicitly.
+                REMOVEFILTERS ( 'Fraud Transactions' ),
+                REMOVEFILTERS ( 'Actual Outcome' ),
+                REMOVEFILTERS ( 'Predicted Outcome' ),
+                REMOVEFILTERS ( 'Risk Category' ),
+                REMOVEFILTERS ( 'Probability Band' ),
+                REMOVEFILTERS ( 'Amount Band' ),
+                'Fraud Transactions'[Evaluation Partition] = "held_out_test",
+                -- Re-apply a captured axis member only when that axis is in scope; otherwise keep all values.
+                FILTER ( ALL ( 'Fraud Transactions'[Probability Band] ), NOT BandInScope || 'Fraud Transactions'[Probability Band] = AxisBand ),
+                FILTER ( ALL ( 'Fraud Transactions'[Actual Class] ), NOT ActualInScope || 'Fraud Transactions'[Actual Class] = AxisActual ),
+                FILTER ( ALL ( 'Fraud Transactions'[Predicted Class] ), NOT PredictedInScope || 'Fraud Transactions'[Predicted Class] = AxisPredicted )
+            )
+        RETURN
+            COUNTROWS ( FILTER ( BenchmarkRows, 'Fraud Transactions'[Actual Class] = 1 ) ) + 0
+
+    /// Score Distribution | #,0 | Flagged transactions (probability >= 0.35) in the probability band the visual groups by.
+    MEASURE 'Fraud Measures'[Predicted Fraud Transactions by Probability Band] =
+        -- 1. Capture only the visual's own grouping. ISINSCOPE is TRUE for an axis, legend, row or
+        --    column the visual groups by, and FALSE for slicers, page/report filters and cross-filters.
+        VAR BandInScope = ISINSCOPE ( 'Probability Band'[Probability Band] )
+        VAR AxisBand = SELECTEDVALUE ( 'Probability Band'[Probability Band] )
+        VAR ActualInScope = ISINSCOPE ( 'Actual Outcome'[Actual Outcome] ) || ISINSCOPE ( 'Actual Outcome'[Actual Class] )
+        VAR AxisActual = SELECTEDVALUE ( 'Actual Outcome'[Actual Class] )
+        VAR PredictedInScope = ISINSCOPE ( 'Predicted Outcome'[Predicted Outcome] ) || ISINSCOPE ( 'Predicted Outcome'[Predicted Class] )
+        VAR AxisPredicted = SELECTEDVALUE ( 'Predicted Outcome'[Predicted Class] )
+        -- 2. Clear every connected table, select the held-out benchmark rows, then re-apply only the
+        --    captured axis members on the matching fact columns. Axes not in scope are not filtered.
+        VAR BenchmarkRows =
+            CALCULATETABLE (
+                'Fraud Transactions',
+                -- Benchmark isolation: clear the fact table and all 5 connected dimensions explicitly.
+                REMOVEFILTERS ( 'Fraud Transactions' ),
+                REMOVEFILTERS ( 'Actual Outcome' ),
+                REMOVEFILTERS ( 'Predicted Outcome' ),
+                REMOVEFILTERS ( 'Risk Category' ),
+                REMOVEFILTERS ( 'Probability Band' ),
+                REMOVEFILTERS ( 'Amount Band' ),
+                'Fraud Transactions'[Evaluation Partition] = "held_out_test",
+                -- Re-apply a captured axis member only when that axis is in scope; otherwise keep all values.
+                FILTER ( ALL ( 'Fraud Transactions'[Probability Band] ), NOT BandInScope || 'Fraud Transactions'[Probability Band] = AxisBand ),
+                FILTER ( ALL ( 'Fraud Transactions'[Actual Class] ), NOT ActualInScope || 'Fraud Transactions'[Actual Class] = AxisActual ),
+                FILTER ( ALL ( 'Fraud Transactions'[Predicted Class] ), NOT PredictedInScope || 'Fraud Transactions'[Predicted Class] = AxisPredicted )
+            )
+        RETURN
+            COUNTROWS ( FILTER ( BenchmarkRows, 'Fraud Transactions'[Predicted Class] = 1 ) ) + 0
+
+    /// Score Distribution | 0.00% | Actual frauds in the band / transactions in the band. Blank for an empty band.
+    MEASURE 'Fraud Measures'[Actual Fraud Rate by Probability Band] =
+        DIVIDE ( [Actual Fraud Transactions by Probability Band], [Transactions by Probability Band] )
+
+    /// Score Distribution | #,0 | Test transactions for the actual (and predicted) outcome the visual groups by.
+    MEASURE 'Fraud Measures'[Transactions by Actual Outcome] =
+        -- 1. Capture only the visual's own grouping. ISINSCOPE is TRUE for an axis, legend, row or
+        --    column the visual groups by, and FALSE for slicers, page/report filters and cross-filters.
+        VAR ActualInScope = ISINSCOPE ( 'Actual Outcome'[Actual Outcome] ) || ISINSCOPE ( 'Actual Outcome'[Actual Class] )
+        VAR AxisActual = SELECTEDVALUE ( 'Actual Outcome'[Actual Class] )
+        VAR PredictedInScope = ISINSCOPE ( 'Predicted Outcome'[Predicted Outcome] ) || ISINSCOPE ( 'Predicted Outcome'[Predicted Class] )
+        VAR AxisPredicted = SELECTEDVALUE ( 'Predicted Outcome'[Predicted Class] )
+        -- 2. Clear every connected table, select the held-out benchmark rows, then re-apply only the
+        --    captured axis members on the matching fact columns. Axes not in scope are not filtered.
+        VAR BenchmarkRows =
+            CALCULATETABLE (
+                'Fraud Transactions',
+                -- Benchmark isolation: clear the fact table and all 5 connected dimensions explicitly.
+                REMOVEFILTERS ( 'Fraud Transactions' ),
+                REMOVEFILTERS ( 'Actual Outcome' ),
+                REMOVEFILTERS ( 'Predicted Outcome' ),
+                REMOVEFILTERS ( 'Risk Category' ),
+                REMOVEFILTERS ( 'Probability Band' ),
+                REMOVEFILTERS ( 'Amount Band' ),
+                'Fraud Transactions'[Evaluation Partition] = "held_out_test",
+                -- Re-apply a captured axis member only when that axis is in scope; otherwise keep all values.
+                FILTER ( ALL ( 'Fraud Transactions'[Actual Class] ), NOT ActualInScope || 'Fraud Transactions'[Actual Class] = AxisActual ),
+                FILTER ( ALL ( 'Fraud Transactions'[Predicted Class] ), NOT PredictedInScope || 'Fraud Transactions'[Predicted Class] = AxisPredicted )
+            )
+        RETURN
+            COUNTROWS ( BenchmarkRows ) + 0
+
+    /// Score Distribution | 0.0% | Band transactions of an actual class / all transactions of that class. With Actual Outcome as the legend, each class's bands sum to 100%.
+    MEASURE 'Fraud Measures'[Share of Actual Class by Probability Band] =
+        DIVIDE ( [Transactions by Probability Band], [Transactions by Actual Outcome] )
+
+
+    // ---------------------------------------------------------------- Amount analysis (held-out; axis measures keep only their own grouping)
+    /// Amount Analysis | #,0 | Test transactions for the amount band (and outcome) the visual groups by. The 11 bands sum to 56,746.
+    MEASURE 'Fraud Measures'[Transactions by Amount Band] =
+        -- 1. Capture only the visual's own grouping. ISINSCOPE is TRUE for an axis, legend, row or
+        --    column the visual groups by, and FALSE for slicers, page/report filters and cross-filters.
+        VAR AmountBandInScope = ISINSCOPE ( 'Amount Band'[Amount Band] )
+        VAR AxisAmountBand = SELECTEDVALUE ( 'Amount Band'[Amount Band] )
+        VAR ActualInScope = ISINSCOPE ( 'Actual Outcome'[Actual Outcome] ) || ISINSCOPE ( 'Actual Outcome'[Actual Class] )
+        VAR AxisActual = SELECTEDVALUE ( 'Actual Outcome'[Actual Class] )
+        VAR PredictedInScope = ISINSCOPE ( 'Predicted Outcome'[Predicted Outcome] ) || ISINSCOPE ( 'Predicted Outcome'[Predicted Class] )
+        VAR AxisPredicted = SELECTEDVALUE ( 'Predicted Outcome'[Predicted Class] )
+        -- 2. Clear every connected table, select the held-out benchmark rows, then re-apply only the
+        --    captured axis members on the matching fact columns. Axes not in scope are not filtered.
+        VAR BenchmarkRows =
+            CALCULATETABLE (
+                'Fraud Transactions',
+                -- Benchmark isolation: clear the fact table and all 5 connected dimensions explicitly.
+                REMOVEFILTERS ( 'Fraud Transactions' ),
+                REMOVEFILTERS ( 'Actual Outcome' ),
+                REMOVEFILTERS ( 'Predicted Outcome' ),
+                REMOVEFILTERS ( 'Risk Category' ),
+                REMOVEFILTERS ( 'Probability Band' ),
+                REMOVEFILTERS ( 'Amount Band' ),
+                'Fraud Transactions'[Evaluation Partition] = "held_out_test",
+                -- Re-apply a captured axis member only when that axis is in scope; otherwise keep all values.
+                FILTER ( ALL ( 'Fraud Transactions'[Amount Band] ), NOT AmountBandInScope || 'Fraud Transactions'[Amount Band] = AxisAmountBand ),
+                FILTER ( ALL ( 'Fraud Transactions'[Actual Class] ), NOT ActualInScope || 'Fraud Transactions'[Actual Class] = AxisActual ),
+                FILTER ( ALL ( 'Fraud Transactions'[Predicted Class] ), NOT PredictedInScope || 'Fraud Transactions'[Predicted Class] = AxisPredicted )
+            )
+        RETURN
+            COUNTROWS ( BenchmarkRows ) + 0
+
+    /// Amount Analysis | #,0 | Actual frauds in the amount band the visual groups by.
+    MEASURE 'Fraud Measures'[Actual Fraud by Amount Band] =
+        -- 1. Capture only the visual's own grouping. ISINSCOPE is TRUE for an axis, legend, row or
+        --    column the visual groups by, and FALSE for slicers, page/report filters and cross-filters.
+        VAR AmountBandInScope = ISINSCOPE ( 'Amount Band'[Amount Band] )
+        VAR AxisAmountBand = SELECTEDVALUE ( 'Amount Band'[Amount Band] )
+        VAR ActualInScope = ISINSCOPE ( 'Actual Outcome'[Actual Outcome] ) || ISINSCOPE ( 'Actual Outcome'[Actual Class] )
+        VAR AxisActual = SELECTEDVALUE ( 'Actual Outcome'[Actual Class] )
+        VAR PredictedInScope = ISINSCOPE ( 'Predicted Outcome'[Predicted Outcome] ) || ISINSCOPE ( 'Predicted Outcome'[Predicted Class] )
+        VAR AxisPredicted = SELECTEDVALUE ( 'Predicted Outcome'[Predicted Class] )
+        -- 2. Clear every connected table, select the held-out benchmark rows, then re-apply only the
+        --    captured axis members on the matching fact columns. Axes not in scope are not filtered.
+        VAR BenchmarkRows =
+            CALCULATETABLE (
+                'Fraud Transactions',
+                -- Benchmark isolation: clear the fact table and all 5 connected dimensions explicitly.
+                REMOVEFILTERS ( 'Fraud Transactions' ),
+                REMOVEFILTERS ( 'Actual Outcome' ),
+                REMOVEFILTERS ( 'Predicted Outcome' ),
+                REMOVEFILTERS ( 'Risk Category' ),
+                REMOVEFILTERS ( 'Probability Band' ),
+                REMOVEFILTERS ( 'Amount Band' ),
+                'Fraud Transactions'[Evaluation Partition] = "held_out_test",
+                -- Re-apply a captured axis member only when that axis is in scope; otherwise keep all values.
+                FILTER ( ALL ( 'Fraud Transactions'[Amount Band] ), NOT AmountBandInScope || 'Fraud Transactions'[Amount Band] = AxisAmountBand ),
+                FILTER ( ALL ( 'Fraud Transactions'[Actual Class] ), NOT ActualInScope || 'Fraud Transactions'[Actual Class] = AxisActual ),
+                FILTER ( ALL ( 'Fraud Transactions'[Predicted Class] ), NOT PredictedInScope || 'Fraud Transactions'[Predicted Class] = AxisPredicted )
+            )
+        RETURN
+            COUNTROWS ( FILTER ( BenchmarkRows, 'Fraud Transactions'[Actual Class] = 1 ) ) + 0
+
+    /// Amount Analysis | 0.00% | Actual frauds in the band / transactions in the band.
+    MEASURE 'Fraud Measures'[Actual Fraud Rate by Amount Band] =
+        DIVIDE ( [Actual Fraud by Amount Band], [Transactions by Amount Band] )
+
+    /// Amount Analysis | #,0.00 | Mean amount for the actual (and predicted) outcome the visual groups by (source amount units).
+    MEASURE 'Fraud Measures'[Average Transaction Amount by Outcome] =
+        -- 1. Capture only the visual's own grouping. ISINSCOPE is TRUE for an axis, legend, row or
+        --    column the visual groups by, and FALSE for slicers, page/report filters and cross-filters.
+        VAR ActualInScope = ISINSCOPE ( 'Actual Outcome'[Actual Outcome] ) || ISINSCOPE ( 'Actual Outcome'[Actual Class] )
+        VAR AxisActual = SELECTEDVALUE ( 'Actual Outcome'[Actual Class] )
+        VAR PredictedInScope = ISINSCOPE ( 'Predicted Outcome'[Predicted Outcome] ) || ISINSCOPE ( 'Predicted Outcome'[Predicted Class] )
+        VAR AxisPredicted = SELECTEDVALUE ( 'Predicted Outcome'[Predicted Class] )
+        -- 2. Clear every connected table, select the held-out benchmark rows, then re-apply only the
+        --    captured axis members on the matching fact columns. Axes not in scope are not filtered.
+        VAR BenchmarkRows =
+            CALCULATETABLE (
+                'Fraud Transactions',
+                -- Benchmark isolation: clear the fact table and all 5 connected dimensions explicitly.
+                REMOVEFILTERS ( 'Fraud Transactions' ),
+                REMOVEFILTERS ( 'Actual Outcome' ),
+                REMOVEFILTERS ( 'Predicted Outcome' ),
+                REMOVEFILTERS ( 'Risk Category' ),
+                REMOVEFILTERS ( 'Probability Band' ),
+                REMOVEFILTERS ( 'Amount Band' ),
+                'Fraud Transactions'[Evaluation Partition] = "held_out_test",
+                -- Re-apply a captured axis member only when that axis is in scope; otherwise keep all values.
+                FILTER ( ALL ( 'Fraud Transactions'[Actual Class] ), NOT ActualInScope || 'Fraud Transactions'[Actual Class] = AxisActual ),
+                FILTER ( ALL ( 'Fraud Transactions'[Predicted Class] ), NOT PredictedInScope || 'Fraud Transactions'[Predicted Class] = AxisPredicted )
+            )
+        RETURN
+            AVERAGEX ( BenchmarkRows, 'Fraud Transactions'[Transaction Amount] )
+
+    /// Amount Analysis | #,0.00 | Median amount for the actual (and predicted) outcome the visual groups by (source amount units).
+    MEASURE 'Fraud Measures'[Median Transaction Amount by Outcome] =
+        -- 1. Capture only the visual's own grouping. ISINSCOPE is TRUE for an axis, legend, row or
+        --    column the visual groups by, and FALSE for slicers, page/report filters and cross-filters.
+        VAR ActualInScope = ISINSCOPE ( 'Actual Outcome'[Actual Outcome] ) || ISINSCOPE ( 'Actual Outcome'[Actual Class] )
+        VAR AxisActual = SELECTEDVALUE ( 'Actual Outcome'[Actual Class] )
+        VAR PredictedInScope = ISINSCOPE ( 'Predicted Outcome'[Predicted Outcome] ) || ISINSCOPE ( 'Predicted Outcome'[Predicted Class] )
+        VAR AxisPredicted = SELECTEDVALUE ( 'Predicted Outcome'[Predicted Class] )
+        -- 2. Clear every connected table, select the held-out benchmark rows, then re-apply only the
+        --    captured axis members on the matching fact columns. Axes not in scope are not filtered.
+        VAR BenchmarkRows =
+            CALCULATETABLE (
+                'Fraud Transactions',
+                -- Benchmark isolation: clear the fact table and all 5 connected dimensions explicitly.
+                REMOVEFILTERS ( 'Fraud Transactions' ),
+                REMOVEFILTERS ( 'Actual Outcome' ),
+                REMOVEFILTERS ( 'Predicted Outcome' ),
+                REMOVEFILTERS ( 'Risk Category' ),
+                REMOVEFILTERS ( 'Probability Band' ),
+                REMOVEFILTERS ( 'Amount Band' ),
+                'Fraud Transactions'[Evaluation Partition] = "held_out_test",
+                -- Re-apply a captured axis member only when that axis is in scope; otherwise keep all values.
+                FILTER ( ALL ( 'Fraud Transactions'[Actual Class] ), NOT ActualInScope || 'Fraud Transactions'[Actual Class] = AxisActual ),
+                FILTER ( ALL ( 'Fraud Transactions'[Predicted Class] ), NOT PredictedInScope || 'Fraud Transactions'[Predicted Class] = AxisPredicted )
+            )
+        RETURN
+            MEDIANX ( BenchmarkRows, 'Fraud Transactions'[Transaction Amount] )
+
+
+    // ---------------------------------------------------------------- Checks and labels
+    /// Checks & Labels | General | "Verified" when the DAX-recomputed counts, precision, recall, F1 and prevalence equal fraud_kpi_summary.csv.
+    MEASURE 'Fraud Measures'[Benchmark KPI Check] =
+        VAR CountsMatch =
+            [Total Test Transactions] = MAXX ( ALL ( 'Fraud Benchmark KPIs' ), 'Fraud Benchmark KPIs'[Test Transactions] )
+                && [Actual Fraud Transactions] = MAXX ( ALL ( 'Fraud Benchmark KPIs' ), 'Fraud Benchmark KPIs'[Actual Fraud] )
+                && [True Positives] = MAXX ( ALL ( 'Fraud Benchmark KPIs' ), 'Fraud Benchmark KPIs'[True Positives] )
+                && [False Positives] = MAXX ( ALL ( 'Fraud Benchmark KPIs' ), 'Fraud Benchmark KPIs'[False Positives] )
+                && [True Negatives] = MAXX ( ALL ( 'Fraud Benchmark KPIs' ), 'Fraud Benchmark KPIs'[True Negatives] )
+                && [False Negatives] = MAXX ( ALL ( 'Fraud Benchmark KPIs' ), 'Fraud Benchmark KPIs'[False Negatives] )
+        VAR RatesMatch =
+            ABS ( [Precision] - MAXX ( ALL ( 'Fraud Benchmark KPIs' ), 'Fraud Benchmark KPIs'[Precision] ) ) <= 0.000000001
+                && ABS ( [Recall] - MAXX ( ALL ( 'Fraud Benchmark KPIs' ), 'Fraud Benchmark KPIs'[Recall] ) ) <= 0.000000001
+                && ABS ( [F1 Score] - MAXX ( ALL ( 'Fraud Benchmark KPIs' ), 'Fraud Benchmark KPIs'[F1 Score] ) ) <= 0.000000001
+                && ABS ( [Fraud Prevalence] - MAXX ( ALL ( 'Fraud Benchmark KPIs' ), 'Fraud Benchmark KPIs'[Fraud Prevalence] ) ) <= 0.000000001
+        RETURN
+            IF (
+                CountsMatch && RatesMatch,
+                "Verified: confusion matrix, precision, recall, F1 and prevalence recomputed from the "
+                    & FORMAT ( [Total Test Transactions], "#,0" )
+                    & " held-out test transactions match fraud_kpi_summary.csv",
+                "MISMATCH: figures recomputed from fraud_test_scored.csv differ from fraud_kpi_summary.csv. Regenerate the Phase 9.1 export before using this report."
+            )
+
+    /// Checks & Labels | General | Confirms the threshold is 0.35 in the model metadata and the KPI summary, and that the High category starts at it.
+    MEASURE 'Fraud Measures'[Threshold Check] =
+        VAR KpiThreshold = MAXX ( ALL ( 'Fraud Benchmark KPIs' ), 'Fraud Benchmark KPIs'[Decision Threshold] )
+        VAR HighLower =
+            CALCULATE ( MAX ( 'Risk Category'[Lower Bound] ), REMOVEFILTERS ( 'Risk Category' ), 'Risk Category'[Risk Category Key] = "high" )
+        RETURN
+            IF (
+                [Decision Threshold] = 0.35 && KpiThreshold = [Decision Threshold] && HighLower = [Decision Threshold],
+                "Threshold 0.35 matches the model metadata, the KPI summary and the High risk-category boundary",
+                "MISMATCH: model threshold " & FORMAT ( [Decision Threshold], "0.00" ) & ", KPI summary " & FORMAT ( KpiThreshold, "0.00" )
+                    & ", High category lower bound " & FORMAT ( HighLower, "0.00" )
+            )
+
+    /// Checks & Labels | General | Population statement shown under every page title.
+    MEASURE 'Fraud Measures'[Benchmark Scope Note] =
+        "Held-out benchmark test partition: " & FORMAT ( [Total Test Transactions], "#,0" )
+            & " transactions (20% stratified split, random_state 42), threshold " & FORMAT ( [Decision Threshold], "0.00" )
+            & ". Benchmark evaluation, not live monitoring. These figures ignore every report filter."
+
+    /// Checks & Labels | General | States whether any connected table is filtered and that benchmark figures ignore those filters.
+    MEASURE 'Fraud Measures'[Page Filter Notice] =
+        VAR AnyReportFilter =
+            ISFILTERED ( 'Fraud Transactions' ) || ISFILTERED ( 'Actual Outcome' ) || ISFILTERED ( 'Predicted Outcome' )
+                || ISFILTERED ( 'Risk Category' ) || ISFILTERED ( 'Probability Band' ) || ISFILTERED ( 'Amount Band' )
+        RETURN
+            IF (
+                AnyReportFilter,
+                "Report filters are active. Benchmark figures ignore them; each distribution chart keeps only its own axis.",
+                "Benchmark figures are fixed to the " & FORMAT ( [Total Test Transactions], "#,0" ) & "-transaction held-out test partition."
+            )
+
+    /// Checks & Labels | General | Hex colour of the risk category in context (conditional formatting: Format style = Field value).
+    MEASURE 'Fraud Measures'[Risk Category Colour] =
+        SELECTEDVALUE ( 'Risk Category'[Category Colour] )
+
+    /// Checks & Labels | General | Hex colour of the risk category a probability band belongs to (distribution bar colour, Field value).
+    MEASURE 'Fraud Measures'[Probability Band Colour] =
+        SWITCH (
+            SELECTEDVALUE ( 'Probability Band'[Risk Category of Band] ),
+            "Low", "#58B483",
+            "Moderate", "#CA9740",
+            "High", "#A86018",
+            "Very High", "#8C2626"
+        )
+
+// =====================================================================================
+// VALIDATION QUERIES — compare with validation/expected_measure_values.json
+// =====================================================================================
+
+// 1. Benchmark overview  →  "benchmark_overview"
+EVALUATE
+ROW (
+    "Total Test Transactions", [Total Test Transactions],
+    "Actual Fraud Transactions", [Actual Fraud Transactions],
+    "Legitimate Transactions", [Legitimate Transactions],
+    "Fraud Prevalence", [Fraud Prevalence],
+    "Predicted Fraud Transactions", [Predicted Fraud Transactions],
+    "Predicted Legitimate Transactions", [Predicted Legitimate Transactions],
+    "Average Fraud Probability", [Average Fraud Probability],
+    "Average Transaction Amount", [Average Transaction Amount],
+    "Median Transaction Amount", [Median Transaction Amount]
+)
+
+// 2. Classification performance  →  "classification_performance"
+EVALUATE
+ROW (
+    "True Positives", [True Positives],
+    "False Positives", [False Positives],
+    "True Negatives", [True Negatives],
+    "False Negatives", [False Negatives],
+    "Precision", [Precision],
+    "Recall", [Recall],
+    "F1 Score", [F1 Score],
+    "False Positive Rate", [False Positive Rate],
+    "False Negative Rate", [False Negative Rate],
+    "Specificity", [Specificity],
+    "PR-AUC", [PR-AUC],
+    "ROC-AUC", [ROC-AUC],
+    "Decision Threshold", [Decision Threshold]
+)
+
+// 3. Benchmark filter isolation  →  "filter_isolation" in expected_measure_values.json.
+//    Each row simulates report filters. "Rows under filter" is an inline COUNTROWS, so it must
+//    CHANGE (proves the filter took effect); every measure column must be IDENTICAL in all rows:
+//    56,746 · 95 · Low 56,664 · TP 71 · FP 2 · TN 56,649 · FN 24 · P 0.9726 · R 0.7474 · F1 0.8452.
+EVALUATE
+UNION (
+    ROW (
+        "Scenario", "No filters",
+        "Rows under filter (control, must change)", COUNTROWS ( 'Fraud Transactions' ),
+        "Total Test Transactions", [Total Test Transactions], "Actual Fraud", [Actual Fraud Transactions], "Low Risk", [Low Risk Transactions], "TP", [True Positives], "FP", [False Positives], "TN", [True Negatives], "FN", [False Negatives], "Precision", [Precision], "Recall", [Recall], "F1", [F1 Score], "Specificity", [Specificity], "Average Amount", [Average Transaction Amount]
+    ),
+    CALCULATETABLE (
+        ROW (
+            "Scenario", "Actual outcome Fraud",
+            "Rows under filter (control, must change)", COUNTROWS ( 'Fraud Transactions' ),
+            "Total Test Transactions", [Total Test Transactions], "Actual Fraud", [Actual Fraud Transactions], "Low Risk", [Low Risk Transactions], "TP", [True Positives], "FP", [False Positives], "TN", [True Negatives], "FN", [False Negatives], "Precision", [Precision], "Recall", [Recall], "F1", [F1 Score], "Specificity", [Specificity], "Average Amount", [Average Transaction Amount]
+        ),
+        TREATAS ( { 1 }, 'Actual Outcome'[Actual Class] )
+    ),
+    CALCULATETABLE (
+        ROW (
+            "Scenario", "Predicted outcome Flagged as fraud",
+            "Rows under filter (control, must change)", COUNTROWS ( 'Fraud Transactions' ),
+            "Total Test Transactions", [Total Test Transactions], "Actual Fraud", [Actual Fraud Transactions], "Low Risk", [Low Risk Transactions], "TP", [True Positives], "FP", [False Positives], "TN", [True Negatives], "FN", [False Negatives], "Precision", [Precision], "Recall", [Recall], "F1", [F1 Score], "Specificity", [Specificity], "Average Amount", [Average Transaction Amount]
+        ),
+        TREATAS ( { 1 }, 'Predicted Outcome'[Predicted Class] )
+    ),
+    CALCULATETABLE (
+        ROW (
+            "Scenario", "Risk category Very High",
+            "Rows under filter (control, must change)", COUNTROWS ( 'Fraud Transactions' ),
+            "Total Test Transactions", [Total Test Transactions], "Actual Fraud", [Actual Fraud Transactions], "Low Risk", [Low Risk Transactions], "TP", [True Positives], "FP", [False Positives], "TN", [True Negatives], "FN", [False Negatives], "Precision", [Precision], "Recall", [Recall], "F1", [F1 Score], "Specificity", [Specificity], "Average Amount", [Average Transaction Amount]
+        ),
+        TREATAS ( { "very_high" }, 'Risk Category'[Risk Category Key] )
+    ),
+    CALCULATETABLE (
+        ROW (
+            "Scenario", "Probability band 0.000-<0.001",
+            "Rows under filter (control, must change)", COUNTROWS ( 'Fraud Transactions' ),
+            "Total Test Transactions", [Total Test Transactions], "Actual Fraud", [Actual Fraud Transactions], "Low Risk", [Low Risk Transactions], "TP", [True Positives], "FP", [False Positives], "TN", [True Negatives], "FN", [False Negatives], "Precision", [Precision], "Recall", [Recall], "F1", [F1 Score], "Specificity", [Specificity], "Average Amount", [Average Transaction Amount]
+        ),
+        TREATAS ( { "0.000-<0.001" }, 'Probability Band'[Probability Band] )
+    ),
+    CALCULATETABLE (
+        ROW (
+            "Scenario", "Amount band 2,500+",
+            "Rows under filter (control, must change)", COUNTROWS ( 'Fraud Transactions' ),
+            "Total Test Transactions", [Total Test Transactions], "Actual Fraud", [Actual Fraud Transactions], "Low Risk", [Low Risk Transactions], "TP", [True Positives], "FP", [False Positives], "TN", [True Negatives], "FN", [False Negatives], "Precision", [Precision], "Recall", [Recall], "F1", [F1 Score], "Specificity", [Specificity], "Average Amount", [Average Transaction Amount]
+        ),
+        TREATAS ( { "2,500+" }, 'Amount Band'[Amount Band] )
+    ),
+    CALCULATETABLE (
+        ROW (
+            "Scenario", "Transaction amount under 1 (fact column)",
+            "Rows under filter (control, must change)", COUNTROWS ( 'Fraud Transactions' ),
+            "Total Test Transactions", [Total Test Transactions], "Actual Fraud", [Actual Fraud Transactions], "Low Risk", [Low Risk Transactions], "TP", [True Positives], "FP", [False Positives], "TN", [True Negatives], "FN", [False Negatives], "Precision", [Precision], "Recall", [Recall], "F1", [F1 Score], "Specificity", [Specificity], "Average Amount", [Average Transaction Amount]
+        ),
+        'Fraud Transactions'[Transaction Amount] < 1
+    ),
+    CALCULATETABLE (
+        ROW (
+            "Scenario", "Fraud + Not flagged + Low + amount band 1-<5",
+            "Rows under filter (control, must change)", COUNTROWS ( 'Fraud Transactions' ),
+            "Total Test Transactions", [Total Test Transactions], "Actual Fraud", [Actual Fraud Transactions], "Low Risk", [Low Risk Transactions], "TP", [True Positives], "FP", [False Positives], "TN", [True Negatives], "FN", [False Negatives], "Precision", [Precision], "Recall", [Recall], "F1", [F1 Score], "Specificity", [Specificity], "Average Amount", [Average Transaction Amount]
+        ),
+        TREATAS ( { 1 }, 'Actual Outcome'[Actual Class] ),
+        TREATAS ( { 0 }, 'Predicted Outcome'[Predicted Class] ),
+        TREATAS ( { "low" }, 'Risk Category'[Risk Category Key] ),
+        TREATAS ( { "1-<5" }, 'Amount Band'[Amount Band] )
+    )
+)
+
+// 4. Built-in checks  →  must start with "Verified" and "Threshold 0.35 matches"
+EVALUATE
+ROW ( "Benchmark KPI Check", [Benchmark KPI Check], "Threshold Check", [Threshold Check] )
+
+// 5. Axis measures  →  "score_distribution", "risk_segmentation", "amount_analysis".
+//    Each grouping must return the unfiltered values, and every total row ("Is Total" = TRUE)
+//    must be exactly 56,746 transactions, whatever slicer filters are added (5b, 5c).
+
+// 5a. Probability bands, no filters: 10 bands, total 56,746.
+EVALUATE
+SUMMARIZECOLUMNS (
+    ROLLUPADDISSUBTOTAL ( 'Probability Band'[Probability Band], "Is Total" ),
+    "Transactions", [Transactions by Probability Band],
+    "Actual Fraud", [Actual Fraud Transactions by Probability Band],
+    "Predicted Fraud", [Predicted Fraud Transactions by Probability Band],
+    "Actual Fraud Rate", [Actual Fraud Rate by Probability Band]
+)
+ORDER BY [Is Total], 'Probability Band'[Probability Band]
+
+// 5b. The same bands under Very High + Fraud + amount 2,500+ slicer filters: identical to 5a.
+//     Slicer context is not preserved; only the visual's own axis is.
+EVALUATE
+SUMMARIZECOLUMNS (
+    ROLLUPADDISSUBTOTAL ( 'Probability Band'[Probability Band], "Is Total" ),
+    TREATAS ( { "very_high" }, 'Risk Category'[Risk Category Key] ),
+    TREATAS ( { 1 }, 'Actual Outcome'[Actual Class] ),
+    TREATAS ( { "2,500+" }, 'Amount Band'[Amount Band] ),
+    "Transactions", [Transactions by Probability Band],
+    "Actual Fraud", [Actual Fraud Transactions by Probability Band]
+)
+ORDER BY [Is Total], 'Probability Band'[Probability Band]
+
+// 5c. Risk categories under an amount-band filter: Low 56,664 · Moderate 9 · High 3 · Very High 70.
+EVALUATE
+SUMMARIZECOLUMNS (
+    ROLLUPADDISSUBTOTAL ( 'Risk Category'[Risk Category], "Is Total" ),
+    TREATAS ( { "2,500+" }, 'Amount Band'[Amount Band] ),
+    "Transactions", [Transactions by Risk Category],
+    "Share", [Share of Transactions by Risk Category],
+    "Actual Fraud", [Actual Fraud by Risk Category],
+    "Actual Fraud Rate", [Actual Fraud Rate by Risk Category],
+    "Share of Actual Fraud", [Share of Actual Fraud by Risk Category],
+    "Average Fraud Score", [Average Fraud Score by Risk Category]
+)
+ORDER BY [Is Total], 'Risk Category'[Risk Category]
+
+// 5d. Class separation: each actual class's 10 bands sum to 100%.
+EVALUATE
+SUMMARIZECOLUMNS (
+    'Actual Outcome'[Actual Outcome],
+    'Probability Band'[Probability Band],
+    "Transactions", [Transactions by Probability Band],
+    "Share of Actual Class", [Share of Actual Class by Probability Band]
+)
+ORDER BY 'Actual Outcome'[Actual Outcome], 'Probability Band'[Probability Band]
+
+// 5e. Actual vs predicted, and amounts by actual outcome.
+EVALUATE
+SUMMARIZECOLUMNS (
+    ROLLUPADDISSUBTOTAL ( 'Actual Outcome'[Actual Outcome], "Is Total" ),
+    'Predicted Outcome'[Predicted Outcome],
+    "Transactions", [Transactions by Actual Outcome]
+)
+ORDER BY [Is Total], 'Actual Outcome'[Actual Outcome], 'Predicted Outcome'[Predicted Outcome]
+
+EVALUATE
+SUMMARIZECOLUMNS (
+    ROLLUPADDISSUBTOTAL ( 'Actual Outcome'[Actual Outcome], "Is Total" ),
+    "Average Amount", [Average Transaction Amount by Outcome],
+    "Median Amount", [Median Transaction Amount by Outcome]
+)
+ORDER BY [Is Total], 'Actual Outcome'[Actual Outcome]
+
+// 5f. Amount bands: 11 bands, total 56,746.
+EVALUATE
+SUMMARIZECOLUMNS (
+    ROLLUPADDISSUBTOTAL ( 'Amount Band'[Amount Band], "Is Total" ),
+    "Transactions", [Transactions by Amount Band],
+    "Actual Fraud", [Actual Fraud by Amount Band],
+    "Actual Fraud Rate", [Actual Fraud Rate by Amount Band]
+)
+ORDER BY [Is Total], 'Amount Band'[Amount Band]
+
+// 6. Confusion matrix under a Predicted-outcome filter: still TP 71 · FN 24 · FP 2 · TN 56,649.
+EVALUATE
+CALCULATETABLE (
+    SUMMARIZECOLUMNS (
+        'Confusion Matrix Layout'[Actual Outcome],
+        'Confusion Matrix Layout'[Predicted Outcome],
+        "Count", [Confusion Count],
+        "Share of Actual", [Confusion Share of Actual]
+    ),
+    TREATAS ( { 0 }, 'Predicted Outcome'[Predicted Class] )
+)

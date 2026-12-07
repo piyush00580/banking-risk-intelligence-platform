@@ -34,7 +34,7 @@ An integrated financial risk analytics platform combining credit risk prediction
 
 ## Status
 
-Phase 9.6 - Credit Risk Power BI dashboard assets and BRI Ledger visual identity prepared; the report itself still has to be built and validated in Power BI Desktop (not available in the build environment). Phases 9.3–9.5 React workspaces complete; live PostgreSQL validation of the credit portfolio views pending.
+Phase 9.7 - Fraud Intelligence Power BI dashboard assets prepared, following the Phase 9.6 Credit Risk dashboard and the BRI Ledger visual identity; neither report has been built or validated in Power BI Desktop yet (not available in the build environment). Phases 9.3–9.5 React workspaces complete; live PostgreSQL validation of the credit portfolio views pending.
 
 ## Implementation Progress
 
@@ -416,6 +416,30 @@ Phase 9.6 - Credit Risk Power BI dashboard assets and BRI Ledger visual identity
     - **Verification**:
       ```powershell
       python src/build_powerbi_credit_reference.py     # needs the local Phase 9.1 export
+      python -m unittest discover -s tests
+      ```
+  - **Phase 9.7 - Fraud Intelligence Power BI Dashboard**: import-ready assets for a three-page Power BI report on the fraud model's held-out benchmark test partition. **No `.pbix` or `.pbip` file is included.** Power BI Desktop was not available where this phase was built, so the Power Query and DAX have not been executed and no page, visual or interaction has been created or tested in Power BI. [`docs/powerbi/fraud/README.md`](docs/powerbi/fraud/README.md) gives the build steps.
+    - **Report design**:
+      1. Fraud benchmark overview: test size, prevalence, flags, precision, recall, F1, actual-versus-predicted split and a risk-category ledger.
+      2. Risk score distribution and segmentation: class distribution across probability bands, observed fraud rate by band and by risk category, and amount analysis.
+      3. Model performance and evaluation: confusion matrix, PR-AUC, ROC-AUC, threshold, false positives and false negatives, and the recall/false-alarm trade-off.
+    - **Deliverables** in `docs/powerbi/fraud/`:
+      - Power Query M for 10 tables, with refresh-time checks on schema, row IDs, missing values, threshold, predicted classes, risk categories, partition counts and KPI agreement;
+      - 51 documented DAX measures plus validation queries (`dax/fraud_measures.dax`);
+      - the semantic model, data model, page specification and validation checklist.
+      - The report reuses the Phase 9.6 `BRI_Ledger_theme.json` rather than copying it. Two colour roles were added to the design tokens: a validated four-step fraud risk-category ladder and the fraud outcome pair.
+    - **Data source**: the Phase 9.1 fraud export (`fraud_test_scored.csv`, `fraud_kpi_summary.csv`, `fraud_dataset_metadata.json`) and `models/fraud_detection_metadata.json` only. 56,746 held-out test transactions; threshold 0.35; risk categories unchanged. `Time` and `V1`–`V28` are validated but not loaded, so no time-series or feature-meaning chart is possible. No credit data, no relationship to credit tables, no composite score, no retraining, and no change to the model, threshold, inference logic, API or React app.
+    - **Benchmark isolation**: every figure is a fixed benchmark figure. Base measures explicitly apply `REMOVEFILTERS` to `Fraud Transactions` and each of its 5 connected dimensions, then select `held_out_test`. Derived measures only combine those. The 11 axis measures keep only their own chart grouping (`ISINSCOPE`), never slicer context. Tests derive the connected tables from the semantic model, so a new dimension that is missing from the isolation fails the build. These checks are static; the DAX has not been executed in Power BI.
+    - **Reference values**: `src/build_powerbi_fraud_reference.py` recomputes every expected value from the scored CSV and refuses to write output unless the export, its metadata, the model metadata and the KPI summary agree (TP 71, FP 2, TN 56,649, FN 24; precision 97.26%, recall 74.74%, F1 84.52%, PR-AUC 82.97%, ROC-AUC 97.25%).
+    - **Tests**: `tests/test_powerbi_fraud_dashboard.py` (56 tests) covers:
+      - export reproducibility (byte-for-byte), schema, row IDs, threshold, risk-category boundaries and KPI reconciliation;
+      - metric edge cases (empty, one-class, zero denominators, boundary probabilities, missing values);
+      - consistency of the M, DAX, semantic model, theme and design tokens;
+      - benchmark and axis isolation, with regression guards for new dimensions and unisolated measures;
+      - no credit relationships, no composite score, and no live-monitoring claims in the documentation.
+    - **Verification**:
+      ```powershell
+      python src/build_powerbi_fraud_reference.py      # needs the local Phase 9.1 fraud export
       python -m unittest discover -s tests
       ```
 

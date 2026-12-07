@@ -1,0 +1,544 @@
+{
+  "_about": "Expected values for docs/powerbi/fraud/dax/fraud_measures.dax, computed independently from the Phase 9.1 fraud export. Aggregates only; no row identifiers or transaction records.",
+  "source": {
+    "export": "data/processed/powerbi/fraud_test_scored.csv",
+    "kpi_summary": "data/processed/powerbi/fraud_kpi_summary.csv",
+    "export_metadata": "data/processed/powerbi/fraud_dataset_metadata.json",
+    "model_metadata": "models/fraud_detection_metadata.json",
+    "model_name": "Fraud Detection XGBoost Champion",
+    "model_version": "1.0.0",
+    "decision_threshold": 0.35,
+    "risk_category_rules": {
+      "Low": "probability < 0.10",
+      "Moderate": "0.10 <= probability < 0.35",
+      "High": "0.35 <= probability < 0.75",
+      "Very High": "probability >= 0.75"
+    }
+  },
+  "population": {
+    "evaluation_partition": "held_out_test",
+    "test_rows": 56746,
+    "train_rows_not_in_report": 181584,
+    "validation_rows_not_in_report": 45396,
+    "split": "stratified 64/16/20, random_state 42",
+    "test_partition_used_for_fit_or_threshold_selection": false,
+    "raw_feature_columns": 30,
+    "missing_values": 0
+  },
+  "benchmark_overview": {
+    "Total Test Transactions": 56746,
+    "Actual Fraud Transactions": 95,
+    "Legitimate Transactions": 56651,
+    "Fraud Prevalence": 0.001674126811,
+    "Predicted Fraud Transactions": 73,
+    "Predicted Legitimate Transactions": 56673,
+    "Average Fraud Probability": 0.001372380358,
+    "Average Transaction Amount": 88.81493321,
+    "Median Transaction Amount": 21.585
+  },
+  "classification_performance": {
+    "True Positives": 71,
+    "False Positives": 2,
+    "True Negatives": 56649,
+    "False Negatives": 24,
+    "Precision": 0.9726027397,
+    "Recall": 0.7473684211,
+    "F1 Score": 0.8452380952,
+    "False Positive Rate": 3.530387813e-05,
+    "False Negative Rate": 0.2526315789,
+    "Specificity": 0.9999646961,
+    "PR-AUC (Average Precision)": 0.8297313133,
+    "ROC-AUC": 0.9724761676,
+    "Decision Threshold": 0.35
+  },
+  "risk_segmentation": {
+    "fixed_category_counts": {
+      "Low Risk Transactions": 56664,
+      "Moderate Risk Transactions": 9,
+      "High Risk Transactions": 3,
+      "Very High Risk Transactions": 70
+    },
+    "by_risk_category": [
+      {
+        "key": "low",
+        "Risk Category": "Low",
+        "rule": "probability < 0.10",
+        "Transactions by Risk Category": 56664,
+        "Share of Transactions by Risk Category": 0.9985549642,
+        "Actual Fraud by Risk Category": 21,
+        "Actual Fraud Rate by Risk Category": 0.0003706056756,
+        "Share of Actual Fraud by Risk Category": 0.2210526316,
+        "Average Fraud Score by Risk Category": 0.000127539463,
+        "Predicted Fraud": 0
+      },
+      {
+        "key": "moderate",
+        "Risk Category": "Moderate",
+        "rule": "0.10 <= probability < 0.35",
+        "Transactions by Risk Category": 9,
+        "Share of Transactions by Risk Category": 0.0001586014873,
+        "Actual Fraud by Risk Category": 3,
+        "Actual Fraud Rate by Risk Category": 0.3333333333,
+        "Share of Actual Fraud by Risk Category": 0.03157894737,
+        "Average Fraud Score by Risk Category": 0.1995312373,
+        "Predicted Fraud": 0
+      },
+      {
+        "key": "high",
+        "Risk Category": "High",
+        "rule": "0.35 <= probability < 0.75",
+        "Transactions by Risk Category": 3,
+        "Share of Transactions by Risk Category": 5.286716244e-05,
+        "Actual Fraud by Risk Category": 2,
+        "Actual Fraud Rate by Risk Category": 0.6666666667,
+        "Share of Actual Fraud by Risk Category": 0.02105263158,
+        "Average Fraud Score by Risk Category": 0.552722772,
+        "Predicted Fraud": 3
+      },
+      {
+        "key": "very_high",
+        "Risk Category": "Very High",
+        "rule": "probability >= 0.75",
+        "Transactions by Risk Category": 70,
+        "Share of Transactions by Risk Category": 0.001233567124,
+        "Actual Fraud by Risk Category": 69,
+        "Actual Fraud Rate by Risk Category": 0.9857142857,
+        "Share of Actual Fraud by Risk Category": 0.7263157895,
+        "Average Fraud Score by Risk Category": 0.9599464314,
+        "Predicted Fraud": 70
+      }
+    ]
+  },
+  "score_distribution": {
+    "probability_bands": [
+      {
+        "key": "0.000-<0.001",
+        "lower_bound": 0.0,
+        "upper_bound": 0.001,
+        "risk_category": "Low",
+        "Transactions by Probability Band": 55816,
+        "Actual Fraud Transactions by Probability Band": 12,
+        "Predicted Fraud Transactions by Probability Band": 0,
+        "Actual Fraud Rate by Probability Band": 0.000214992117,
+        "Legitimate Transactions": 55804,
+        "Share of Actual Class (Fraud)": 0.1263157895,
+        "Share of Actual Class (Legitimate)": 0.9850488076
+      },
+      {
+        "key": "0.001-<0.01",
+        "lower_bound": 0.001,
+        "upper_bound": 0.01,
+        "risk_category": "Low",
+        "Transactions by Probability Band": 766,
+        "Actual Fraud Transactions by Probability Band": 3,
+        "Predicted Fraud Transactions by Probability Band": 0,
+        "Actual Fraud Rate by Probability Band": 0.003916449086,
+        "Legitimate Transactions": 763,
+        "Share of Actual Class (Fraud)": 0.03157894737,
+        "Share of Actual Class (Legitimate)": 0.01346842951
+      },
+      {
+        "key": "0.01-<0.05",
+        "lower_bound": 0.01,
+        "upper_bound": 0.05,
+        "risk_category": "Low",
+        "Transactions by Probability Band": 70,
+        "Actual Fraud Transactions by Probability Band": 4,
+        "Predicted Fraud Transactions by Probability Band": 0,
+        "Actual Fraud Rate by Probability Band": 0.05714285714,
+        "Legitimate Transactions": 66,
+        "Share of Actual Class (Fraud)": 0.04210526316,
+        "Share of Actual Class (Legitimate)": 0.001165027978
+      },
+      {
+        "key": "0.05-<0.10",
+        "lower_bound": 0.05,
+        "upper_bound": 0.1,
+        "risk_category": "Low",
+        "Transactions by Probability Band": 12,
+        "Actual Fraud Transactions by Probability Band": 2,
+        "Predicted Fraud Transactions by Probability Band": 0,
+        "Actual Fraud Rate by Probability Band": 0.1666666667,
+        "Legitimate Transactions": 10,
+        "Share of Actual Class (Fraud)": 0.02105263158,
+        "Share of Actual Class (Legitimate)": 0.0001765193907
+      },
+      {
+        "key": "0.10-<0.20",
+        "lower_bound": 0.1,
+        "upper_bound": 0.2,
+        "risk_category": "Moderate",
+        "Transactions by Probability Band": 4,
+        "Actual Fraud Transactions by Probability Band": 1,
+        "Predicted Fraud Transactions by Probability Band": 0,
+        "Actual Fraud Rate by Probability Band": 0.25,
+        "Legitimate Transactions": 3,
+        "Share of Actual Class (Fraud)": 0.01052631579,
+        "Share of Actual Class (Legitimate)": 5.29558172e-05
+      },
+      {
+        "key": "0.20-<0.35",
+        "lower_bound": 0.2,
+        "upper_bound": 0.35,
+        "risk_category": "Moderate",
+        "Transactions by Probability Band": 5,
+        "Actual Fraud Transactions by Probability Band": 2,
+        "Predicted Fraud Transactions by Probability Band": 0,
+        "Actual Fraud Rate by Probability Band": 0.4,
+        "Legitimate Transactions": 3,
+        "Share of Actual Class (Fraud)": 0.02105263158,
+        "Share of Actual Class (Legitimate)": 5.29558172e-05
+      },
+      {
+        "key": "0.35-<0.50",
+        "lower_bound": 0.35,
+        "upper_bound": 0.5,
+        "risk_category": "High",
+        "Transactions by Probability Band": 0,
+        "Actual Fraud Transactions by Probability Band": 0,
+        "Predicted Fraud Transactions by Probability Band": 0,
+        "Actual Fraud Rate by Probability Band": null,
+        "Legitimate Transactions": 0,
+        "Share of Actual Class (Fraud)": 0.0,
+        "Share of Actual Class (Legitimate)": 0.0
+      },
+      {
+        "key": "0.50-<0.75",
+        "lower_bound": 0.5,
+        "upper_bound": 0.75,
+        "risk_category": "High",
+        "Transactions by Probability Band": 3,
+        "Actual Fraud Transactions by Probability Band": 2,
+        "Predicted Fraud Transactions by Probability Band": 3,
+        "Actual Fraud Rate by Probability Band": 0.6666666667,
+        "Legitimate Transactions": 1,
+        "Share of Actual Class (Fraud)": 0.02105263158,
+        "Share of Actual Class (Legitimate)": 1.765193907e-05
+      },
+      {
+        "key": "0.75-<0.90",
+        "lower_bound": 0.75,
+        "upper_bound": 0.9,
+        "risk_category": "Very High",
+        "Transactions by Probability Band": 5,
+        "Actual Fraud Transactions by Probability Band": 5,
+        "Predicted Fraud Transactions by Probability Band": 5,
+        "Actual Fraud Rate by Probability Band": 1.0,
+        "Legitimate Transactions": 0,
+        "Share of Actual Class (Fraud)": 0.05263157895,
+        "Share of Actual Class (Legitimate)": 0.0
+      },
+      {
+        "key": "0.90-1.00",
+        "lower_bound": 0.9,
+        "upper_bound": 1.0,
+        "risk_category": "Very High",
+        "Transactions by Probability Band": 65,
+        "Actual Fraud Transactions by Probability Band": 64,
+        "Predicted Fraud Transactions by Probability Band": 65,
+        "Actual Fraud Rate by Probability Band": 0.9846153846,
+        "Legitimate Transactions": 1,
+        "Share of Actual Class (Fraud)": 0.6736842105,
+        "Share of Actual Class (Legitimate)": 1.765193907e-05
+      }
+    ]
+  },
+  "actual_vs_predicted": [
+    {
+      "Actual Outcome": "Legitimate",
+      "Predicted Outcome": "Not flagged",
+      "Transactions by Actual Outcome": 56649,
+      "Share of Actual Outcome": 0.9999646961
+    },
+    {
+      "Actual Outcome": "Legitimate",
+      "Predicted Outcome": "Flagged as fraud",
+      "Transactions by Actual Outcome": 2,
+      "Share of Actual Outcome": 3.530387813e-05
+    },
+    {
+      "Actual Outcome": "Fraud",
+      "Predicted Outcome": "Not flagged",
+      "Transactions by Actual Outcome": 24,
+      "Share of Actual Outcome": 0.2526315789
+    },
+    {
+      "Actual Outcome": "Fraud",
+      "Predicted Outcome": "Flagged as fraud",
+      "Transactions by Actual Outcome": 71,
+      "Share of Actual Outcome": 0.7473684211
+    }
+  ],
+  "amount_analysis": {
+    "unit": "source amount units (the export has no currency field)",
+    "all_transactions": {
+      "Transactions": 56746,
+      "Average Transaction Amount": 88.81493321,
+      "Median Transaction Amount": 21.585,
+      "Total Transaction Amount": 5039892.2,
+      "Minimum": 0.0,
+      "Maximum": 25691.16,
+      "Zero-amount transactions": 378
+    },
+    "by_actual_outcome": {
+      "Legitimate": {
+        "Transactions": 56651,
+        "Average Transaction Amount": 88.70321601,
+        "Median Transaction Amount": 21.6,
+        "Total Transaction Amount": 5025125.89,
+        "Minimum": 0.0,
+        "Maximum": 25691.16,
+        "Zero-amount transactions": 371
+      },
+      "Fraud": {
+        "Transactions": 95,
+        "Average Transaction Amount": 155.4348421,
+        "Median Transaction Amount": 12.31,
+        "Total Transaction Amount": 14766.31,
+        "Minimum": 0.0,
+        "Maximum": 1809.68,
+        "Zero-amount transactions": 7
+      }
+    },
+    "amount_bands": [
+      {
+        "key": "Under 1",
+        "lower_bound": 0.0,
+        "upper_bound": 1.0,
+        "Transactions by Amount Band": 3418,
+        "Actual Fraud by Amount Band": 18,
+        "Actual Fraud Rate by Amount Band": 0.005266237566
+      },
+      {
+        "key": "1-<5",
+        "lower_bound": 1.0,
+        "upper_bound": 5.0,
+        "Transactions by Amount Band": 10116,
+        "Actual Fraud by Amount Band": 26,
+        "Actual Fraud Rate by Amount Band": 0.002570185844
+      },
+      {
+        "key": "5-<10",
+        "lower_bound": 5.0,
+        "upper_bound": 10.0,
+        "Transactions by Amount Band": 5989,
+        "Actual Fraud by Amount Band": 3,
+        "Actual Fraud Rate by Amount Band": 0.0005009183503
+      },
+      {
+        "key": "10-<25",
+        "lower_bound": 10.0,
+        "upper_bound": 25.0,
+        "Transactions by Amount Band": 10240,
+        "Actual Fraud by Amount Band": 3,
+        "Actual Fraud Rate by Amount Band": 0.00029296875
+      },
+      {
+        "key": "25-<50",
+        "lower_bound": 25.0,
+        "upper_bound": 50.0,
+        "Transactions by Amount Band": 8078,
+        "Actual Fraud by Amount Band": 7,
+        "Actual Fraud Rate by Amount Band": 0.0008665511265
+      },
+      {
+        "key": "50-<100",
+        "lower_bound": 50.0,
+        "upper_bound": 100.0,
+        "Transactions by Amount Band": 7531,
+        "Actual Fraud by Amount Band": 12,
+        "Actual Fraud Rate by Amount Band": 0.001593413889
+      },
+      {
+        "key": "100-<250",
+        "lower_bound": 100.0,
+        "upper_bound": 250.0,
+        "Transactions by Amount Band": 6803,
+        "Actual Fraud by Amount Band": 8,
+        "Actual Fraud Rate by Amount Band": 0.001175951786
+      },
+      {
+        "key": "250-<500",
+        "lower_bound": 250.0,
+        "upper_bound": 500.0,
+        "Transactions by Amount Band": 2670,
+        "Actual Fraud by Amount Band": 6,
+        "Actual Fraud Rate by Amount Band": 0.002247191011
+      },
+      {
+        "key": "500-<1,000",
+        "lower_bound": 500.0,
+        "upper_bound": 1000.0,
+        "Transactions by Amount Band": 1266,
+        "Actual Fraud by Amount Band": 9,
+        "Actual Fraud Rate by Amount Band": 0.007109004739
+      },
+      {
+        "key": "1,000-<2,500",
+        "lower_bound": 1000.0,
+        "upper_bound": 2500.0,
+        "Transactions by Amount Band": 545,
+        "Actual Fraud by Amount Band": 3,
+        "Actual Fraud Rate by Amount Band": 0.005504587156
+      },
+      {
+        "key": "2,500+",
+        "lower_bound": 2500.0,
+        "upper_bound": null,
+        "Transactions by Amount Band": 90,
+        "Actual Fraud by Amount Band": 0,
+        "Actual Fraud Rate by Amount Band": 0.0
+      }
+    ]
+  },
+  "filter_isolation": [
+    {
+      "Scenario": "No filters",
+      "Rows under filter (control, must change)": 56746,
+      "Total Test Transactions": 56746,
+      "Actual Fraud Transactions": 95,
+      "Low Risk Transactions": 56664,
+      "True Positives": 71,
+      "False Positives": 2,
+      "True Negatives": 56649,
+      "False Negatives": 24,
+      "Precision": 0.9726027397,
+      "Recall": 0.7473684211,
+      "F1 Score": 0.8452380952,
+      "Specificity": 0.9999646961,
+      "Average Transaction Amount": 88.81493321
+    },
+    {
+      "Scenario": "Actual outcome Fraud",
+      "Rows under filter (control, must change)": 95,
+      "Total Test Transactions": 56746,
+      "Actual Fraud Transactions": 95,
+      "Low Risk Transactions": 56664,
+      "True Positives": 71,
+      "False Positives": 2,
+      "True Negatives": 56649,
+      "False Negatives": 24,
+      "Precision": 0.9726027397,
+      "Recall": 0.7473684211,
+      "F1 Score": 0.8452380952,
+      "Specificity": 0.9999646961,
+      "Average Transaction Amount": 88.81493321
+    },
+    {
+      "Scenario": "Predicted outcome Flagged as fraud",
+      "Rows under filter (control, must change)": 73,
+      "Total Test Transactions": 56746,
+      "Actual Fraud Transactions": 95,
+      "Low Risk Transactions": 56664,
+      "True Positives": 71,
+      "False Positives": 2,
+      "True Negatives": 56649,
+      "False Negatives": 24,
+      "Precision": 0.9726027397,
+      "Recall": 0.7473684211,
+      "F1 Score": 0.8452380952,
+      "Specificity": 0.9999646961,
+      "Average Transaction Amount": 88.81493321
+    },
+    {
+      "Scenario": "Risk category Very High",
+      "Rows under filter (control, must change)": 70,
+      "Total Test Transactions": 56746,
+      "Actual Fraud Transactions": 95,
+      "Low Risk Transactions": 56664,
+      "True Positives": 71,
+      "False Positives": 2,
+      "True Negatives": 56649,
+      "False Negatives": 24,
+      "Precision": 0.9726027397,
+      "Recall": 0.7473684211,
+      "F1 Score": 0.8452380952,
+      "Specificity": 0.9999646961,
+      "Average Transaction Amount": 88.81493321
+    },
+    {
+      "Scenario": "Probability band 0.000-<0.001",
+      "Rows under filter (control, must change)": 55816,
+      "Total Test Transactions": 56746,
+      "Actual Fraud Transactions": 95,
+      "Low Risk Transactions": 56664,
+      "True Positives": 71,
+      "False Positives": 2,
+      "True Negatives": 56649,
+      "False Negatives": 24,
+      "Precision": 0.9726027397,
+      "Recall": 0.7473684211,
+      "F1 Score": 0.8452380952,
+      "Specificity": 0.9999646961,
+      "Average Transaction Amount": 88.81493321
+    },
+    {
+      "Scenario": "Amount band 2,500+",
+      "Rows under filter (control, must change)": 90,
+      "Total Test Transactions": 56746,
+      "Actual Fraud Transactions": 95,
+      "Low Risk Transactions": 56664,
+      "True Positives": 71,
+      "False Positives": 2,
+      "True Negatives": 56649,
+      "False Negatives": 24,
+      "Precision": 0.9726027397,
+      "Recall": 0.7473684211,
+      "F1 Score": 0.8452380952,
+      "Specificity": 0.9999646961,
+      "Average Transaction Amount": 88.81493321
+    },
+    {
+      "Scenario": "Transaction amount under 1 (fact column)",
+      "Rows under filter (control, must change)": 3418,
+      "Total Test Transactions": 56746,
+      "Actual Fraud Transactions": 95,
+      "Low Risk Transactions": 56664,
+      "True Positives": 71,
+      "False Positives": 2,
+      "True Negatives": 56649,
+      "False Negatives": 24,
+      "Precision": 0.9726027397,
+      "Recall": 0.7473684211,
+      "F1 Score": 0.8452380952,
+      "Specificity": 0.9999646961,
+      "Average Transaction Amount": 88.81493321
+    },
+    {
+      "Scenario": "Fraud + Not flagged + Low + amount band 1-<5",
+      "Rows under filter (control, must change)": 7,
+      "Total Test Transactions": 56746,
+      "Actual Fraud Transactions": 95,
+      "Low Risk Transactions": 56664,
+      "True Positives": 71,
+      "False Positives": 2,
+      "True Negatives": 56649,
+      "False Negatives": 24,
+      "Precision": 0.9726027397,
+      "Recall": 0.7473684211,
+      "F1 Score": 0.8452380952,
+      "Specificity": 0.9999646961,
+      "Average Transaction Amount": 88.81493321
+    }
+  ],
+  "verification": {
+    "kpi_summary_matches_scored_rows": true,
+    "metadata_kpis_match_scored_rows": true,
+    "tolerance": 1e-09,
+    "checked_kpis": [
+      "test_total_transactions",
+      "test_actual_fraud_transactions",
+      "test_actual_legitimate_transactions",
+      "test_fraud_prevalence",
+      "test_true_positives",
+      "test_false_positives",
+      "test_true_negatives",
+      "test_false_negatives",
+      "test_precision",
+      "test_recall",
+      "test_f1_score",
+      "test_pr_auc_average_precision",
+      "test_roc_auc"
+    ]
+  }
+}
