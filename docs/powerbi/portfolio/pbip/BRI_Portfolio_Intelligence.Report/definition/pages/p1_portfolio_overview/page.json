@@ -1,0 +1,2820 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "p1_portfolio_overview",
+  "displayName": "Executive portfolio overview",
+  "displayOption": "FitToPage",
+  "height": 720,
+  "width": 1280,
+  "objects": {
+    "background": [
+      {
+        "properties": {
+          "color": {
+            "solid": {
+              "color": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'#F6F2E9'"
+                  }
+                }
+              }
+            }
+          },
+          "transparency": {
+            "expr": {
+              "Literal": {
+                "Value": "0D"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "outspace": [
+      {
+        "properties": {
+          "color": {
+            "solid": {
+              "color": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'#EFEADF'"
+                  }
+                }
+              }
+            }
+          },
+          "transparency": {
+            "expr": {
+              "Literal": {
+                "Value": "0D"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "visualInteractions": [
+    {
+      "source": "credit_population",
+      "target": "credit_kpi_1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "credit_population",
+      "target": "credit_kpi_2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "credit_population",
+      "target": "credit_kpi_3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "credit_population",
+      "target": "credit_kpi_4",
+      "type": "NoFilter"
+    },
+    {
+      "source": "credit_population",
+      "target": "credit_perf_1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "credit_population",
+      "target": "credit_perf_2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "credit_population",
+      "target": "credit_perf_3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "credit_population",
+      "target": "credit_perf_4",
+      "type": "NoFilter"
+    },
+    {
+      "source": "credit_population",
+      "target": "credit_perf_5",
+      "type": "NoFilter"
+    },
+    {
+      "source": "credit_population",
+      "target": "credit_check",
+      "type": "NoFilter"
+    },
+    {
+      "source": "credit_population",
+      "target": "fraud_population",
+      "type": "NoFilter"
+    },
+    {
+      "source": "credit_population",
+      "target": "fraud_kpi_1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "credit_population",
+      "target": "fraud_kpi_2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "credit_population",
+      "target": "fraud_kpi_3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "credit_population",
+      "target": "fraud_kpi_4",
+      "type": "NoFilter"
+    },
+    {
+      "source": "credit_population",
+      "target": "fraud_perf_1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "credit_population",
+      "target": "fraud_perf_2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "credit_population",
+      "target": "fraud_perf_3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "credit_population",
+      "target": "fraud_perf_4",
+      "type": "NoFilter"
+    },
+    {
+      "source": "credit_population",
+      "target": "fraud_perf_5",
+      "type": "NoFilter"
+    },
+    {
+      "source": "credit_population",
+      "target": "fraud_check",
+      "type": "NoFilter"
+    },
+    {
+      "source": "credit_population",
+      "target": "scope_statement",
+      "type": "NoFilter"
+    },
+    {
+      "source": "credit_population",
+      "target": "isolation_check",
+      "type": "NoFilter"
+    },
+    {
+      "source": "credit_kpi_1",
+      "target": "credit_population",
+      "type": "NoFilter"
+    },
+    {
+      "source": "credit_kpi_1",
+      "target": "credit_kpi_2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "credit_kpi_1",
+      "target": "credit_kpi_3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "credit_kpi_1",
+      "target": "credit_kpi_4",
+      "type": "NoFilter"
+    },
+    {
+      "source": "credit_kpi_1",
+      "target": "credit_perf_1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "credit_kpi_1",
+      "target": "credit_perf_2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "credit_kpi_1",
+      "target": "credit_perf_3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "credit_kpi_1",
+      "target": "credit_perf_4",
+      "type": "NoFilter"
+    },
+    {
+      "source": "credit_kpi_1",
+      "target": "credit_perf_5",
+      "type": "NoFilter"
+    },
+    {
+      "source": "credit_kpi_1",
+      "target": "credit_check",
+      "type": "NoFilter"
+    },
+    {
+      "source": "credit_kpi_1",
+      "target": "fraud_population",
+      "type": "NoFilter"
+    },
+    {
+      "source": "credit_kpi_1",
+      "target": "fraud_kpi_1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "credit_kpi_1",
+      "target": "fraud_kpi_2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "credit_kpi_1",
+      "target": "fraud_kpi_3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "credit_kpi_1",
+      "target": "fraud_kpi_4",
+      "type": "NoFilter"
+    },
+    {
+      "source": "credit_kpi_1",
+      "target": "fraud_perf_1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "credit_kpi_1",
+      "target": "fraud_perf_2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "credit_kpi_1",
+      "target": "fraud_perf_3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "credit_kpi_1",
+      "target": "fraud_perf_4",
+      "type": "NoFilter"
+    },
+    {
+      "source": "credit_kpi_1",
+      "target": "fraud_perf_5",
+      "type": "NoFilter"
+    },
+    {
+      "source": "credit_kpi_1",
+      "target": "fraud_check",
+      "type": "NoFilter"
+    },
+    {
+      "source": "credit_kpi_1",
+      "target": "scope_statement",
+      "type": "NoFilter"
+    },
+    {
+      "source": "credit_kpi_1",
+      "target": "isolation_check",
+      "type": "NoFilter"
+    },
+    {
+      "source": "credit_kpi_2",
+      "target": "credit_population",
+      "type": "NoFilter"
+    },
+    {
+      "source": "credit_kpi_2",
+      "target": "credit_kpi_1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "credit_kpi_2",
+      "target": "credit_kpi_3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "credit_kpi_2",
+      "target": "credit_kpi_4",
+      "type": "NoFilter"
+    },
+    {
+      "source": "credit_kpi_2",
+      "target": "credit_perf_1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "credit_kpi_2",
+      "target": "credit_perf_2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "credit_kpi_2",
+      "target": "credit_perf_3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "credit_kpi_2",
+      "target": "credit_perf_4",
+      "type": "NoFilter"
+    },
+    {
+      "source": "credit_kpi_2",
+      "target": "credit_perf_5",
+      "type": "NoFilter"
+    },
+    {
+      "source": "credit_kpi_2",
+      "target": "credit_check",
+      "type": "NoFilter"
+    },
+    {
+      "source": "credit_kpi_2",
+      "target": "fraud_population",
+      "type": "NoFilter"
+    },
+    {
+      "source": "credit_kpi_2",
+      "target": "fraud_kpi_1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "credit_kpi_2",
+      "target": "fraud_kpi_2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "credit_kpi_2",
+      "target": "fraud_kpi_3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "credit_kpi_2",
+      "target": "fraud_kpi_4",
+      "type": "NoFilter"
+    },
+    {
+      "source": "credit_kpi_2",
+      "target": "fraud_perf_1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "credit_kpi_2",
+      "target": "fraud_perf_2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "credit_kpi_2",
+      "target": "fraud_perf_3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "credit_kpi_2",
+      "target": "fraud_perf_4",
+      "type": "NoFilter"
+    },
+    {
+      "source": "credit_kpi_2",
+      "target": "fraud_perf_5",
+      "type": "NoFilter"
+    },
+    {
+      "source": "credit_kpi_2",
+      "target": "fraud_check",
+      "type": "NoFilter"
+    },
+    {
+      "source": "credit_kpi_2",
+      "target": "scope_statement",
+      "type": "NoFilter"
+    },
+    {
+      "source": "credit_kpi_2",
+      "target": "isolation_check",
+      "type": "NoFilter"
+    },
+    {
+      "source": "credit_kpi_3",
+      "target": "credit_population",
+      "type": "NoFilter"
+    },
+    {
+      "source": "credit_kpi_3",
+      "target": "credit_kpi_1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "credit_kpi_3",
+      "target": "credit_kpi_2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "credit_kpi_3",
+      "target": "credit_kpi_4",
+      "type": "NoFilter"
+    },
+    {
+      "source": "credit_kpi_3",
+      "target": "credit_perf_1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "credit_kpi_3",
+      "target": "credit_perf_2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "credit_kpi_3",
+      "target": "credit_perf_3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "credit_kpi_3",
+      "target": "credit_perf_4",
+      "type": "NoFilter"
+    },
+    {
+      "source": "credit_kpi_3",
+      "target": "credit_perf_5",
+      "type": "NoFilter"
+    },
+    {
+      "source": "credit_kpi_3",
+      "target": "credit_check",
+      "type": "NoFilter"
+    },
+    {
+      "source": "credit_kpi_3",
+      "target": "fraud_population",
+      "type": "NoFilter"
+    },
+    {
+      "source": "credit_kpi_3",
+      "target": "fraud_kpi_1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "credit_kpi_3",
+      "target": "fraud_kpi_2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "credit_kpi_3",
+      "target": "fraud_kpi_3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "credit_kpi_3",
+      "target": "fraud_kpi_4",
+      "type": "NoFilter"
+    },
+    {
+      "source": "credit_kpi_3",
+      "target": "fraud_perf_1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "credit_kpi_3",
+      "target": "fraud_perf_2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "credit_kpi_3",
+      "target": "fraud_perf_3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "credit_kpi_3",
+      "target": "fraud_perf_4",
+      "type": "NoFilter"
+    },
+    {
+      "source": "credit_kpi_3",
+      "target": "fraud_perf_5",
+      "type": "NoFilter"
+    },
+    {
+      "source": "credit_kpi_3",
+      "target": "fraud_check",
+      "type": "NoFilter"
+    },
+    {
+      "source": "credit_kpi_3",
+      "target": "scope_statement",
+      "type": "NoFilter"
+    },
+    {
+      "source": "credit_kpi_3",
+      "target": "isolation_check",
+      "type": "NoFilter"
+    },
+    {
+      "source": "credit_kpi_4",
+      "target": "credit_population",
+      "type": "NoFilter"
+    },
+    {
+      "source": "credit_kpi_4",
+      "target": "credit_kpi_1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "credit_kpi_4",
+      "target": "credit_kpi_2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "credit_kpi_4",
+      "target": "credit_kpi_3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "credit_kpi_4",
+      "target": "credit_perf_1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "credit_kpi_4",
+      "target": "credit_perf_2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "credit_kpi_4",
+      "target": "credit_perf_3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "credit_kpi_4",
+      "target": "credit_perf_4",
+      "type": "NoFilter"
+    },
+    {
+      "source": "credit_kpi_4",
+      "target": "credit_perf_5",
+      "type": "NoFilter"
+    },
+    {
+      "source": "credit_kpi_4",
+      "target": "credit_check",
+      "type": "NoFilter"
+    },
+    {
+      "source": "credit_kpi_4",
+      "target": "fraud_population",
+      "type": "NoFilter"
+    },
+    {
+      "source": "credit_kpi_4",
+      "target": "fraud_kpi_1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "credit_kpi_4",
+      "target": "fraud_kpi_2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "credit_kpi_4",
+      "target": "fraud_kpi_3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "credit_kpi_4",
+      "target": "fraud_kpi_4",
+      "type": "NoFilter"
+    },
+    {
+      "source": "credit_kpi_4",
+      "target": "fraud_perf_1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "credit_kpi_4",
+      "target": "fraud_perf_2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "credit_kpi_4",
+      "target": "fraud_perf_3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "credit_kpi_4",
+      "target": "fraud_perf_4",
+      "type": "NoFilter"
+    },
+    {
+      "source": "credit_kpi_4",
+      "target": "fraud_perf_5",
+      "type": "NoFilter"
+    },
+    {
+      "source": "credit_kpi_4",
+      "target": "fraud_check",
+      "type": "NoFilter"
+    },
+    {
+      "source": "credit_kpi_4",
+      "target": "scope_statement",
+      "type": "NoFilter"
+    },
+    {
+      "source": "credit_kpi_4",
+      "target": "isolation_check",
+      "type": "NoFilter"
+    },
+    {
+      "source": "credit_perf_1",
+      "target": "credit_population",
+      "type": "NoFilter"
+    },
+    {
+      "source": "credit_perf_1",
+      "target": "credit_kpi_1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "credit_perf_1",
+      "target": "credit_kpi_2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "credit_perf_1",
+      "target": "credit_kpi_3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "credit_perf_1",
+      "target": "credit_kpi_4",
+      "type": "NoFilter"
+    },
+    {
+      "source": "credit_perf_1",
+      "target": "credit_perf_2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "credit_perf_1",
+      "target": "credit_perf_3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "credit_perf_1",
+      "target": "credit_perf_4",
+      "type": "NoFilter"
+    },
+    {
+      "source": "credit_perf_1",
+      "target": "credit_perf_5",
+      "type": "NoFilter"
+    },
+    {
+      "source": "credit_perf_1",
+      "target": "credit_check",
+      "type": "NoFilter"
+    },
+    {
+      "source": "credit_perf_1",
+      "target": "fraud_population",
+      "type": "NoFilter"
+    },
+    {
+      "source": "credit_perf_1",
+      "target": "fraud_kpi_1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "credit_perf_1",
+      "target": "fraud_kpi_2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "credit_perf_1",
+      "target": "fraud_kpi_3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "credit_perf_1",
+      "target": "fraud_kpi_4",
+      "type": "NoFilter"
+    },
+    {
+      "source": "credit_perf_1",
+      "target": "fraud_perf_1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "credit_perf_1",
+      "target": "fraud_perf_2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "credit_perf_1",
+      "target": "fraud_perf_3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "credit_perf_1",
+      "target": "fraud_perf_4",
+      "type": "NoFilter"
+    },
+    {
+      "source": "credit_perf_1",
+      "target": "fraud_perf_5",
+      "type": "NoFilter"
+    },
+    {
+      "source": "credit_perf_1",
+      "target": "fraud_check",
+      "type": "NoFilter"
+    },
+    {
+      "source": "credit_perf_1",
+      "target": "scope_statement",
+      "type": "NoFilter"
+    },
+    {
+      "source": "credit_perf_1",
+      "target": "isolation_check",
+      "type": "NoFilter"
+    },
+    {
+      "source": "credit_perf_2",
+      "target": "credit_population",
+      "type": "NoFilter"
+    },
+    {
+      "source": "credit_perf_2",
+      "target": "credit_kpi_1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "credit_perf_2",
+      "target": "credit_kpi_2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "credit_perf_2",
+      "target": "credit_kpi_3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "credit_perf_2",
+      "target": "credit_kpi_4",
+      "type": "NoFilter"
+    },
+    {
+      "source": "credit_perf_2",
+      "target": "credit_perf_1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "credit_perf_2",
+      "target": "credit_perf_3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "credit_perf_2",
+      "target": "credit_perf_4",
+      "type": "NoFilter"
+    },
+    {
+      "source": "credit_perf_2",
+      "target": "credit_perf_5",
+      "type": "NoFilter"
+    },
+    {
+      "source": "credit_perf_2",
+      "target": "credit_check",
+      "type": "NoFilter"
+    },
+    {
+      "source": "credit_perf_2",
+      "target": "fraud_population",
+      "type": "NoFilter"
+    },
+    {
+      "source": "credit_perf_2",
+      "target": "fraud_kpi_1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "credit_perf_2",
+      "target": "fraud_kpi_2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "credit_perf_2",
+      "target": "fraud_kpi_3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "credit_perf_2",
+      "target": "fraud_kpi_4",
+      "type": "NoFilter"
+    },
+    {
+      "source": "credit_perf_2",
+      "target": "fraud_perf_1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "credit_perf_2",
+      "target": "fraud_perf_2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "credit_perf_2",
+      "target": "fraud_perf_3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "credit_perf_2",
+      "target": "fraud_perf_4",
+      "type": "NoFilter"
+    },
+    {
+      "source": "credit_perf_2",
+      "target": "fraud_perf_5",
+      "type": "NoFilter"
+    },
+    {
+      "source": "credit_perf_2",
+      "target": "fraud_check",
+      "type": "NoFilter"
+    },
+    {
+      "source": "credit_perf_2",
+      "target": "scope_statement",
+      "type": "NoFilter"
+    },
+    {
+      "source": "credit_perf_2",
+      "target": "isolation_check",
+      "type": "NoFilter"
+    },
+    {
+      "source": "credit_perf_3",
+      "target": "credit_population",
+      "type": "NoFilter"
+    },
+    {
+      "source": "credit_perf_3",
+      "target": "credit_kpi_1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "credit_perf_3",
+      "target": "credit_kpi_2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "credit_perf_3",
+      "target": "credit_kpi_3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "credit_perf_3",
+      "target": "credit_kpi_4",
+      "type": "NoFilter"
+    },
+    {
+      "source": "credit_perf_3",
+      "target": "credit_perf_1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "credit_perf_3",
+      "target": "credit_perf_2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "credit_perf_3",
+      "target": "credit_perf_4",
+      "type": "NoFilter"
+    },
+    {
+      "source": "credit_perf_3",
+      "target": "credit_perf_5",
+      "type": "NoFilter"
+    },
+    {
+      "source": "credit_perf_3",
+      "target": "credit_check",
+      "type": "NoFilter"
+    },
+    {
+      "source": "credit_perf_3",
+      "target": "fraud_population",
+      "type": "NoFilter"
+    },
+    {
+      "source": "credit_perf_3",
+      "target": "fraud_kpi_1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "credit_perf_3",
+      "target": "fraud_kpi_2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "credit_perf_3",
+      "target": "fraud_kpi_3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "credit_perf_3",
+      "target": "fraud_kpi_4",
+      "type": "NoFilter"
+    },
+    {
+      "source": "credit_perf_3",
+      "target": "fraud_perf_1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "credit_perf_3",
+      "target": "fraud_perf_2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "credit_perf_3",
+      "target": "fraud_perf_3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "credit_perf_3",
+      "target": "fraud_perf_4",
+      "type": "NoFilter"
+    },
+    {
+      "source": "credit_perf_3",
+      "target": "fraud_perf_5",
+      "type": "NoFilter"
+    },
+    {
+      "source": "credit_perf_3",
+      "target": "fraud_check",
+      "type": "NoFilter"
+    },
+    {
+      "source": "credit_perf_3",
+      "target": "scope_statement",
+      "type": "NoFilter"
+    },
+    {
+      "source": "credit_perf_3",
+      "target": "isolation_check",
+      "type": "NoFilter"
+    },
+    {
+      "source": "credit_perf_4",
+      "target": "credit_population",
+      "type": "NoFilter"
+    },
+    {
+      "source": "credit_perf_4",
+      "target": "credit_kpi_1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "credit_perf_4",
+      "target": "credit_kpi_2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "credit_perf_4",
+      "target": "credit_kpi_3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "credit_perf_4",
+      "target": "credit_kpi_4",
+      "type": "NoFilter"
+    },
+    {
+      "source": "credit_perf_4",
+      "target": "credit_perf_1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "credit_perf_4",
+      "target": "credit_perf_2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "credit_perf_4",
+      "target": "credit_perf_3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "credit_perf_4",
+      "target": "credit_perf_5",
+      "type": "NoFilter"
+    },
+    {
+      "source": "credit_perf_4",
+      "target": "credit_check",
+      "type": "NoFilter"
+    },
+    {
+      "source": "credit_perf_4",
+      "target": "fraud_population",
+      "type": "NoFilter"
+    },
+    {
+      "source": "credit_perf_4",
+      "target": "fraud_kpi_1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "credit_perf_4",
+      "target": "fraud_kpi_2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "credit_perf_4",
+      "target": "fraud_kpi_3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "credit_perf_4",
+      "target": "fraud_kpi_4",
+      "type": "NoFilter"
+    },
+    {
+      "source": "credit_perf_4",
+      "target": "fraud_perf_1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "credit_perf_4",
+      "target": "fraud_perf_2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "credit_perf_4",
+      "target": "fraud_perf_3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "credit_perf_4",
+      "target": "fraud_perf_4",
+      "type": "NoFilter"
+    },
+    {
+      "source": "credit_perf_4",
+      "target": "fraud_perf_5",
+      "type": "NoFilter"
+    },
+    {
+      "source": "credit_perf_4",
+      "target": "fraud_check",
+      "type": "NoFilter"
+    },
+    {
+      "source": "credit_perf_4",
+      "target": "scope_statement",
+      "type": "NoFilter"
+    },
+    {
+      "source": "credit_perf_4",
+      "target": "isolation_check",
+      "type": "NoFilter"
+    },
+    {
+      "source": "credit_perf_5",
+      "target": "credit_population",
+      "type": "NoFilter"
+    },
+    {
+      "source": "credit_perf_5",
+      "target": "credit_kpi_1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "credit_perf_5",
+      "target": "credit_kpi_2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "credit_perf_5",
+      "target": "credit_kpi_3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "credit_perf_5",
+      "target": "credit_kpi_4",
+      "type": "NoFilter"
+    },
+    {
+      "source": "credit_perf_5",
+      "target": "credit_perf_1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "credit_perf_5",
+      "target": "credit_perf_2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "credit_perf_5",
+      "target": "credit_perf_3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "credit_perf_5",
+      "target": "credit_perf_4",
+      "type": "NoFilter"
+    },
+    {
+      "source": "credit_perf_5",
+      "target": "credit_check",
+      "type": "NoFilter"
+    },
+    {
+      "source": "credit_perf_5",
+      "target": "fraud_population",
+      "type": "NoFilter"
+    },
+    {
+      "source": "credit_perf_5",
+      "target": "fraud_kpi_1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "credit_perf_5",
+      "target": "fraud_kpi_2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "credit_perf_5",
+      "target": "fraud_kpi_3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "credit_perf_5",
+      "target": "fraud_kpi_4",
+      "type": "NoFilter"
+    },
+    {
+      "source": "credit_perf_5",
+      "target": "fraud_perf_1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "credit_perf_5",
+      "target": "fraud_perf_2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "credit_perf_5",
+      "target": "fraud_perf_3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "credit_perf_5",
+      "target": "fraud_perf_4",
+      "type": "NoFilter"
+    },
+    {
+      "source": "credit_perf_5",
+      "target": "fraud_perf_5",
+      "type": "NoFilter"
+    },
+    {
+      "source": "credit_perf_5",
+      "target": "fraud_check",
+      "type": "NoFilter"
+    },
+    {
+      "source": "credit_perf_5",
+      "target": "scope_statement",
+      "type": "NoFilter"
+    },
+    {
+      "source": "credit_perf_5",
+      "target": "isolation_check",
+      "type": "NoFilter"
+    },
+    {
+      "source": "credit_check",
+      "target": "credit_population",
+      "type": "NoFilter"
+    },
+    {
+      "source": "credit_check",
+      "target": "credit_kpi_1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "credit_check",
+      "target": "credit_kpi_2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "credit_check",
+      "target": "credit_kpi_3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "credit_check",
+      "target": "credit_kpi_4",
+      "type": "NoFilter"
+    },
+    {
+      "source": "credit_check",
+      "target": "credit_perf_1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "credit_check",
+      "target": "credit_perf_2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "credit_check",
+      "target": "credit_perf_3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "credit_check",
+      "target": "credit_perf_4",
+      "type": "NoFilter"
+    },
+    {
+      "source": "credit_check",
+      "target": "credit_perf_5",
+      "type": "NoFilter"
+    },
+    {
+      "source": "credit_check",
+      "target": "fraud_population",
+      "type": "NoFilter"
+    },
+    {
+      "source": "credit_check",
+      "target": "fraud_kpi_1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "credit_check",
+      "target": "fraud_kpi_2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "credit_check",
+      "target": "fraud_kpi_3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "credit_check",
+      "target": "fraud_kpi_4",
+      "type": "NoFilter"
+    },
+    {
+      "source": "credit_check",
+      "target": "fraud_perf_1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "credit_check",
+      "target": "fraud_perf_2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "credit_check",
+      "target": "fraud_perf_3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "credit_check",
+      "target": "fraud_perf_4",
+      "type": "NoFilter"
+    },
+    {
+      "source": "credit_check",
+      "target": "fraud_perf_5",
+      "type": "NoFilter"
+    },
+    {
+      "source": "credit_check",
+      "target": "fraud_check",
+      "type": "NoFilter"
+    },
+    {
+      "source": "credit_check",
+      "target": "scope_statement",
+      "type": "NoFilter"
+    },
+    {
+      "source": "credit_check",
+      "target": "isolation_check",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fraud_population",
+      "target": "credit_population",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fraud_population",
+      "target": "credit_kpi_1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fraud_population",
+      "target": "credit_kpi_2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fraud_population",
+      "target": "credit_kpi_3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fraud_population",
+      "target": "credit_kpi_4",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fraud_population",
+      "target": "credit_perf_1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fraud_population",
+      "target": "credit_perf_2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fraud_population",
+      "target": "credit_perf_3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fraud_population",
+      "target": "credit_perf_4",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fraud_population",
+      "target": "credit_perf_5",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fraud_population",
+      "target": "credit_check",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fraud_population",
+      "target": "fraud_kpi_1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fraud_population",
+      "target": "fraud_kpi_2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fraud_population",
+      "target": "fraud_kpi_3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fraud_population",
+      "target": "fraud_kpi_4",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fraud_population",
+      "target": "fraud_perf_1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fraud_population",
+      "target": "fraud_perf_2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fraud_population",
+      "target": "fraud_perf_3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fraud_population",
+      "target": "fraud_perf_4",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fraud_population",
+      "target": "fraud_perf_5",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fraud_population",
+      "target": "fraud_check",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fraud_population",
+      "target": "scope_statement",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fraud_population",
+      "target": "isolation_check",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fraud_kpi_1",
+      "target": "credit_population",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fraud_kpi_1",
+      "target": "credit_kpi_1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fraud_kpi_1",
+      "target": "credit_kpi_2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fraud_kpi_1",
+      "target": "credit_kpi_3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fraud_kpi_1",
+      "target": "credit_kpi_4",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fraud_kpi_1",
+      "target": "credit_perf_1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fraud_kpi_1",
+      "target": "credit_perf_2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fraud_kpi_1",
+      "target": "credit_perf_3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fraud_kpi_1",
+      "target": "credit_perf_4",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fraud_kpi_1",
+      "target": "credit_perf_5",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fraud_kpi_1",
+      "target": "credit_check",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fraud_kpi_1",
+      "target": "fraud_population",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fraud_kpi_1",
+      "target": "fraud_kpi_2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fraud_kpi_1",
+      "target": "fraud_kpi_3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fraud_kpi_1",
+      "target": "fraud_kpi_4",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fraud_kpi_1",
+      "target": "fraud_perf_1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fraud_kpi_1",
+      "target": "fraud_perf_2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fraud_kpi_1",
+      "target": "fraud_perf_3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fraud_kpi_1",
+      "target": "fraud_perf_4",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fraud_kpi_1",
+      "target": "fraud_perf_5",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fraud_kpi_1",
+      "target": "fraud_check",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fraud_kpi_1",
+      "target": "scope_statement",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fraud_kpi_1",
+      "target": "isolation_check",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fraud_kpi_2",
+      "target": "credit_population",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fraud_kpi_2",
+      "target": "credit_kpi_1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fraud_kpi_2",
+      "target": "credit_kpi_2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fraud_kpi_2",
+      "target": "credit_kpi_3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fraud_kpi_2",
+      "target": "credit_kpi_4",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fraud_kpi_2",
+      "target": "credit_perf_1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fraud_kpi_2",
+      "target": "credit_perf_2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fraud_kpi_2",
+      "target": "credit_perf_3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fraud_kpi_2",
+      "target": "credit_perf_4",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fraud_kpi_2",
+      "target": "credit_perf_5",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fraud_kpi_2",
+      "target": "credit_check",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fraud_kpi_2",
+      "target": "fraud_population",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fraud_kpi_2",
+      "target": "fraud_kpi_1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fraud_kpi_2",
+      "target": "fraud_kpi_3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fraud_kpi_2",
+      "target": "fraud_kpi_4",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fraud_kpi_2",
+      "target": "fraud_perf_1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fraud_kpi_2",
+      "target": "fraud_perf_2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fraud_kpi_2",
+      "target": "fraud_perf_3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fraud_kpi_2",
+      "target": "fraud_perf_4",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fraud_kpi_2",
+      "target": "fraud_perf_5",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fraud_kpi_2",
+      "target": "fraud_check",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fraud_kpi_2",
+      "target": "scope_statement",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fraud_kpi_2",
+      "target": "isolation_check",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fraud_kpi_3",
+      "target": "credit_population",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fraud_kpi_3",
+      "target": "credit_kpi_1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fraud_kpi_3",
+      "target": "credit_kpi_2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fraud_kpi_3",
+      "target": "credit_kpi_3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fraud_kpi_3",
+      "target": "credit_kpi_4",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fraud_kpi_3",
+      "target": "credit_perf_1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fraud_kpi_3",
+      "target": "credit_perf_2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fraud_kpi_3",
+      "target": "credit_perf_3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fraud_kpi_3",
+      "target": "credit_perf_4",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fraud_kpi_3",
+      "target": "credit_perf_5",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fraud_kpi_3",
+      "target": "credit_check",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fraud_kpi_3",
+      "target": "fraud_population",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fraud_kpi_3",
+      "target": "fraud_kpi_1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fraud_kpi_3",
+      "target": "fraud_kpi_2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fraud_kpi_3",
+      "target": "fraud_kpi_4",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fraud_kpi_3",
+      "target": "fraud_perf_1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fraud_kpi_3",
+      "target": "fraud_perf_2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fraud_kpi_3",
+      "target": "fraud_perf_3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fraud_kpi_3",
+      "target": "fraud_perf_4",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fraud_kpi_3",
+      "target": "fraud_perf_5",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fraud_kpi_3",
+      "target": "fraud_check",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fraud_kpi_3",
+      "target": "scope_statement",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fraud_kpi_3",
+      "target": "isolation_check",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fraud_kpi_4",
+      "target": "credit_population",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fraud_kpi_4",
+      "target": "credit_kpi_1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fraud_kpi_4",
+      "target": "credit_kpi_2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fraud_kpi_4",
+      "target": "credit_kpi_3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fraud_kpi_4",
+      "target": "credit_kpi_4",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fraud_kpi_4",
+      "target": "credit_perf_1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fraud_kpi_4",
+      "target": "credit_perf_2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fraud_kpi_4",
+      "target": "credit_perf_3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fraud_kpi_4",
+      "target": "credit_perf_4",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fraud_kpi_4",
+      "target": "credit_perf_5",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fraud_kpi_4",
+      "target": "credit_check",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fraud_kpi_4",
+      "target": "fraud_population",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fraud_kpi_4",
+      "target": "fraud_kpi_1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fraud_kpi_4",
+      "target": "fraud_kpi_2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fraud_kpi_4",
+      "target": "fraud_kpi_3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fraud_kpi_4",
+      "target": "fraud_perf_1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fraud_kpi_4",
+      "target": "fraud_perf_2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fraud_kpi_4",
+      "target": "fraud_perf_3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fraud_kpi_4",
+      "target": "fraud_perf_4",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fraud_kpi_4",
+      "target": "fraud_perf_5",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fraud_kpi_4",
+      "target": "fraud_check",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fraud_kpi_4",
+      "target": "scope_statement",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fraud_kpi_4",
+      "target": "isolation_check",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fraud_perf_1",
+      "target": "credit_population",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fraud_perf_1",
+      "target": "credit_kpi_1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fraud_perf_1",
+      "target": "credit_kpi_2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fraud_perf_1",
+      "target": "credit_kpi_3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fraud_perf_1",
+      "target": "credit_kpi_4",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fraud_perf_1",
+      "target": "credit_perf_1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fraud_perf_1",
+      "target": "credit_perf_2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fraud_perf_1",
+      "target": "credit_perf_3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fraud_perf_1",
+      "target": "credit_perf_4",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fraud_perf_1",
+      "target": "credit_perf_5",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fraud_perf_1",
+      "target": "credit_check",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fraud_perf_1",
+      "target": "fraud_population",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fraud_perf_1",
+      "target": "fraud_kpi_1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fraud_perf_1",
+      "target": "fraud_kpi_2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fraud_perf_1",
+      "target": "fraud_kpi_3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fraud_perf_1",
+      "target": "fraud_kpi_4",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fraud_perf_1",
+      "target": "fraud_perf_2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fraud_perf_1",
+      "target": "fraud_perf_3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fraud_perf_1",
+      "target": "fraud_perf_4",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fraud_perf_1",
+      "target": "fraud_perf_5",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fraud_perf_1",
+      "target": "fraud_check",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fraud_perf_1",
+      "target": "scope_statement",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fraud_perf_1",
+      "target": "isolation_check",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fraud_perf_2",
+      "target": "credit_population",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fraud_perf_2",
+      "target": "credit_kpi_1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fraud_perf_2",
+      "target": "credit_kpi_2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fraud_perf_2",
+      "target": "credit_kpi_3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fraud_perf_2",
+      "target": "credit_kpi_4",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fraud_perf_2",
+      "target": "credit_perf_1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fraud_perf_2",
+      "target": "credit_perf_2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fraud_perf_2",
+      "target": "credit_perf_3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fraud_perf_2",
+      "target": "credit_perf_4",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fraud_perf_2",
+      "target": "credit_perf_5",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fraud_perf_2",
+      "target": "credit_check",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fraud_perf_2",
+      "target": "fraud_population",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fraud_perf_2",
+      "target": "fraud_kpi_1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fraud_perf_2",
+      "target": "fraud_kpi_2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fraud_perf_2",
+      "target": "fraud_kpi_3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fraud_perf_2",
+      "target": "fraud_kpi_4",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fraud_perf_2",
+      "target": "fraud_perf_1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fraud_perf_2",
+      "target": "fraud_perf_3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fraud_perf_2",
+      "target": "fraud_perf_4",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fraud_perf_2",
+      "target": "fraud_perf_5",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fraud_perf_2",
+      "target": "fraud_check",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fraud_perf_2",
+      "target": "scope_statement",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fraud_perf_2",
+      "target": "isolation_check",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fraud_perf_3",
+      "target": "credit_population",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fraud_perf_3",
+      "target": "credit_kpi_1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fraud_perf_3",
+      "target": "credit_kpi_2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fraud_perf_3",
+      "target": "credit_kpi_3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fraud_perf_3",
+      "target": "credit_kpi_4",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fraud_perf_3",
+      "target": "credit_perf_1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fraud_perf_3",
+      "target": "credit_perf_2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fraud_perf_3",
+      "target": "credit_perf_3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fraud_perf_3",
+      "target": "credit_perf_4",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fraud_perf_3",
+      "target": "credit_perf_5",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fraud_perf_3",
+      "target": "credit_check",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fraud_perf_3",
+      "target": "fraud_population",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fraud_perf_3",
+      "target": "fraud_kpi_1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fraud_perf_3",
+      "target": "fraud_kpi_2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fraud_perf_3",
+      "target": "fraud_kpi_3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fraud_perf_3",
+      "target": "fraud_kpi_4",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fraud_perf_3",
+      "target": "fraud_perf_1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fraud_perf_3",
+      "target": "fraud_perf_2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fraud_perf_3",
+      "target": "fraud_perf_4",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fraud_perf_3",
+      "target": "fraud_perf_5",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fraud_perf_3",
+      "target": "fraud_check",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fraud_perf_3",
+      "target": "scope_statement",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fraud_perf_3",
+      "target": "isolation_check",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fraud_perf_4",
+      "target": "credit_population",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fraud_perf_4",
+      "target": "credit_kpi_1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fraud_perf_4",
+      "target": "credit_kpi_2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fraud_perf_4",
+      "target": "credit_kpi_3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fraud_perf_4",
+      "target": "credit_kpi_4",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fraud_perf_4",
+      "target": "credit_perf_1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fraud_perf_4",
+      "target": "credit_perf_2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fraud_perf_4",
+      "target": "credit_perf_3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fraud_perf_4",
+      "target": "credit_perf_4",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fraud_perf_4",
+      "target": "credit_perf_5",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fraud_perf_4",
+      "target": "credit_check",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fraud_perf_4",
+      "target": "fraud_population",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fraud_perf_4",
+      "target": "fraud_kpi_1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fraud_perf_4",
+      "target": "fraud_kpi_2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fraud_perf_4",
+      "target": "fraud_kpi_3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fraud_perf_4",
+      "target": "fraud_kpi_4",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fraud_perf_4",
+      "target": "fraud_perf_1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fraud_perf_4",
+      "target": "fraud_perf_2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fraud_perf_4",
+      "target": "fraud_perf_3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fraud_perf_4",
+      "target": "fraud_perf_5",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fraud_perf_4",
+      "target": "fraud_check",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fraud_perf_4",
+      "target": "scope_statement",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fraud_perf_4",
+      "target": "isolation_check",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fraud_perf_5",
+      "target": "credit_population",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fraud_perf_5",
+      "target": "credit_kpi_1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fraud_perf_5",
+      "target": "credit_kpi_2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fraud_perf_5",
+      "target": "credit_kpi_3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fraud_perf_5",
+      "target": "credit_kpi_4",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fraud_perf_5",
+      "target": "credit_perf_1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fraud_perf_5",
+      "target": "credit_perf_2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fraud_perf_5",
+      "target": "credit_perf_3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fraud_perf_5",
+      "target": "credit_perf_4",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fraud_perf_5",
+      "target": "credit_perf_5",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fraud_perf_5",
+      "target": "credit_check",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fraud_perf_5",
+      "target": "fraud_population",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fraud_perf_5",
+      "target": "fraud_kpi_1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fraud_perf_5",
+      "target": "fraud_kpi_2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fraud_perf_5",
+      "target": "fraud_kpi_3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fraud_perf_5",
+      "target": "fraud_kpi_4",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fraud_perf_5",
+      "target": "fraud_perf_1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fraud_perf_5",
+      "target": "fraud_perf_2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fraud_perf_5",
+      "target": "fraud_perf_3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fraud_perf_5",
+      "target": "fraud_perf_4",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fraud_perf_5",
+      "target": "fraud_check",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fraud_perf_5",
+      "target": "scope_statement",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fraud_perf_5",
+      "target": "isolation_check",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fraud_check",
+      "target": "credit_population",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fraud_check",
+      "target": "credit_kpi_1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fraud_check",
+      "target": "credit_kpi_2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fraud_check",
+      "target": "credit_kpi_3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fraud_check",
+      "target": "credit_kpi_4",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fraud_check",
+      "target": "credit_perf_1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fraud_check",
+      "target": "credit_perf_2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fraud_check",
+      "target": "credit_perf_3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fraud_check",
+      "target": "credit_perf_4",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fraud_check",
+      "target": "credit_perf_5",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fraud_check",
+      "target": "credit_check",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fraud_check",
+      "target": "fraud_population",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fraud_check",
+      "target": "fraud_kpi_1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fraud_check",
+      "target": "fraud_kpi_2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fraud_check",
+      "target": "fraud_kpi_3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fraud_check",
+      "target": "fraud_kpi_4",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fraud_check",
+      "target": "fraud_perf_1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fraud_check",
+      "target": "fraud_perf_2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fraud_check",
+      "target": "fraud_perf_3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fraud_check",
+      "target": "fraud_perf_4",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fraud_check",
+      "target": "fraud_perf_5",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fraud_check",
+      "target": "scope_statement",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fraud_check",
+      "target": "isolation_check",
+      "type": "NoFilter"
+    },
+    {
+      "source": "scope_statement",
+      "target": "credit_population",
+      "type": "NoFilter"
+    },
+    {
+      "source": "scope_statement",
+      "target": "credit_kpi_1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "scope_statement",
+      "target": "credit_kpi_2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "scope_statement",
+      "target": "credit_kpi_3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "scope_statement",
+      "target": "credit_kpi_4",
+      "type": "NoFilter"
+    },
+    {
+      "source": "scope_statement",
+      "target": "credit_perf_1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "scope_statement",
+      "target": "credit_perf_2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "scope_statement",
+      "target": "credit_perf_3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "scope_statement",
+      "target": "credit_perf_4",
+      "type": "NoFilter"
+    },
+    {
+      "source": "scope_statement",
+      "target": "credit_perf_5",
+      "type": "NoFilter"
+    },
+    {
+      "source": "scope_statement",
+      "target": "credit_check",
+      "type": "NoFilter"
+    },
+    {
+      "source": "scope_statement",
+      "target": "fraud_population",
+      "type": "NoFilter"
+    },
+    {
+      "source": "scope_statement",
+      "target": "fraud_kpi_1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "scope_statement",
+      "target": "fraud_kpi_2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "scope_statement",
+      "target": "fraud_kpi_3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "scope_statement",
+      "target": "fraud_kpi_4",
+      "type": "NoFilter"
+    },
+    {
+      "source": "scope_statement",
+      "target": "fraud_perf_1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "scope_statement",
+      "target": "fraud_perf_2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "scope_statement",
+      "target": "fraud_perf_3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "scope_statement",
+      "target": "fraud_perf_4",
+      "type": "NoFilter"
+    },
+    {
+      "source": "scope_statement",
+      "target": "fraud_perf_5",
+      "type": "NoFilter"
+    },
+    {
+      "source": "scope_statement",
+      "target": "fraud_check",
+      "type": "NoFilter"
+    },
+    {
+      "source": "scope_statement",
+      "target": "isolation_check",
+      "type": "NoFilter"
+    },
+    {
+      "source": "isolation_check",
+      "target": "credit_population",
+      "type": "NoFilter"
+    },
+    {
+      "source": "isolation_check",
+      "target": "credit_kpi_1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "isolation_check",
+      "target": "credit_kpi_2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "isolation_check",
+      "target": "credit_kpi_3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "isolation_check",
+      "target": "credit_kpi_4",
+      "type": "NoFilter"
+    },
+    {
+      "source": "isolation_check",
+      "target": "credit_perf_1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "isolation_check",
+      "target": "credit_perf_2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "isolation_check",
+      "target": "credit_perf_3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "isolation_check",
+      "target": "credit_perf_4",
+      "type": "NoFilter"
+    },
+    {
+      "source": "isolation_check",
+      "target": "credit_perf_5",
+      "type": "NoFilter"
+    },
+    {
+      "source": "isolation_check",
+      "target": "credit_check",
+      "type": "NoFilter"
+    },
+    {
+      "source": "isolation_check",
+      "target": "fraud_population",
+      "type": "NoFilter"
+    },
+    {
+      "source": "isolation_check",
+      "target": "fraud_kpi_1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "isolation_check",
+      "target": "fraud_kpi_2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "isolation_check",
+      "target": "fraud_kpi_3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "isolation_check",
+      "target": "fraud_kpi_4",
+      "type": "NoFilter"
+    },
+    {
+      "source": "isolation_check",
+      "target": "fraud_perf_1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "isolation_check",
+      "target": "fraud_perf_2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "isolation_check",
+      "target": "fraud_perf_3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "isolation_check",
+      "target": "fraud_perf_4",
+      "type": "NoFilter"
+    },
+    {
+      "source": "isolation_check",
+      "target": "fraud_perf_5",
+      "type": "NoFilter"
+    },
+    {
+      "source": "isolation_check",
+      "target": "fraud_check",
+      "type": "NoFilter"
+    },
+    {
+      "source": "isolation_check",
+      "target": "scope_statement",
+      "type": "NoFilter"
+    }
+  ]
+}

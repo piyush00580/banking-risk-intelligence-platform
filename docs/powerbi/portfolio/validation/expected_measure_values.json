@@ -1,0 +1,841 @@
+{
+  "_about": "Expected values for the Phase 9.8 Portfolio Intelligence report (docs/powerbi/portfolio/). Computed independently from the Phase 9.1 exports and saved model metadata by src/build_powerbi_portfolio_reference.py. Aggregates only; no row identifiers or records. The two domains are computed and stored separately; nothing here adds them together.",
+  "source": {
+    "credit": {
+      "export": "data/processed/powerbi/credit_scored.csv",
+      "model_metadata": "models/credit_risk_metadata.json",
+      "model_name": "Credit Risk XGBoost Classifier",
+      "model_version": "1.0.0"
+    },
+    "fraud": {
+      "export": "data/processed/powerbi/fraud_test_scored.csv",
+      "kpi_summary": "data/processed/powerbi/fraud_kpi_summary.csv",
+      "export_metadata": "data/processed/powerbi/fraud_dataset_metadata.json",
+      "model_metadata": "models/fraud_detection_metadata.json",
+      "model_name": "Fraud Detection XGBoost Champion",
+      "model_version": "1.0.0"
+    }
+  },
+  "domain_separation": {
+    "credit_rows_in_model": 32411,
+    "credit_evaluation_rows": 6483,
+    "fraud_rows_in_model": 56746,
+    "fraud_evaluation_rows": 56746,
+    "different_units": [
+      "loan application",
+      "card transaction"
+    ],
+    "combined_population_reported": false,
+    "composite_score": false
+  },
+  "credit": {
+    "unit": "loan application",
+    "target": "observed loan_status = 1 (default)",
+    "evaluation_partition": "held_out_test",
+    "metrics": {
+      "population": 6483,
+      "positives": 1418,
+      "prevalence": 0.2187258985,
+      "threshold": 0.45,
+      "flagged": 1079,
+      "tp": 1031,
+      "fp": 48,
+      "fn": 387,
+      "tn": 5017,
+      "precision": 0.9555143652,
+      "recall": 0.7270803949,
+      "f1": 0.8257909491,
+      "roc_auc": 0.9409,
+      "pr_auc": 0.8955,
+      "pr_auc_baseline": 0.2187258985
+    },
+    "recomputed_from_rows": {
+      "roc_auc": 0.9408792886,
+      "pr_auc": 0.8954772542,
+      "false_positive_rate": 0.009476801579,
+      "false_negative_rate": 0.2729196051
+    },
+    "page": {
+      "page_filter": "Model Partition[Model Partition Key] = held_out_test",
+      "Total Loans": 6483,
+      "Defaulted Loans": 1418,
+      "Non-defaulted Loans": 5065,
+      "Default Rate": 0.2187258985,
+      "Average Predicted Default Probability": 0.2194462337,
+      "by_outcome": {
+        "Default": 1418,
+        "Non-default": 5065
+      },
+      "by_grade": [
+        {
+          "Loan Grade": "A",
+          "Total Loans": 2143,
+          "Default Rate": 0.09752683154
+        },
+        {
+          "Loan Grade": "B",
+          "Total Loans": 2026,
+          "Default Rate": 0.1683119447
+        },
+        {
+          "Loan Grade": "C",
+          "Total Loans": 1319,
+          "Default Rate": 0.193328279
+        },
+        {
+          "Loan Grade": "D",
+          "Total Loans": 731,
+          "Default Rate": 0.5923392613
+        },
+        {
+          "Loan Grade": "E",
+          "Total Loans": 198,
+          "Default Rate": 0.6565656566
+        },
+        {
+          "Loan Grade": "F",
+          "Total Loans": 50,
+          "Default Rate": 0.68
+        },
+        {
+          "Loan Grade": "G",
+          "Total Loans": 16,
+          "Default Rate": 1.0
+        }
+      ],
+      "by_risk_tier": [
+        {
+          "Risk Tier": "Tier 1 (Prime)",
+          "Total Loans": 4530,
+          "Share of Loans": 0.6987505784,
+          "Default Rate": 0.04326710817
+        },
+        {
+          "Risk Tier": "Tier 2 (Moderate)",
+          "Total Loans": 874,
+          "Share of Loans": 0.1348141293,
+          "Default Rate": 0.2185354691
+        },
+        {
+          "Risk Tier": "Tier 3 (High Default Risk)",
+          "Total Loans": 1079,
+          "Share of Loans": 0.1664352923,
+          "Default Rate": 0.9555143652
+        }
+      ],
+      "score_bands": [
+        {
+          "Score Band": "0.00-0.05",
+          "HO Loans": 2525
+        },
+        {
+          "Score Band": "0.05-0.10",
+          "HO Loans": 1380
+        },
+        {
+          "Score Band": "0.10-0.15",
+          "HO Loans": 625
+        },
+        {
+          "Score Band": "0.15-0.20",
+          "HO Loans": 408
+        },
+        {
+          "Score Band": "0.20-0.25",
+          "HO Loans": 218
+        },
+        {
+          "Score Band": "0.25-0.30",
+          "HO Loans": 106
+        },
+        {
+          "Score Band": "0.30-0.35",
+          "HO Loans": 47
+        },
+        {
+          "Score Band": "0.35-0.40",
+          "HO Loans": 58
+        },
+        {
+          "Score Band": "0.40-0.45",
+          "HO Loans": 37
+        },
+        {
+          "Score Band": "0.45-0.50",
+          "HO Loans": 23
+        },
+        {
+          "Score Band": "0.50-0.55",
+          "HO Loans": 15
+        },
+        {
+          "Score Band": "0.55-0.60",
+          "HO Loans": 9
+        },
+        {
+          "Score Band": "0.60-0.65",
+          "HO Loans": 14
+        },
+        {
+          "Score Band": "0.65-0.70",
+          "HO Loans": 5
+        },
+        {
+          "Score Band": "0.70-0.75",
+          "HO Loans": 16
+        },
+        {
+          "Score Band": "0.75-0.80",
+          "HO Loans": 37
+        },
+        {
+          "Score Band": "0.80-0.85",
+          "HO Loans": 55
+        },
+        {
+          "Score Band": "0.85-0.90",
+          "HO Loans": 67
+        },
+        {
+          "Score Band": "0.90-0.95",
+          "HO Loans": 157
+        },
+        {
+          "Score Band": "0.95-1.00",
+          "HO Loans": 681
+        }
+      ],
+      "tier3_lower_bound_equals_threshold": true
+    }
+  },
+  "fraud": {
+    "unit": "card transaction",
+    "target": "observed Class = 1 (fraud)",
+    "evaluation_partition": "held_out_test",
+    "metrics": {
+      "population": 56746,
+      "positives": 95,
+      "prevalence": 0.001674126811,
+      "threshold": 0.35,
+      "flagged": 73,
+      "tp": 71,
+      "fp": 2,
+      "fn": 24,
+      "tn": 56649,
+      "precision": 0.9726027397,
+      "recall": 0.7473684211,
+      "f1": 0.8452380952,
+      "roc_auc": 0.9724761676,
+      "pr_auc": 0.8297313133,
+      "pr_auc_baseline": 0.001674126811
+    },
+    "recomputed_from_rows": {
+      "roc_auc": 0.9724761676,
+      "pr_auc": 0.8297313133,
+      "false_positive_rate": 3.530387813e-05,
+      "false_negative_rate": 0.2526315789
+    }
+  },
+  "cross_domain": {
+    "rule": "Each value is ONE domain's own figure. Totals across domains are BLANK: no summed population, no averaged metric, no composite score.",
+    "matrix": [
+      {
+        "Metric Order": 1,
+        "Metric Key": "population",
+        "Metric": "Evaluation population",
+        "Display Format": "#,0",
+        "credit": {
+          "value": 6483,
+          "display": "6,483"
+        },
+        "fraud": {
+          "value": 56746,
+          "display": "56,746"
+        }
+      },
+      {
+        "Metric Order": 2,
+        "Metric Key": "positives",
+        "Metric": "Positive cases observed",
+        "Display Format": "#,0",
+        "credit": {
+          "value": 1418,
+          "display": "1,418"
+        },
+        "fraud": {
+          "value": 95,
+          "display": "95"
+        }
+      },
+      {
+        "Metric Order": 3,
+        "Metric Key": "prevalence",
+        "Metric": "Target prevalence",
+        "Display Format": "0.000%",
+        "credit": {
+          "value": 0.2187258985,
+          "display": "21.873%"
+        },
+        "fraud": {
+          "value": 0.001674126811,
+          "display": "0.167%"
+        }
+      },
+      {
+        "Metric Order": 4,
+        "Metric Key": "threshold",
+        "Metric": "Decision threshold",
+        "Display Format": "0.00",
+        "credit": {
+          "value": 0.45,
+          "display": "0.45"
+        },
+        "fraud": {
+          "value": 0.35,
+          "display": "0.35"
+        }
+      },
+      {
+        "Metric Order": 5,
+        "Metric Key": "flagged",
+        "Metric": "Flagged by the model",
+        "Display Format": "#,0",
+        "credit": {
+          "value": 1079,
+          "display": "1,079"
+        },
+        "fraud": {
+          "value": 73,
+          "display": "73"
+        }
+      },
+      {
+        "Metric Order": 6,
+        "Metric Key": "tp",
+        "Metric": "True positives (caught)",
+        "Display Format": "#,0",
+        "credit": {
+          "value": 1031,
+          "display": "1,031"
+        },
+        "fraud": {
+          "value": 71,
+          "display": "71"
+        }
+      },
+      {
+        "Metric Order": 7,
+        "Metric Key": "fp",
+        "Metric": "False positives (false alarms)",
+        "Display Format": "#,0",
+        "credit": {
+          "value": 48,
+          "display": "48"
+        },
+        "fraud": {
+          "value": 2,
+          "display": "2"
+        }
+      },
+      {
+        "Metric Order": 8,
+        "Metric Key": "fn",
+        "Metric": "False negatives (missed)",
+        "Display Format": "#,0",
+        "credit": {
+          "value": 387,
+          "display": "387"
+        },
+        "fraud": {
+          "value": 24,
+          "display": "24"
+        }
+      },
+      {
+        "Metric Order": 9,
+        "Metric Key": "tn",
+        "Metric": "True negatives",
+        "Display Format": "#,0",
+        "credit": {
+          "value": 5017,
+          "display": "5,017"
+        },
+        "fraud": {
+          "value": 56649,
+          "display": "56,649"
+        }
+      },
+      {
+        "Metric Order": 10,
+        "Metric Key": "precision",
+        "Metric": "Precision",
+        "Display Format": "0.00%",
+        "credit": {
+          "value": 0.9555143652,
+          "display": "95.55%"
+        },
+        "fraud": {
+          "value": 0.9726027397,
+          "display": "97.26%"
+        }
+      },
+      {
+        "Metric Order": 11,
+        "Metric Key": "recall",
+        "Metric": "Recall",
+        "Display Format": "0.00%",
+        "credit": {
+          "value": 0.7270803949,
+          "display": "72.71%"
+        },
+        "fraud": {
+          "value": 0.7473684211,
+          "display": "74.74%"
+        }
+      },
+      {
+        "Metric Order": 12,
+        "Metric Key": "f1",
+        "Metric": "F1-score",
+        "Display Format": "0.00%",
+        "credit": {
+          "value": 0.8257909491,
+          "display": "82.58%"
+        },
+        "fraud": {
+          "value": 0.8452380952,
+          "display": "84.52%"
+        }
+      },
+      {
+        "Metric Order": 13,
+        "Metric Key": "roc_auc",
+        "Metric": "ROC-AUC",
+        "Display Format": "0.00%",
+        "credit": {
+          "value": 0.9409,
+          "display": "94.09%"
+        },
+        "fraud": {
+          "value": 0.9724761676,
+          "display": "97.25%"
+        }
+      },
+      {
+        "Metric Order": 14,
+        "Metric Key": "pr_auc",
+        "Metric": "PR-AUC (average precision)",
+        "Display Format": "0.00%",
+        "credit": {
+          "value": 0.8955,
+          "display": "89.55%"
+        },
+        "fraud": {
+          "value": 0.8297313133,
+          "display": "82.97%"
+        }
+      },
+      {
+        "Metric Order": 15,
+        "Metric Key": "pr_auc_baseline",
+        "Metric": "PR-AUC no-skill baseline (= prevalence)",
+        "Display Format": "0.000%",
+        "credit": {
+          "value": 0.2187258985,
+          "display": "21.873%"
+        },
+        "fraud": {
+          "value": 0.001674126811,
+          "display": "0.167%"
+        }
+      }
+    ],
+    "prevalence_ratio_credit_to_fraud": 130.6507351,
+    "texts": {
+      "Credit Population Note": "6,483 held-out loan applications · 1,418 observed defaults · threshold 0.45",
+      "Fraud Population Note": "56,746 held-out card transactions · 95 observed frauds · threshold 0.35",
+      "Portfolio Scope Statement": "Two separate held-out evaluations: 6,483 loan applications and 56,746 card transactions. They differ in unit, target and threshold, so their populations are never added and no combined score exists.",
+      "Prevalence Context Note": "Defaults are 21.87% of held-out credit applications; frauds are 0.167% of held-out card transactions, about 131 times rarer. Precision, recall and PR-AUC depend on that balance, so equal-looking values do not mean equal difficulty."
+    },
+    "interpretation": {
+      "units_differ": "credit counts loan applications; fraud counts card transactions",
+      "thresholds_chosen_separately": {
+        "credit": "F1-maximising 5-fold CV on the training partition",
+        "fraud": "separate 16% validation partition"
+      },
+      "pr_auc_needs_its_own_baseline": "a no-skill model's PR-AUC equals prevalence, which differs by about 131x between the domains"
+    }
+  },
+  "reconciliation": {
+    "metadata_and_kpi_files": "verified while computing (the generator stops on any mismatch)",
+    "phase_reference_files": [
+      {
+        "domain": "credit",
+        "metric": "population",
+        "phase_9_8": 6483,
+        "phase_reference_file": 6483,
+        "match": true
+      },
+      {
+        "domain": "credit",
+        "metric": "positives",
+        "phase_9_8": 1418,
+        "phase_reference_file": 1418,
+        "match": true
+      },
+      {
+        "domain": "credit",
+        "metric": "prevalence",
+        "phase_9_8": 0.2187258985,
+        "phase_reference_file": 0.2187258985,
+        "match": true
+      },
+      {
+        "domain": "credit",
+        "metric": "tp",
+        "phase_9_8": 1031,
+        "phase_reference_file": 1031,
+        "match": true
+      },
+      {
+        "domain": "credit",
+        "metric": "fp",
+        "phase_9_8": 48,
+        "phase_reference_file": 48,
+        "match": true
+      },
+      {
+        "domain": "credit",
+        "metric": "fn",
+        "phase_9_8": 387,
+        "phase_reference_file": 387,
+        "match": true
+      },
+      {
+        "domain": "credit",
+        "metric": "tn",
+        "phase_9_8": 5017,
+        "phase_reference_file": 5017,
+        "match": true
+      },
+      {
+        "domain": "credit",
+        "metric": "precision",
+        "phase_9_8": 0.9555143652,
+        "phase_reference_file": 0.9555143652,
+        "match": true
+      },
+      {
+        "domain": "credit",
+        "metric": "recall",
+        "phase_9_8": 0.7270803949,
+        "phase_reference_file": 0.7270803949,
+        "match": true
+      },
+      {
+        "domain": "credit",
+        "metric": "f1",
+        "phase_9_8": 0.8257909491,
+        "phase_reference_file": 0.8257909491,
+        "match": true
+      },
+      {
+        "domain": "credit",
+        "metric": "roc_auc",
+        "phase_9_8": 0.9409,
+        "phase_reference_file": 0.9409,
+        "match": true
+      },
+      {
+        "domain": "credit",
+        "metric": "pr_auc",
+        "phase_9_8": 0.8955,
+        "phase_reference_file": 0.8955,
+        "match": true
+      },
+      {
+        "domain": "credit",
+        "metric": "recomputed roc_auc",
+        "phase_9_8": 0.9408792886,
+        "phase_reference_file": 0.9408792886,
+        "match": true
+      },
+      {
+        "domain": "credit",
+        "metric": "recomputed pr_auc",
+        "phase_9_8": 0.8954772542,
+        "phase_reference_file": 0.8954772542,
+        "match": true
+      },
+      {
+        "domain": "fraud",
+        "metric": "population",
+        "phase_9_8": 56746,
+        "phase_reference_file": 56746,
+        "match": true
+      },
+      {
+        "domain": "fraud",
+        "metric": "positives",
+        "phase_9_8": 95,
+        "phase_reference_file": 95,
+        "match": true
+      },
+      {
+        "domain": "fraud",
+        "metric": "prevalence",
+        "phase_9_8": 0.001674126811,
+        "phase_reference_file": 0.001674126811,
+        "match": true
+      },
+      {
+        "domain": "fraud",
+        "metric": "flagged",
+        "phase_9_8": 73,
+        "phase_reference_file": 73,
+        "match": true
+      },
+      {
+        "domain": "fraud",
+        "metric": "tp",
+        "phase_9_8": 71,
+        "phase_reference_file": 71,
+        "match": true
+      },
+      {
+        "domain": "fraud",
+        "metric": "fp",
+        "phase_9_8": 2,
+        "phase_reference_file": 2,
+        "match": true
+      },
+      {
+        "domain": "fraud",
+        "metric": "fn",
+        "phase_9_8": 24,
+        "phase_reference_file": 24,
+        "match": true
+      },
+      {
+        "domain": "fraud",
+        "metric": "tn",
+        "phase_9_8": 56649,
+        "phase_reference_file": 56649,
+        "match": true
+      },
+      {
+        "domain": "fraud",
+        "metric": "precision",
+        "phase_9_8": 0.9726027397,
+        "phase_reference_file": 0.9726027397,
+        "match": true
+      },
+      {
+        "domain": "fraud",
+        "metric": "recall",
+        "phase_9_8": 0.7473684211,
+        "phase_reference_file": 0.7473684211,
+        "match": true
+      },
+      {
+        "domain": "fraud",
+        "metric": "f1",
+        "phase_9_8": 0.8452380952,
+        "phase_reference_file": 0.8452380952,
+        "match": true
+      },
+      {
+        "domain": "fraud",
+        "metric": "roc_auc",
+        "phase_9_8": 0.9724761676,
+        "phase_reference_file": 0.9724761676,
+        "match": true
+      },
+      {
+        "domain": "fraud",
+        "metric": "pr_auc",
+        "phase_9_8": 0.8297313133,
+        "phase_reference_file": 0.8297313133,
+        "match": true
+      },
+      {
+        "domain": "fraud",
+        "metric": "threshold",
+        "phase_9_8": 0.35,
+        "phase_reference_file": 0.35,
+        "match": true
+      },
+      {
+        "domain": "credit",
+        "metric": "threshold",
+        "phase_9_8": 0.45,
+        "phase_reference_file": 0.45,
+        "match": true
+      }
+    ],
+    "phase_generators": {
+      "credit_generator_agrees": true,
+      "fraud_generator_agrees": true,
+      "generators": [
+        "src/build_powerbi_credit_reference.py",
+        "src/build_powerbi_fraud_reference.py"
+      ]
+    },
+    "brief_values": [
+      {
+        "domain": "credit",
+        "item": "population",
+        "brief": 6483,
+        "computed": 6483,
+        "match": true
+      },
+      {
+        "domain": "credit",
+        "item": "positives",
+        "brief": 1418,
+        "computed": 1418,
+        "match": true
+      },
+      {
+        "domain": "credit",
+        "item": "prevalence_pct",
+        "brief": 21.87,
+        "computed": 21.87258985,
+        "match": true
+      },
+      {
+        "domain": "credit",
+        "item": "threshold",
+        "brief": 0.45,
+        "computed": 0.45,
+        "match": true
+      },
+      {
+        "domain": "credit",
+        "item": "precision_pct",
+        "brief": 95.55,
+        "computed": 95.55143652,
+        "match": true
+      },
+      {
+        "domain": "credit",
+        "item": "recall_pct",
+        "brief": 72.71,
+        "computed": 72.70803949,
+        "match": true
+      },
+      {
+        "domain": "credit",
+        "item": "f1_pct",
+        "brief": 82.58,
+        "computed": 82.57909491,
+        "match": true
+      },
+      {
+        "domain": "credit",
+        "item": "roc_auc_pct",
+        "brief": 94.09,
+        "computed": 94.09,
+        "match": true
+      },
+      {
+        "domain": "credit",
+        "item": "pr_auc_pct",
+        "brief": 89.55,
+        "computed": 89.55,
+        "match": true
+      },
+      {
+        "domain": "fraud",
+        "item": "population",
+        "brief": 56746,
+        "computed": 56746,
+        "match": true
+      },
+      {
+        "domain": "fraud",
+        "item": "positives",
+        "brief": 95,
+        "computed": 95,
+        "match": true
+      },
+      {
+        "domain": "fraud",
+        "item": "prevalence_pct",
+        "brief": 0.167,
+        "computed": 0.1674126811,
+        "match": true
+      },
+      {
+        "domain": "fraud",
+        "item": "threshold",
+        "brief": 0.35,
+        "computed": 0.35,
+        "match": true
+      },
+      {
+        "domain": "fraud",
+        "item": "tp",
+        "brief": 71,
+        "computed": 71,
+        "match": true
+      },
+      {
+        "domain": "fraud",
+        "item": "fp",
+        "brief": 2,
+        "computed": 2,
+        "match": true
+      },
+      {
+        "domain": "fraud",
+        "item": "tn",
+        "brief": 56649,
+        "computed": 56649,
+        "match": true
+      },
+      {
+        "domain": "fraud",
+        "item": "fn",
+        "brief": 24,
+        "computed": 24,
+        "match": true
+      },
+      {
+        "domain": "fraud",
+        "item": "precision_pct",
+        "brief": 97.26,
+        "computed": 97.26027397,
+        "match": true
+      },
+      {
+        "domain": "fraud",
+        "item": "recall_pct",
+        "brief": 74.74,
+        "computed": 74.73684211,
+        "match": true
+      },
+      {
+        "domain": "fraud",
+        "item": "f1_pct",
+        "brief": 84.52,
+        "computed": 84.52380952,
+        "match": true
+      },
+      {
+        "domain": "fraud",
+        "item": "roc_auc_pct",
+        "brief": 97.25,
+        "computed": 97.24761676,
+        "match": true
+      },
+      {
+        "domain": "fraud",
+        "item": "pr_auc_pct",
+        "brief": 82.97,
+        "computed": 82.97313133,
+        "match": true
+      }
+    ]
+  }
+}

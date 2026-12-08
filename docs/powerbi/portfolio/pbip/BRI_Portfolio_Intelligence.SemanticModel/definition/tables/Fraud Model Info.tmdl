@@ -1,0 +1,165 @@
+table 'Fraud Model Info'
+	lineageTag: e8186854-ee79-5362-a5e8-7e2f0b95f0fa
+
+	column 'Dataset Name'
+		dataType: string
+		lineageTag: 9327eb2e-68e8-5585-a5fb-6d12185d1fbf
+		summarizeBy: none
+		sourceColumn: Dataset Name
+
+		annotation SummarizationSetBy = User
+
+	column 'Model Name'
+		dataType: string
+		lineageTag: fd3cdad3-356a-537e-8b16-07052d7f6338
+		summarizeBy: none
+		sourceColumn: Model Name
+
+		annotation SummarizationSetBy = User
+
+	column 'Model Version'
+		dataType: string
+		lineageTag: 026485d9-611d-5efa-96ad-8b2c61b8dfcf
+		summarizeBy: none
+		sourceColumn: Model Version
+
+		annotation SummarizationSetBy = User
+
+	column 'Algorithm'
+		dataType: string
+		lineageTag: 55e2c0e1-c825-5bde-b2c5-8208615ecdeb
+		summarizeBy: none
+		sourceColumn: Algorithm
+
+		annotation SummarizationSetBy = User
+
+	column 'Decision Threshold'
+		dataType: double
+		lineageTag: 5dc14629-a4b1-5471-bc67-32196afce9fc
+		summarizeBy: none
+		sourceColumn: Decision Threshold
+
+		annotation SummarizationSetBy = User
+
+	column 'Cleaned Rows'
+		dataType: int64
+		lineageTag: de623185-ced4-5503-be26-708118560b25
+		summarizeBy: none
+		sourceColumn: Cleaned Rows
+
+		annotation SummarizationSetBy = User
+
+	column 'Train Rows'
+		dataType: int64
+		lineageTag: a97049ce-5cbe-5c98-bb07-1ea48e406318
+		summarizeBy: none
+		sourceColumn: Train Rows
+
+		annotation SummarizationSetBy = User
+
+	column 'Validation Rows'
+		dataType: int64
+		lineageTag: 6ed0530f-ee5e-5fbd-b43d-ab1674c1bc37
+		summarizeBy: none
+		sourceColumn: Validation Rows
+
+		annotation SummarizationSetBy = User
+
+	column 'Test Rows'
+		dataType: int64
+		lineageTag: 658401e1-87e0-5a09-afd0-cdabc9086b32
+		summarizeBy: none
+		sourceColumn: Test Rows
+
+		annotation SummarizationSetBy = User
+
+	column 'Test Fraud Rows'
+		dataType: int64
+		lineageTag: c9e31b7d-7ef4-51ac-8b5e-1daf39bbec51
+		summarizeBy: none
+		sourceColumn: Test Fraud Rows
+
+		annotation SummarizationSetBy = User
+
+	column 'Random State'
+		dataType: int64
+		lineageTag: 250adb27-4a7a-5778-a273-fd0efe919546
+		summarizeBy: none
+		sourceColumn: Random State
+
+		annotation SummarizationSetBy = User
+
+	column 'Split Method'
+		dataType: string
+		lineageTag: cec9609c-83c0-5f3b-b3af-3ab75f0fb460
+		summarizeBy: none
+		sourceColumn: Split Method
+
+		annotation SummarizationSetBy = User
+
+	column 'Model Created (UTC)'
+		dataType: dateTime
+		lineageTag: 9d7744cd-dce3-5ea6-baf7-72b42860d088
+		summarizeBy: none
+		sourceColumn: Model Created (UTC)
+
+		annotation SummarizationSetBy = User
+
+	partition 'Fraud Model Info' = m
+		mode: import
+		source =
+				let
+				    Export = Json.Document(File.Contents(FraudExportFolder & "\fraud_dataset_metadata.json")),
+				    Model = Json.Document(File.Contents(FraudModelMetadataFile)),
+				    Partitioning = Export[partitioning],
+				    Dataset = Model[dataset],
+				    ExportThreshold = Export[model][decision_threshold],
+				    ModelThreshold = Model[decision_threshold],
+				    Row = {
+				        Export[dataset_name],
+				        Model[model_name],
+				        Model[model_version],
+				        Model[algorithm],
+				        ModelThreshold,
+				        Export[cleaned_row_count],
+				        Partitioning[train_rows],
+				        Partitioning[validation_rows],
+				        Partitioning[test_rows],
+				        Partitioning[test_fraud_rows],
+				        Partitioning[random_state],
+				        Dataset[partitioning],
+				        DateTimeZone.FromText(Model[created_at_utc], [Culture = "en-US"])
+				    },
+				    Result = #table(
+				        type table [
+				            #"Dataset Name" = text,
+				            #"Model Name" = text,
+				            #"Model Version" = text,
+				            #"Algorithm" = text,
+				            #"Decision Threshold" = number,
+				            #"Cleaned Rows" = Int64.Type,
+				            #"Train Rows" = Int64.Type,
+				            #"Validation Rows" = Int64.Type,
+				            #"Test Rows" = Int64.Type,
+				            #"Test Fraud Rows" = Int64.Type,
+				            #"Random State" = Int64.Type,
+				            #"Split Method" = text,
+				            #"Model Created (UTC)" = datetimezone
+				        ],
+				        {Row}),
+				    Checked =
+				        if ModelThreshold <> 0.35 or ExportThreshold <> 0.35 then
+				            error Error.Record("Fraud threshold changed", "The saved fraud threshold is not 0.35; the report's predicted classes and risk categories would no longer match the packaged model.",
+				                [model = ModelThreshold, export = ExportThreshold])
+				        else if Partitioning[test_rows] <> Dataset[test_rows] or Partitioning[test_fraud_rows] <> Dataset[test_fraud_rows] then
+				            error Error.Record("Partition mismatch", "fraud_dataset_metadata.json and fraud_detection_metadata.json disagree on the held-out test partition.",
+				                [export_test_rows = Partitioning[test_rows], model_test_rows = Dataset[test_rows]])
+				        else if Partitioning[test_partition_used_for_fit_or_threshold_selection] <> false
+				            or Dataset[test_partition_used_for_fitting_or_threshold_selection] <> false then
+				            error Error.Record("Test partition not held out", "Metadata says the test partition was used for fitting or threshold selection.", null)
+				        else
+				            Result
+				in
+				    Checked
+
+	annotation PBI_ResultType = Table

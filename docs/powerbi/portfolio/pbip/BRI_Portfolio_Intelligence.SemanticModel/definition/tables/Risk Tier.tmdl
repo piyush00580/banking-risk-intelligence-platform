@@ -1,0 +1,90 @@
+table 'Risk Tier'
+	lineageTag: d452efe9-3654-5e1b-b37a-ba3bd8f4d366
+
+	column 'Risk Tier'
+		dataType: string
+		lineageTag: 66e9fed5-a08b-5a32-89ed-4a60ec7be8cf
+		summarizeBy: none
+		sourceColumn: Risk Tier
+		sortByColumn: 'Tier Order'
+
+		annotation SummarizationSetBy = User
+
+	column 'Tier Short Name'
+		dataType: string
+		lineageTag: 538715b5-fa37-5c34-b417-c3cb7a914a1b
+		summarizeBy: none
+		sourceColumn: Tier Short Name
+		sortByColumn: 'Tier Order'
+
+		annotation SummarizationSetBy = User
+
+	column 'Tier Descriptor'
+		dataType: string
+		lineageTag: df816eac-4a1f-5d26-ac2e-2b4472a5fbc0
+		summarizeBy: none
+		sourceColumn: Tier Descriptor
+
+		annotation SummarizationSetBy = User
+
+	column 'Lower Bound'
+		dataType: double
+		lineageTag: 83680e46-a4c2-51f4-b774-e0774aa6443f
+		summarizeBy: none
+		sourceColumn: Lower Bound
+
+		annotation SummarizationSetBy = User
+
+	column 'Upper Bound'
+		dataType: double
+		lineageTag: c321ec84-a8ce-5b1a-ad08-0ccb6d75a7ed
+		summarizeBy: none
+		sourceColumn: Upper Bound
+
+		annotation SummarizationSetBy = User
+
+	column 'Score Rule'
+		dataType: string
+		lineageTag: 279e38fd-a007-55cf-a6fa-2e4f72212d99
+		summarizeBy: none
+		sourceColumn: Score Rule
+
+		annotation SummarizationSetBy = User
+
+	column 'Tier Order'
+		dataType: int64
+		lineageTag: 347246d9-4380-550f-919f-fde28c70aeb0
+		summarizeBy: none
+		sourceColumn: Tier Order
+
+		annotation SummarizationSetBy = User
+
+	column 'Tier Colour'
+		dataType: string
+		lineageTag: 25d98fe9-ad14-59bd-aa5d-d08f50ddf96b
+		summarizeBy: none
+		sourceColumn: Tier Colour
+
+		annotation SummarizationSetBy = User
+
+	partition 'Risk Tier' = m
+		mode: import
+		source =
+				let
+				    Threshold = #"Credit Model Info"{0}[Decision Threshold],
+				    Tier1Upper = 0.15,
+				    Fmt = (n as number) as text => Number.ToText(n, "0.00", "en-US"),
+				    Rows = {
+				        {"Tier 1 (Prime)", "Tier 1", "Prime", 0, Tier1Upper, "score < " & Fmt(Tier1Upper), 1, "#58B483"},
+				        {"Tier 2 (Moderate)", "Tier 2", "Moderate", Tier1Upper, Threshold, Fmt(Tier1Upper) & " <= score < " & Fmt(Threshold), 2, "#B26F19"},
+				        {"Tier 3 (High Default Risk)", "Tier 3", "High default risk", Threshold, 1, "score >= " & Fmt(Threshold), 3, "#96372F"}
+				    },
+				    Result = #table(
+				        type table [#"Risk Tier" = text, #"Tier Short Name" = text, #"Tier Descriptor" = text,
+				                    #"Lower Bound" = number, #"Upper Bound" = number, #"Score Rule" = text,
+				                    #"Tier Order" = Int64.Type, #"Tier Colour" = text],
+				        Rows)
+				in
+				    Result
+
+	annotation PBI_ResultType = Table

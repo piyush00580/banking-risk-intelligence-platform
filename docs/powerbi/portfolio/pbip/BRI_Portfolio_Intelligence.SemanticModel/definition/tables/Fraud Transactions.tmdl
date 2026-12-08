@@ -1,0 +1,175 @@
+table 'Fraud Transactions'
+	lineageTag: d92443fc-fb9f-5215-b767-7d25ba4b9769
+
+	column 'Transaction Amount'
+		dataType: double
+		isHidden
+		lineageTag: 552f487a-5adc-5078-b5fd-82ae2661e95b
+		summarizeBy: none
+		sourceColumn: Transaction Amount
+
+		annotation SummarizationSetBy = User
+
+	column 'Actual Class'
+		dataType: int64
+		isHidden
+		lineageTag: 1cc23645-4e5c-58f7-848a-e48fa0b223b4
+		summarizeBy: none
+		sourceColumn: Actual Class
+
+		annotation SummarizationSetBy = User
+
+	column 'Fraud Probability'
+		dataType: double
+		isHidden
+		lineageTag: 79bb6b5f-f474-5ffb-877c-bc0d04fe02dd
+		summarizeBy: none
+		sourceColumn: Fraud Probability
+
+		annotation SummarizationSetBy = User
+
+	column 'Predicted Class'
+		dataType: int64
+		isHidden
+		lineageTag: 14b4a360-9af8-590e-904f-b553333cd280
+		summarizeBy: none
+		sourceColumn: Predicted Class
+
+		annotation SummarizationSetBy = User
+
+	column 'Risk Category Key'
+		dataType: string
+		isHidden
+		lineageTag: 5d08f040-15b2-5fa4-984d-0e43cbdcc560
+		summarizeBy: none
+		sourceColumn: Risk Category Key
+
+		annotation SummarizationSetBy = User
+
+	column 'Evaluation Partition'
+		dataType: string
+		isHidden
+		lineageTag: 72cc7cd1-099d-5d0c-be6e-5052e260a320
+		summarizeBy: none
+		sourceColumn: Evaluation Partition
+
+		annotation SummarizationSetBy = User
+
+	column 'Probability Band'
+		dataType: string
+		isHidden
+		lineageTag: bae32099-c093-5395-84c5-124d467293a3
+		summarizeBy: none
+		sourceColumn: Probability Band
+
+		annotation SummarizationSetBy = User
+
+	column 'Amount Band'
+		dataType: string
+		isHidden
+		lineageTag: 9ac02c63-52d9-5119-a149-5ea6bc5676b0
+		summarizeBy: none
+		sourceColumn: Amount Band
+
+		annotation SummarizationSetBy = User
+
+	partition 'Fraud Transactions' = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(
+				        File.Contents(FraudExportFolder & "\fraud_test_scored.csv"),
+				        [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    RawFeatures = {
+				        "Time", "V1", "V2", "V3", "V4", "V5", "V6", "V7", "V8", "V9", "V10", "V11", "V12", "V13", "V14",
+				        "V15", "V16", "V17", "V18", "V19", "V20", "V21", "V22", "V23", "V24", "V25", "V26", "V27", "V28", "Amount"},
+				    ExpectedColumns = {
+				        "dataset_row_id",
+				        "Time", "V1", "V2", "V3", "V4", "V5", "V6", "V7", "V8", "V9", "V10", "V11", "V12", "V13", "V14",
+				        "V15", "V16", "V17", "V18", "V19", "V20", "V21", "V22", "V23", "V24", "V25", "V26", "V27", "V28", "Amount",
+				        "Class", "fraud_probability", "predicted_class", "risk_category", "decision_threshold", "evaluation_partition"},
+				    SchemaChecked =
+				        if List.Count(RawFeatures) = 30 and Table.ColumnNames(Promoted) = ExpectedColumns then Promoted
+				        else error Error.Record("Export schema changed", "fraud_test_scored.csv must have exactly the 37 documented columns (dataset_row_id, 30 raw features, 6 model columns).",
+				            [missing = List.Difference(ExpectedColumns, Table.ColumnNames(Promoted)),
+				             unexpected = List.Difference(Table.ColumnNames(Promoted), ExpectedColumns)]),
+
+				    // Types are culture-invariant. An empty or non-numeric cell becomes null or an error here and is
+				    // rejected below; it is never replaced with 0.
+				    NumberColumns = RawFeatures & {"fraud_probability", "decision_threshold"},
+				    Typed = Table.TransformColumnTypes(SchemaChecked,
+				        List.Transform(NumberColumns, (c) => {c, type number})
+				            & {{"dataset_row_id", type text}, {"Class", Int64.Type}, {"predicted_class", Int64.Type},
+				               {"risk_category", type text}, {"evaluation_partition", type text}},
+				        "en-US"),
+				    ErrorRows = Table.RowCount(Table.SelectRowsWithErrors(Typed)),
+				    ColumnsWithNulls = List.Select(ExpectedColumns, (c) => List.Contains(Table.Column(Typed, c), null)
+				        or List.Contains(Table.Column(Typed, c), "")),
+
+				    // Integrity checks against the saved metadata and KPI summary.
+				    Info = #"Fraud Model Info"{0},
+				    Kpi = #"Fraud Benchmark KPIs"{0},
+				    Threshold = Info[Decision Threshold],
+				    CategoryOf = (p as number) as text =>
+				        if p < 0.10 then "low"
+				        else if p < Threshold then "moderate"
+				        else if p < 0.75 then "high"
+				        else "very_high",
+				    RowCount = Table.RowCount(Typed),
+				    DistinctIds = List.Count(List.Distinct(Table.Column(Typed, "dataset_row_id"))),
+				    NonBinary = List.Difference(List.Distinct(Table.Column(Typed, "Class") & Table.Column(Typed, "predicted_class")), {0, 1}),
+				    OutOfRange = Table.RowCount(Table.SelectRows(Typed, each [fraud_probability] < 0 or [fraud_probability] > 1
+				        or [Amount] < 0 or [Amount] = Number.PositiveInfinity)),
+				    ThresholdViolations = Table.RowCount(Table.SelectRows(Typed, each [decision_threshold] <> Threshold)),
+				    ClassViolations = Table.RowCount(Table.SelectRows(Typed, each
+				        [predicted_class] <> (if [fraud_probability] >= Threshold then 1 else 0))),
+				    CategoryViolations = Table.RowCount(Table.SelectRows(Typed, each [risk_category] <> CategoryOf([fraud_probability]))),
+				    PartitionViolations = Table.RowCount(Table.SelectRows(Typed, each [evaluation_partition] <> "held_out_test")),
+				    FraudRows = List.Sum(Table.Column(Typed, "Class")),
+				    CountCell = (actual as number, predicted as number) as number =>
+				        Table.RowCount(Table.SelectRows(Typed, each [Class] = actual and [predicted_class] = predicted)),
+				    Confusion = [TP = CountCell(1, 1), FP = CountCell(0, 1), TN = CountCell(0, 0), FN = CountCell(1, 0)],
+				    Checked =
+				        if ErrorRows > 0 or not List.IsEmpty(ColumnsWithNulls) then
+				            error Error.Record("Missing or non-numeric values", "The export must have no missing or non-numeric values; nothing is zero-filled.",
+				                [error_rows = ErrorRows, columns_with_missing_values = ColumnsWithNulls])
+				        else if DistinctIds <> RowCount then
+				            error Error.Record("Duplicate row IDs", "dataset_row_id values must be unique.", RowCount - DistinctIds)
+				        else if not List.IsEmpty(NonBinary) or OutOfRange > 0 then
+				            error Error.Record("Invalid values", "Class and predicted_class must be 0/1, probabilities in [0, 1] and amounts >= 0.",
+				                [non_binary_values = NonBinary, out_of_range_rows = OutOfRange])
+				        else if ThresholdViolations > 0 or ClassViolations > 0 then
+				            error Error.Record("Predicted class mismatch", "Rows whose threshold or predicted_class disagree with the saved 0.35 threshold.",
+				                [threshold_rows = ThresholdViolations, class_rows = ClassViolations])
+				        else if CategoryViolations > 0 then
+				            error Error.Record("Risk category mismatch", "Rows whose risk_category disagrees with the established boundaries.", CategoryViolations)
+				        else if PartitionViolations > 0 or RowCount <> Info[Test Rows] or FraudRows <> Info[Test Fraud Rows] then
+				            error Error.Record("Partition mismatch", "The export is not exactly the held-out test partition described by the metadata.",
+				                [non_held_out_rows = PartitionViolations, rows = RowCount, expected_rows = Info[Test Rows],
+				                 fraud_rows = FraudRows, expected_fraud_rows = Info[Test Fraud Rows]])
+				        else if Confusion[TP] <> Kpi[True Positives] or Confusion[FP] <> Kpi[False Positives]
+				            or Confusion[TN] <> Kpi[True Negatives] or Confusion[FN] <> Kpi[False Negatives] then
+				            error Error.Record("KPI mismatch", "Confusion counts recomputed from fraud_test_scored.csv differ from fraud_kpi_summary.csv.", Confusion)
+				        else
+				            Typed,
+
+				    // Keep only what the report uses, with readable names.
+				    Kept = Table.SelectColumns(Checked, {"Amount", "Class", "fraud_probability", "predicted_class", "risk_category", "evaluation_partition"}),
+				    Renamed = Table.RenameColumns(Kept, {
+				        {"Amount", "Transaction Amount"}, {"Class", "Actual Class"}, {"fraud_probability", "Fraud Probability"},
+				        {"predicted_class", "Predicted Class"}, {"risk_category", "Risk Category Key"},
+				        {"evaluation_partition", "Evaluation Partition"}
+				    }),
+
+				    // Report bands, all from the single "Report Band Definitions" query.
+				    Bands = #"Fraud Report Band Definitions",
+				    BandOf = (value as number, def as record) as text =>
+				        def[Labels]{List.Count(List.Select(def[Edges], (edge) => edge <= value))},
+				    WithBands = List.Accumulate(Record.FieldNames(Bands), Renamed, (state, name) =>
+				        let def = Record.Field(Bands, name)
+				        in Table.AddColumn(state, def[Band], (row) => BandOf(Record.Field(row, def[Column]), def), type text))
+				in
+				    WithBands
+
+	annotation PBI_ResultType = Table

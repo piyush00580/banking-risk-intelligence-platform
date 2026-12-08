@@ -34,7 +34,7 @@ An integrated financial risk analytics platform combining credit risk prediction
 
 ## Status
 
-Phase 9.7 - Fraud Intelligence Power BI dashboard assets prepared, following the Phase 9.6 Credit Risk dashboard and the BRI Ledger visual identity; neither report has been built or validated in Power BI Desktop yet (not available in the build environment). Phases 9.3–9.5 React workspaces complete; live PostgreSQL validation of the credit portfolio views pending.
+Phase 9.8 - Combined Portfolio Intelligence Power BI report delivered as a generated `.pbip` project, refreshed, queried and rendered in Power BI Desktop. Its 30 validation queries match the independent reference values, including the first execution of the Phase 9.6 credit and 9.7 fraud measures it reuses. Screenshots of all four pages are included; no `.pbix` is included (manual save steps are documented). The standalone Phase 9.6 and 9.7 report assets remain build-it-yourself specifications. Phases 9.3–9.5 React workspaces complete; live PostgreSQL validation of the credit portfolio views pending.
 
 ## Implementation Progress
 
@@ -441,6 +441,34 @@ Phase 9.7 - Fraud Intelligence Power BI dashboard assets prepared, following the
       ```powershell
       python src/build_powerbi_fraud_reference.py      # needs the local Phase 9.1 fraud export
       python -m unittest discover -s tests
+      ```
+  - **Phase 9.8 - Combined Portfolio Intelligence Power BI Report**: a four-page Power BI project presenting credit default prediction and card-fraud detection together, each on its own held-out benchmark and never combined. Unlike Phases 9.6 and 9.7, this phase was **executed in Power BI Desktop** (2.160.1151.0, Analysis Services 17.0.97.16). The project was opened, fully refreshed through every Power Query integrity check, and rendered, and 30 validation queries were run. All 30 matched the independent reference values. This was also the first execution of the Phase 9.6 and 9.7 measures; no defect was found in either. [`docs/powerbi/portfolio/README.md`](docs/powerbi/portfolio/README.md) has the details, and [`VALIDATION.md`](docs/powerbi/portfolio/VALIDATION.md) records what was run and what remains manual.
+    - **Pages**: (1) executive portfolio overview, with the two domains in identical side-by-side panels; (2) credit risk intelligence, locked to the 6,483 held-out applications; (3) fraud intelligence on the 56,746 held-out transactions, with the confusion matrix and false-positive and false-negative interpretation; (4) cross-domain analysis, covering targets, units, populations, prevalence, thresholds, the PR-AUC no-skill baselines and the operational meaning of each error type.
+    - **Model**: the Phase 9.6 credit model and the Phase 9.7 fraud model are composed unchanged into **32 tables, 120 measures (61 + 51 reused, 8 new) and 19 relationships**.
+      - Separate fact tables; no relationship joins the domains, and none is bidirectional.
+      - Two disconnected descriptive tables (`Risk Domain`, `Comparison Metric`) drive the cross-domain matrix. Each cell calls one domain's own measure, and totals are blank.
+      - Only five colliding names are renamed with a domain prefix.
+      - A run-time `[Domain Isolation Check]` proves that neither domain's filters reach the other's rows.
+    - **Populations and claims**: the two populations (6,483 loan applications; 56,746 card transactions) differ in unit, target, prevalence (21.87% vs 0.167%) and threshold method (0.45 by CV F1; 0.35 on a validation partition).
+      - The populations are never added, no composite score exists, and no metric is presented as a ranking.
+      - The data is benchmark data, not live monitoring. Scores are not calibrated loss probabilities.
+      - Nothing was retrained, re-thresholded or changed in the models, inference, API or React app.
+    - **Deliverables**: `docs/powerbi/portfolio/` contains:
+      - the generated PBIP project (`pbip/`, TMDL model plus PBIR report, using the BRI Ledger theme);
+      - the composition specification, the new Power Query and DAX, and the documentation;
+      - expected values, and the recorded Desktop results and screenshots;
+      - the Desktop validation tools.
+
+      No `.pbix` is included: automated Save As could not select the `.pbix` type, so [`VALIDATION.md`](docs/powerbi/portfolio/VALIDATION.md#pbix) gives the manual steps (save it only to the Git-ignored `data/processed/powerbi/`).
+
+      `src/build_powerbi_portfolio_pbip.py` generates the project. `src/build_powerbi_portfolio_reference.py` independently recomputes every figure and reconciles it with the metadata, the Phase 9.6 and 9.7 references and generators, and the brief. `src/verify_powerbi_portfolio_desktop_run.py` checks a recorded Desktop run.
+    - **Verification**:
+      ```powershell
+      python src/build_powerbi_portfolio_pbip.py --check      # project in sync with its sources
+      python src/build_powerbi_portfolio_reference.py         # needs the local Phase 9.1 exports
+      powershell -ExecutionPolicy Bypass -File docs\powerbi\portfolio\tools\Invoke-PortfolioDesktopValidation.ps1 -Screenshots
+      python src/verify_powerbi_portfolio_desktop_run.py
+      python -m unittest tests.test_powerbi_portfolio_dashboard
       ```
 
 ## Database Execution

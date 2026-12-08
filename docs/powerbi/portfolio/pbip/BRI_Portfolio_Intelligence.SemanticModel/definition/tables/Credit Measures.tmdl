@@ -1,0 +1,727 @@
+table 'Credit Measures'
+	lineageTag: c85beb36-0791-5c94-a02b-fb8efc03f46f
+
+	/// Loans in the current filter context (all cleaned benchmark rows unless filtered).
+	measure 'Total Loans' =
+			COUNTROWS ( 'Credit Loans' )
+		formatString: #,0
+		displayFolder: Portfolio
+		lineageTag: 894b450e-96c8-56ae-8836-f6fe378d4872
+
+	/// Sum of loan amount (source currency units; the dataset does not state a currency).
+	measure 'Total Loan Amount' =
+			SUM ( 'Credit Loans'[Loan Amount] )
+		formatString: #,0
+		displayFolder: Portfolio
+		lineageTag: 773bd28a-6e94-5520-a944-025cc4edc517
+
+	/// Mean loan amount per loan.
+	measure 'Average Loan Amount' =
+			AVERAGE ( 'Credit Loans'[Loan Amount] )
+		formatString: #,0
+		displayFolder: Portfolio
+		lineageTag: ecc952bf-8084-585d-a17b-35bf3c0b2275
+
+	/// Loans with an observed outcome (the default-rate denominator).
+	measure 'Labelled Loans' =
+			COUNT ( 'Credit Loans'[Loan Status] )
+		formatString: #,0
+		displayFolder: Portfolio
+		lineageTag: 991811b2-3080-55b6-974e-bc7a0c61d6cb
+
+	/// Loans with observed loan_status = 1.
+	measure 'Defaulted Loans' =
+			CALCULATE ( [Total Loans], KEEPFILTERS ( 'Credit Loans'[Loan Status] = 1 ) )
+		formatString: #,0
+		displayFolder: Portfolio
+		lineageTag: c663f27a-c602-5e0b-9e0c-c505e994b7c5
+
+	/// Loans with observed loan_status = 0.
+	measure 'Non-defaulted Loans' =
+			CALCULATE ( [Total Loans], KEEPFILTERS ( 'Credit Loans'[Loan Status] = 0 ) )
+		formatString: #,0
+		displayFolder: Portfolio
+		lineageTag: eeb8edf6-f3e0-5b79-88cd-baec051bc41f
+
+	/// Observed defaults / labelled loans. 0% when a segment has loans but no defaults; blank when it has no loans.
+	measure 'Default Rate' =
+			DIVIDE ( COALESCE ( [Defaulted Loans], 0 ), [Labelled Loans] )
+		formatString: 0.00%
+		displayFolder: Portfolio
+		lineageTag: 8c8e5d33-79f5-53f5-8ec5-d8d87bbfe94a
+
+	/// Loan amount of loans that defaulted.
+	measure 'Defaulted Loan Amount' =
+			CALCULATE ( [Total Loan Amount], KEEPFILTERS ( 'Credit Loans'[Loan Status] = 1 ) )
+		formatString: #,0
+		displayFolder: Portfolio
+		lineageTag: bfc9a5a4-4a40-542d-8d33-e745d0a9fd04
+
+	/// Mean interest rate over loans WITH a recorded rate (source stores 11.0 for 11%).
+	measure 'Average Interest Rate' =
+			DIVIDE ( AVERAGE ( 'Credit Loans'[Interest Rate (%)] ), 100 )
+		formatString: 0.00%
+		displayFolder: Portfolio
+		lineageTag: 52b0a336-a802-5aa4-a67e-61b502cb0e04
+
+	/// Loans with a recorded interest rate (the average's denominator).
+	measure 'Loans with Interest Rate' =
+			COUNT ( 'Credit Loans'[Interest Rate (%)] )
+		formatString: #,0
+		displayFolder: Portfolio
+		lineageTag: 8d0db4c0-750c-58f3-a660-fb377c2ebd8b
+
+	/// Share of loans with a recorded interest rate.
+	measure 'Interest Rate Coverage' =
+			DIVIDE ( COALESCE ( [Loans with Interest Rate], 0 ), [Total Loans] )
+		formatString: 0.0%
+		displayFolder: Portfolio
+		lineageTag: 625a3fa6-f9f1-5f74-8687-a67724b35253
+
+	/// Mean annual income (source currency units). Skewed by a few very high incomes; see the median.
+	measure 'Average Annual Income' =
+			AVERAGE ( 'Credit Loans'[Annual Income] )
+		formatString: #,0
+		displayFolder: Portfolio
+		lineageTag: 130efc6a-05c5-55c1-b492-a9ccd2b58019
+
+	/// Median annual income (source currency units).
+	measure 'Median Annual Income' =
+			MEDIAN ( 'Credit Loans'[Annual Income] )
+		formatString: #,0
+		displayFolder: Portfolio
+		lineageTag: fd7c7807-3c54-5aaa-bc56-9f05f422567e
+
+	/// Mean of the source loan_percent_income field (loan amount as a share of income).
+	measure 'Average Loan-to-Income Ratio' =
+			AVERAGE ( 'Credit Loans'[Loan-to-Income Ratio] )
+		formatString: 0.0%
+		displayFolder: Portfolio
+		lineageTag: 9bfeef8f-46c4-5f68-8c3f-8aaa00352e63
+
+	/// Share of the selected loans (denominator: all loans under the current slicers).
+	measure 'Share of Loans' =
+			DIVIDE ( [Total Loans], CALCULATE ( [Total Loans], ALLSELECTED () ) )
+		formatString: 0.0%
+		displayFolder: Portfolio
+		lineageTag: eb8232b7-c5d8-5cec-a505-b37b21cc3655
+
+	/// Share of the selected loan amount (denominator: all loan amount under the current slicers).
+	measure 'Share of Loan Amount' =
+			DIVIDE ( [Total Loan Amount], CALCULATE ( [Total Loan Amount], ALLSELECTED () ) )
+		formatString: 0.0%
+		displayFolder: Portfolio
+		lineageTag: b42208ae-368a-5047-aa59-116ffd3091fc
+
+	/// Default rate of everything under the current slicers (reference line for segment charts).
+	measure 'Selection Default Rate' =
+			CALCULATE ( [Default Rate], ALLSELECTED () )
+		formatString: 0.00%
+		displayFolder: Risk Analysis
+		lineageTag: 94bfd278-6554-57d4-a16b-839c1172a6bc
+
+	/// Segment default rate minus the selection default rate, in percentage points.
+	measure 'Default Rate vs Selection' =
+			VAR SegmentRate = [Default Rate]
+			RETURN IF ( NOT ISBLANK ( SegmentRate ), SegmentRate - [Selection Default Rate] )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: Risk Analysis
+		lineageTag: 35be5588-b3bb-5246-8020-c58c9eb6dd7c
+
+	/// Mean employment length in years over loans with a recorded value.
+	measure 'Average Employment Length' =
+			AVERAGE ( 'Credit Loans'[Employment Length (Years)] )
+		formatString: 0.0
+		displayFolder: Risk Analysis
+		lineageTag: 838646a1-5934-583b-841c-347808efe0c7
+
+	/// Loans the model places in Tier 1 (score < 0.15).
+	measure 'Tier 1 Loans' =
+			CALCULATE ( [Total Loans], KEEPFILTERS ( 'Risk Tier'[Tier Short Name] = "Tier 1" ) )
+		formatString: #,0
+		displayFolder: Segmentation
+		lineageTag: 6343c2de-4ed2-5355-aae0-4efe3593460c
+
+	/// Loans the model places in Tier 2 (0.15 <= score < 0.45).
+	measure 'Tier 2 Loans' =
+			CALCULATE ( [Total Loans], KEEPFILTERS ( 'Risk Tier'[Tier Short Name] = "Tier 2" ) )
+		formatString: #,0
+		displayFolder: Segmentation
+		lineageTag: 7a80679a-4842-5d17-92da-a61970da366a
+
+	/// Loans the model places in Tier 3 (score >= 0.45, the decision threshold).
+	measure 'Tier 3 Loans' =
+			CALCULATE ( [Total Loans], KEEPFILTERS ( 'Risk Tier'[Tier Short Name] = "Tier 3" ) )
+		formatString: #,0
+		displayFolder: Segmentation
+		lineageTag: 218714db-c685-5dcf-a044-16d7cbace653
+
+	/// Tier 1 loans / all loans in context.
+	measure 'Tier 1 Share' =
+			DIVIDE ( COALESCE ( [Tier 1 Loans], 0 ), [Total Loans] )
+		formatString: 0.0%
+		displayFolder: Segmentation
+		lineageTag: c560c419-cfab-59ae-a024-523eb669ea84
+
+	/// Tier 2 loans / all loans in context.
+	measure 'Tier 2 Share' =
+			DIVIDE ( COALESCE ( [Tier 2 Loans], 0 ), [Total Loans] )
+		formatString: 0.0%
+		displayFolder: Segmentation
+		lineageTag: 013c018f-0234-5f63-b699-8595290d261d
+
+	/// Tier 3 loans / all loans in context.
+	measure 'Tier 3 Share' =
+			DIVIDE ( COALESCE ( [Tier 3 Loans], 0 ), [Total Loans] )
+		formatString: 0.0%
+		displayFolder: Segmentation
+		lineageTag: 1c6443c8-77ca-5b29-8950-845e1c75d812
+
+	/// Observed default rate of Tier 1 loans in context.
+	measure 'Tier 1 Default Rate' =
+			CALCULATE ( [Default Rate], KEEPFILTERS ( 'Risk Tier'[Tier Short Name] = "Tier 1" ) )
+		formatString: 0.00%
+		displayFolder: Segmentation
+		lineageTag: ad53970d-0507-5cfd-8d8e-5d15b608c6d3
+
+	/// Observed default rate of Tier 2 loans in context.
+	measure 'Tier 2 Default Rate' =
+			CALCULATE ( [Default Rate], KEEPFILTERS ( 'Risk Tier'[Tier Short Name] = "Tier 2" ) )
+		formatString: 0.00%
+		displayFolder: Segmentation
+		lineageTag: 8085e2f7-1848-581e-b68e-abd3f2cc99ba
+
+	/// Observed default rate of Tier 3 loans in context.
+	measure 'Tier 3 Default Rate' =
+			CALCULATE ( [Default Rate], KEEPFILTERS ( 'Risk Tier'[Tier Short Name] = "Tier 3" ) )
+		formatString: 0.00%
+		displayFolder: Segmentation
+		lineageTag: dfb88add-d09e-54b5-8f20-fc3ccddfe636
+
+	/// Within a row of a grade-by-tier matrix: this tier's share of the row's loans.
+	measure 'Tier Mix within Row' =
+			DIVIDE ( [Total Loans], CALCULATE ( [Total Loans], ALLSELECTED ( 'Risk Tier' ) ) )
+		formatString: 0.0%
+		displayFolder: Segmentation
+		lineageTag: e5ff18e4-a39b-5c54-b324-3f9be23bd9a8
+
+	/// Mean model score in context. Training rows are in-sample, so filter or split by Population when assessing the model.
+	measure 'Average Predicted Default Probability' =
+			AVERAGE ( 'Credit Loans'[Predicted Default Probability] )
+		formatString: 0.0%
+		displayFolder: Segmentation
+		lineageTag: ee21db9f-37ff-5b10-9dbf-04b5c3324185
+
+	/// Default rate of held-out test rows that also match the current slicers.
+	measure 'Held-out Default Rate (Filtered)' =
+			CALCULATE ( [Default Rate], KEEPFILTERS ( 'Model Partition'[Model Partition Key] = "held_out_test" ) )
+		formatString: 0.00%
+		displayFolder: Segmentation
+		lineageTag: 18c2174a-ae1f-5206-bfbc-348988aaeccc
+
+	/// Default rate of training (in-sample) rows that also match the current slicers.
+	measure 'In-sample Default Rate (Filtered)' =
+			CALCULATE ( [Default Rate], KEEPFILTERS ( 'Model Partition'[Model Partition Key] = "train_in_sample" ) )
+		formatString: 0.00%
+		displayFolder: Segmentation
+		lineageTag: fd90ea09-130b-5a4b-8173-16479469b3f6
+
+	/// Held-out test applicants (6,483). Ignores every report filter.
+	measure 'HO Applicants' =
+			CALCULATE (
+			    COUNTROWS ( 'Credit Loans' ),
+			    -- Held-out isolation: clear the fact table and all 14 connected dimensions explicitly.
+			    REMOVEFILTERS ( 'Credit Loans' ),
+			    REMOVEFILTERS ( 'Loan Grade' ),
+			    REMOVEFILTERS ( 'Loan Purpose' ),
+			    REMOVEFILTERS ( 'Home Ownership' ),
+			    REMOVEFILTERS ( 'Prior Default' ),
+			    REMOVEFILTERS ( 'Loan Outcome' ),
+			    REMOVEFILTERS ( 'Model Partition' ),
+			    REMOVEFILTERS ( 'Risk Tier' ),
+			    REMOVEFILTERS ( 'Income Band' ),
+			    REMOVEFILTERS ( 'Age Band' ),
+			    REMOVEFILTERS ( 'Employment Band' ),
+			    REMOVEFILTERS ( 'Loan Amount Band' ),
+			    REMOVEFILTERS ( 'Loan-to-Income Band' ),
+			    REMOVEFILTERS ( 'Interest Rate Band' ),
+			    REMOVEFILTERS ( 'Score Band' ),
+			    'Credit Loans'[Model Partition] = "held_out_test"
+			)
+		formatString: #,0
+		displayFolder: Model Performance
+		lineageTag: b2adcf85-d818-5348-8d0e-f8441e6595b9
+
+	/// Observed defaults in the held-out test partition.
+	measure 'HO Observed Defaults' =
+			CALCULATE (
+			    COUNTROWS ( 'Credit Loans' ),
+			    -- Held-out isolation: clear the fact table and all 14 connected dimensions explicitly.
+			    REMOVEFILTERS ( 'Credit Loans' ),
+			    REMOVEFILTERS ( 'Loan Grade' ),
+			    REMOVEFILTERS ( 'Loan Purpose' ),
+			    REMOVEFILTERS ( 'Home Ownership' ),
+			    REMOVEFILTERS ( 'Prior Default' ),
+			    REMOVEFILTERS ( 'Loan Outcome' ),
+			    REMOVEFILTERS ( 'Model Partition' ),
+			    REMOVEFILTERS ( 'Risk Tier' ),
+			    REMOVEFILTERS ( 'Income Band' ),
+			    REMOVEFILTERS ( 'Age Band' ),
+			    REMOVEFILTERS ( 'Employment Band' ),
+			    REMOVEFILTERS ( 'Loan Amount Band' ),
+			    REMOVEFILTERS ( 'Loan-to-Income Band' ),
+			    REMOVEFILTERS ( 'Interest Rate Band' ),
+			    REMOVEFILTERS ( 'Score Band' ),
+			    'Credit Loans'[Model Partition] = "held_out_test",
+			    'Credit Loans'[Loan Status] = 1
+			) + 0
+		formatString: #,0
+		displayFolder: Model Performance
+		lineageTag: e2f9227c-179e-5c0d-9781-508ad07f92f1
+
+	/// Observed default rate of the held-out test partition.
+	measure 'HO Observed Default Rate' =
+			DIVIDE ( [HO Observed Defaults], [HO Applicants] )
+		formatString: 0.00%
+		displayFolder: Model Performance
+		lineageTag: 149e3eae-dab6-5432-9fea-445abd3eafda
+
+	/// Mean predicted default probability over held-out test rows.
+	measure 'HO Mean Predicted Default Probability' =
+			CALCULATE (
+			    AVERAGE ( 'Credit Loans'[Predicted Default Probability] ),
+			    -- Held-out isolation: clear the fact table and all 14 connected dimensions explicitly.
+			    REMOVEFILTERS ( 'Credit Loans' ),
+			    REMOVEFILTERS ( 'Loan Grade' ),
+			    REMOVEFILTERS ( 'Loan Purpose' ),
+			    REMOVEFILTERS ( 'Home Ownership' ),
+			    REMOVEFILTERS ( 'Prior Default' ),
+			    REMOVEFILTERS ( 'Loan Outcome' ),
+			    REMOVEFILTERS ( 'Model Partition' ),
+			    REMOVEFILTERS ( 'Risk Tier' ),
+			    REMOVEFILTERS ( 'Income Band' ),
+			    REMOVEFILTERS ( 'Age Band' ),
+			    REMOVEFILTERS ( 'Employment Band' ),
+			    REMOVEFILTERS ( 'Loan Amount Band' ),
+			    REMOVEFILTERS ( 'Loan-to-Income Band' ),
+			    REMOVEFILTERS ( 'Interest Rate Band' ),
+			    REMOVEFILTERS ( 'Score Band' ),
+			    'Credit Loans'[Model Partition] = "held_out_test"
+			)
+		formatString: 0.00%
+		displayFolder: Model Performance
+		lineageTag: 069c34df-1b6b-529f-9586-0f8ce76889f9
+
+	/// Held-out: defaulted and predicted default (score >= 0.45).
+	measure 'HO True Positives' =
+			CALCULATE (
+			    COUNTROWS ( 'Credit Loans' ),
+			    -- Held-out isolation: clear the fact table and all 14 connected dimensions explicitly.
+			    REMOVEFILTERS ( 'Credit Loans' ),
+			    REMOVEFILTERS ( 'Loan Grade' ),
+			    REMOVEFILTERS ( 'Loan Purpose' ),
+			    REMOVEFILTERS ( 'Home Ownership' ),
+			    REMOVEFILTERS ( 'Prior Default' ),
+			    REMOVEFILTERS ( 'Loan Outcome' ),
+			    REMOVEFILTERS ( 'Model Partition' ),
+			    REMOVEFILTERS ( 'Risk Tier' ),
+			    REMOVEFILTERS ( 'Income Band' ),
+			    REMOVEFILTERS ( 'Age Band' ),
+			    REMOVEFILTERS ( 'Employment Band' ),
+			    REMOVEFILTERS ( 'Loan Amount Band' ),
+			    REMOVEFILTERS ( 'Loan-to-Income Band' ),
+			    REMOVEFILTERS ( 'Interest Rate Band' ),
+			    REMOVEFILTERS ( 'Score Band' ),
+			    'Credit Loans'[Model Partition] = "held_out_test",
+			    'Credit Loans'[Loan Status] = 1,
+			    'Credit Loans'[Predicted Class] = 1
+			) + 0
+		formatString: #,0
+		displayFolder: Model Performance
+		lineageTag: 6f03789b-61f6-59bd-ba4b-a9394f92c859
+
+	/// Held-out: repaid but predicted default.
+	measure 'HO False Positives' =
+			CALCULATE (
+			    COUNTROWS ( 'Credit Loans' ),
+			    -- Held-out isolation: clear the fact table and all 14 connected dimensions explicitly.
+			    REMOVEFILTERS ( 'Credit Loans' ),
+			    REMOVEFILTERS ( 'Loan Grade' ),
+			    REMOVEFILTERS ( 'Loan Purpose' ),
+			    REMOVEFILTERS ( 'Home Ownership' ),
+			    REMOVEFILTERS ( 'Prior Default' ),
+			    REMOVEFILTERS ( 'Loan Outcome' ),
+			    REMOVEFILTERS ( 'Model Partition' ),
+			    REMOVEFILTERS ( 'Risk Tier' ),
+			    REMOVEFILTERS ( 'Income Band' ),
+			    REMOVEFILTERS ( 'Age Band' ),
+			    REMOVEFILTERS ( 'Employment Band' ),
+			    REMOVEFILTERS ( 'Loan Amount Band' ),
+			    REMOVEFILTERS ( 'Loan-to-Income Band' ),
+			    REMOVEFILTERS ( 'Interest Rate Band' ),
+			    REMOVEFILTERS ( 'Score Band' ),
+			    'Credit Loans'[Model Partition] = "held_out_test",
+			    'Credit Loans'[Loan Status] = 0,
+			    'Credit Loans'[Predicted Class] = 1
+			) + 0
+		formatString: #,0
+		displayFolder: Model Performance
+		lineageTag: deb2602c-811e-5e53-bbe2-a6a798051d74
+
+	/// Held-out: defaulted but predicted non-default.
+	measure 'HO False Negatives' =
+			CALCULATE (
+			    COUNTROWS ( 'Credit Loans' ),
+			    -- Held-out isolation: clear the fact table and all 14 connected dimensions explicitly.
+			    REMOVEFILTERS ( 'Credit Loans' ),
+			    REMOVEFILTERS ( 'Loan Grade' ),
+			    REMOVEFILTERS ( 'Loan Purpose' ),
+			    REMOVEFILTERS ( 'Home Ownership' ),
+			    REMOVEFILTERS ( 'Prior Default' ),
+			    REMOVEFILTERS ( 'Loan Outcome' ),
+			    REMOVEFILTERS ( 'Model Partition' ),
+			    REMOVEFILTERS ( 'Risk Tier' ),
+			    REMOVEFILTERS ( 'Income Band' ),
+			    REMOVEFILTERS ( 'Age Band' ),
+			    REMOVEFILTERS ( 'Employment Band' ),
+			    REMOVEFILTERS ( 'Loan Amount Band' ),
+			    REMOVEFILTERS ( 'Loan-to-Income Band' ),
+			    REMOVEFILTERS ( 'Interest Rate Band' ),
+			    REMOVEFILTERS ( 'Score Band' ),
+			    'Credit Loans'[Model Partition] = "held_out_test",
+			    'Credit Loans'[Loan Status] = 1,
+			    'Credit Loans'[Predicted Class] = 0
+			) + 0
+		formatString: #,0
+		displayFolder: Model Performance
+		lineageTag: ab56e801-e1f4-5e28-9252-b55a51791d63
+
+	/// Held-out: repaid and predicted non-default.
+	measure 'HO True Negatives' =
+			CALCULATE (
+			    COUNTROWS ( 'Credit Loans' ),
+			    -- Held-out isolation: clear the fact table and all 14 connected dimensions explicitly.
+			    REMOVEFILTERS ( 'Credit Loans' ),
+			    REMOVEFILTERS ( 'Loan Grade' ),
+			    REMOVEFILTERS ( 'Loan Purpose' ),
+			    REMOVEFILTERS ( 'Home Ownership' ),
+			    REMOVEFILTERS ( 'Prior Default' ),
+			    REMOVEFILTERS ( 'Loan Outcome' ),
+			    REMOVEFILTERS ( 'Model Partition' ),
+			    REMOVEFILTERS ( 'Risk Tier' ),
+			    REMOVEFILTERS ( 'Income Band' ),
+			    REMOVEFILTERS ( 'Age Band' ),
+			    REMOVEFILTERS ( 'Employment Band' ),
+			    REMOVEFILTERS ( 'Loan Amount Band' ),
+			    REMOVEFILTERS ( 'Loan-to-Income Band' ),
+			    REMOVEFILTERS ( 'Interest Rate Band' ),
+			    REMOVEFILTERS ( 'Score Band' ),
+			    'Credit Loans'[Model Partition] = "held_out_test",
+			    'Credit Loans'[Loan Status] = 0,
+			    'Credit Loans'[Predicted Class] = 0
+			) + 0
+		formatString: #,0
+		displayFolder: Model Performance
+		lineageTag: 7b7ec488-e337-5507-bfa4-3efcb4c49763
+
+	/// Held-out precision = TP / (TP + FP).
+	measure 'HO Precision' =
+			DIVIDE ( [HO True Positives], [HO True Positives] + [HO False Positives] )
+		formatString: 0.00%
+		displayFolder: Model Performance
+		lineageTag: 1cb2bbab-c749-57aa-93fa-5705b4d5164b
+
+	/// Held-out recall = TP / (TP + FN).
+	measure 'HO Recall' =
+			DIVIDE ( [HO True Positives], [HO True Positives] + [HO False Negatives] )
+		formatString: 0.00%
+		displayFolder: Model Performance
+		lineageTag: 753b74a5-0ca2-5b3a-9f31-373600445eb6
+
+	/// Held-out F1 = 2PR / (P + R).
+	measure 'HO F1 Score' =
+			VAR P = [HO Precision]
+			VAR R = [HO Recall]
+			RETURN DIVIDE ( 2 * P * R, P + R )
+		formatString: 0.00%
+		displayFolder: Model Performance
+		lineageTag: a1cdb0e5-7668-5366-8509-e2badeb9046e
+
+	/// Held-out ROC-AUC as saved in models/credit_risk_metadata.json (threshold-independent).
+	measure 'HO ROC-AUC' =
+			CALCULATE (
+			    MAX ( 'Credit Model Metrics'[Value] ),
+			    REMOVEFILTERS ( 'Credit Model Metrics' ),
+			    'Credit Model Metrics'[Threshold Setting] = "selected_threshold_0_45",
+			    'Credit Model Metrics'[Metric Key] = "roc_auc"
+			)
+		formatString: 0.00%
+		displayFolder: Model Performance
+		lineageTag: 803dc745-33ee-5c58-8de4-892af19b65d5
+
+	/// Held-out PR-AUC (average precision) as saved in models/credit_risk_metadata.json.
+	measure 'HO PR-AUC' =
+			CALCULATE (
+			    MAX ( 'Credit Model Metrics'[Value] ),
+			    REMOVEFILTERS ( 'Credit Model Metrics' ),
+			    'Credit Model Metrics'[Threshold Setting] = "selected_threshold_0_45",
+			    'Credit Model Metrics'[Metric Key] = "pr_auc"
+			)
+		formatString: 0.00%
+		displayFolder: Model Performance
+		lineageTag: 4e588899-e6e1-55b5-9f0c-61ebfff8f897
+
+	/// Saved decision threshold from the model metadata.
+	measure 'Credit Decision Threshold' =
+			MAX ( 'Credit Model Info'[Decision Threshold] )
+		formatString: 0.00
+		displayFolder: Model Performance
+		lineageTag: ef1cdceb-d663-5cc9-83bf-14e4744969ae
+
+	/// A metric as saved in the metadata, for the Metric/Threshold Setting in context (matrix values).
+	measure 'Saved Metric Value' =
+			IF ( HASONEVALUE ( 'Credit Model Metrics'[Metric Key] ), MAX ( 'Credit Model Metrics'[Value] ) )
+		formatString: 0.0000
+		displayFolder: Model Performance
+		lineageTag: d5d727ed-680c-5316-a22b-2cb25621b84a
+
+	/// Saved metric formatted for display (percent for ratios, integer for counts).
+	measure 'Saved Metric Display' =
+			VAR V = [Saved Metric Value]
+			RETURN
+			    IF (
+			        NOT ISBLANK ( V ),
+			        IF ( SELECTEDVALUE ( 'Credit Model Metrics'[Value Kind] ) = "count", FORMAT ( V, "#,0" ), FORMAT ( V, "0.00%" ) )
+			    )
+		displayFolder: Model Performance
+		lineageTag: 43865abe-c60c-5fd7-aee5-79d1248cd97f
+
+	/// Confusion-matrix cell count for the Cell in context. Keeps the disconnected 'Credit Confusion Matrix Layout' context on purpose; the counts themselves are isolated base measures.
+	measure 'HO Confusion Count' =
+			SWITCH (
+			    SELECTEDVALUE ( 'Credit Confusion Matrix Layout'[Cell] ),
+			    "TP", [HO True Positives],
+			    "FP", [HO False Positives],
+			    "FN", [HO False Negatives],
+			    "TN", [HO True Negatives]
+			)
+		formatString: #,0
+		displayFolder: Model Performance
+		lineageTag: 4a7f9aed-0878-5c8e-83f7-dc365a7573f5
+
+	/// Cell count as a share of its ACTUAL row (defaults or non-defaults).
+	measure 'HO Confusion Share of Actual' =
+			VAR Actual = SELECTEDVALUE ( 'Credit Confusion Matrix Layout'[Actual Outcome] )
+			VAR RowTotal =
+			    SWITCH ( Actual, "Default", [HO Observed Defaults], "Non-default", [HO Applicants] - [HO Observed Defaults] )
+			RETURN DIVIDE ( [HO Confusion Count], RowTotal )
+		formatString: 0.0%
+		displayFolder: Model Performance
+		lineageTag: 4363dd8c-57b6-57dc-a00e-db7268861179
+
+	/// Held-out loans for the Score Band / Risk Tier / Outcome the visual groups by. Slicers and other filters on any connected table are ignored; the 20 bands sum to 6,483.
+	measure 'HO Loans in Score Band' =
+			-- 1. Capture only the visual's own grouping (ISINSCOPE is true for axis/legend/matrix
+			--    groupings, false for slicers, page filters and cross-filters).
+			VAR BandInScope = ISINSCOPE ( 'Score Band'[Score Band] )
+			VAR AxisBand = SELECTEDVALUE ( 'Score Band'[Score Band] )
+			VAR TierInScope = ISINSCOPE ( 'Risk Tier'[Risk Tier] ) || ISINSCOPE ( 'Risk Tier'[Tier Short Name] )
+			VAR AxisTier = SELECTEDVALUE ( 'Risk Tier'[Risk Tier] )
+			VAR OutcomeInScope = ISINSCOPE ( 'Loan Outcome'[Outcome] ) || ISINSCOPE ( 'Loan Outcome'[Loan Status] )
+			VAR AxisOutcome = SELECTEDVALUE ( 'Loan Outcome'[Loan Status] )
+			-- 2. Clear every connected table, select held-out rows, then re-apply only the captured
+			--    axis members on the matching fact columns. Axes not in scope are not filtered.
+			VAR HeldOutRows =
+			    CALCULATETABLE (
+			        'Credit Loans',
+			        REMOVEFILTERS ( 'Credit Loans' ),
+			        REMOVEFILTERS ( 'Loan Grade' ),
+			        REMOVEFILTERS ( 'Loan Purpose' ),
+			        REMOVEFILTERS ( 'Home Ownership' ),
+			        REMOVEFILTERS ( 'Prior Default' ),
+			        REMOVEFILTERS ( 'Loan Outcome' ),
+			        REMOVEFILTERS ( 'Model Partition' ),
+			        REMOVEFILTERS ( 'Risk Tier' ),
+			        REMOVEFILTERS ( 'Income Band' ),
+			        REMOVEFILTERS ( 'Age Band' ),
+			        REMOVEFILTERS ( 'Employment Band' ),
+			        REMOVEFILTERS ( 'Loan Amount Band' ),
+			        REMOVEFILTERS ( 'Loan-to-Income Band' ),
+			        REMOVEFILTERS ( 'Interest Rate Band' ),
+			        REMOVEFILTERS ( 'Score Band' ),
+			        'Credit Loans'[Model Partition] = "held_out_test",
+			        -- Re-apply a captured axis member only when that axis is in scope; otherwise keep all values.
+			        FILTER ( ALL ( 'Credit Loans'[Score Band] ), NOT BandInScope || 'Credit Loans'[Score Band] = AxisBand ),
+			        FILTER ( ALL ( 'Credit Loans'[Risk Tier] ), NOT TierInScope || 'Credit Loans'[Risk Tier] = AxisTier ),
+			        FILTER ( ALL ( 'Credit Loans'[Loan Status] ), NOT OutcomeInScope || 'Credit Loans'[Loan Status] = AxisOutcome )
+			    )
+			RETURN
+			    COUNTROWS ( HeldOutRows )
+		formatString: #,0
+		displayFolder: Model Performance
+		lineageTag: ec2cddd3-16ca-52c5-924c-67ec636e0c6e
+
+	/// Observed default rate of held-out loans in the score band (and tier) the visual groups by. Same isolation as HO Loans in Score Band.
+	measure 'HO Default Rate in Score Band' =
+			-- 1. Capture only the visual's own grouping (ISINSCOPE is true for axis/legend/matrix
+			--    groupings, false for slicers, page filters and cross-filters).
+			VAR BandInScope = ISINSCOPE ( 'Score Band'[Score Band] )
+			VAR AxisBand = SELECTEDVALUE ( 'Score Band'[Score Band] )
+			VAR TierInScope = ISINSCOPE ( 'Risk Tier'[Risk Tier] ) || ISINSCOPE ( 'Risk Tier'[Tier Short Name] )
+			VAR AxisTier = SELECTEDVALUE ( 'Risk Tier'[Risk Tier] )
+			VAR OutcomeInScope = ISINSCOPE ( 'Loan Outcome'[Outcome] ) || ISINSCOPE ( 'Loan Outcome'[Loan Status] )
+			VAR AxisOutcome = SELECTEDVALUE ( 'Loan Outcome'[Loan Status] )
+			-- 2. Clear every connected table, select held-out rows, then re-apply only the captured
+			--    axis members on the matching fact columns. Axes not in scope are not filtered.
+			VAR HeldOutRows =
+			    CALCULATETABLE (
+			        'Credit Loans',
+			        REMOVEFILTERS ( 'Credit Loans' ),
+			        REMOVEFILTERS ( 'Loan Grade' ),
+			        REMOVEFILTERS ( 'Loan Purpose' ),
+			        REMOVEFILTERS ( 'Home Ownership' ),
+			        REMOVEFILTERS ( 'Prior Default' ),
+			        REMOVEFILTERS ( 'Loan Outcome' ),
+			        REMOVEFILTERS ( 'Model Partition' ),
+			        REMOVEFILTERS ( 'Risk Tier' ),
+			        REMOVEFILTERS ( 'Income Band' ),
+			        REMOVEFILTERS ( 'Age Band' ),
+			        REMOVEFILTERS ( 'Employment Band' ),
+			        REMOVEFILTERS ( 'Loan Amount Band' ),
+			        REMOVEFILTERS ( 'Loan-to-Income Band' ),
+			        REMOVEFILTERS ( 'Interest Rate Band' ),
+			        REMOVEFILTERS ( 'Score Band' ),
+			        'Credit Loans'[Model Partition] = "held_out_test",
+			        -- Re-apply a captured axis member only when that axis is in scope; otherwise keep all values.
+			        FILTER ( ALL ( 'Credit Loans'[Score Band] ), NOT BandInScope || 'Credit Loans'[Score Band] = AxisBand ),
+			        FILTER ( ALL ( 'Credit Loans'[Risk Tier] ), NOT TierInScope || 'Credit Loans'[Risk Tier] = AxisTier ),
+			        FILTER ( ALL ( 'Credit Loans'[Loan Status] ), NOT OutcomeInScope || 'Credit Loans'[Loan Status] = AxisOutcome )
+			    )
+			RETURN
+			    DIVIDE ( COUNTROWS ( FILTER ( HeldOutRows, 'Credit Loans'[Loan Status] = 1 ) ), COUNTROWS ( HeldOutRows ) )
+		formatString: 0.0%
+		displayFolder: Model Performance
+		lineageTag: 9adff0a6-fb81-52e7-9370-2e3ec9cd9215
+
+	/// "Verified" when the DAX-recomputed held-out confusion matrix, precision, recall and F1 equal the saved metadata.
+	measure 'HO Metrics Check' =
+			VAR Saved = FILTER ( ALL ( 'Credit Model Metrics' ), 'Credit Model Metrics'[Threshold Setting] = "selected_threshold_0_45" )
+			VAR CountsMatch =
+			    [HO True Positives] = MAXX ( FILTER ( Saved, 'Credit Model Metrics'[Metric Key] = "TP" ), 'Credit Model Metrics'[Value] )
+			        && [HO False Positives] = MAXX ( FILTER ( Saved, 'Credit Model Metrics'[Metric Key] = "FP" ), 'Credit Model Metrics'[Value] )
+			        && [HO False Negatives] = MAXX ( FILTER ( Saved, 'Credit Model Metrics'[Metric Key] = "FN" ), 'Credit Model Metrics'[Value] )
+			        && [HO True Negatives] = MAXX ( FILTER ( Saved, 'Credit Model Metrics'[Metric Key] = "TN" ), 'Credit Model Metrics'[Value] )
+			VAR RatesMatch =
+			    ABS ( ROUND ( [HO Precision], 4 ) - MAXX ( FILTER ( Saved, 'Credit Model Metrics'[Metric Key] = "precision" ), 'Credit Model Metrics'[Value] ) ) <= 0.00005
+			        && ABS ( ROUND ( [HO Recall], 4 ) - MAXX ( FILTER ( Saved, 'Credit Model Metrics'[Metric Key] = "recall" ), 'Credit Model Metrics'[Value] ) ) <= 0.00005
+			        && ABS ( ROUND ( [HO F1 Score], 4 ) - MAXX ( FILTER ( Saved, 'Credit Model Metrics'[Metric Key] = "f1_score" ), 'Credit Model Metrics'[Value] ) ) <= 0.00005
+			RETURN
+			    IF (
+			        CountsMatch && RatesMatch,
+			        "Verified: confusion matrix, precision, recall and F1 recomputed from the "
+			            & FORMAT ( [HO Applicants], "#,0" )
+			            & " held-out rows match models/credit_risk_metadata.json",
+			        "MISMATCH: held-out figures recomputed from credit_scored.csv differ from models/credit_risk_metadata.json. Regenerate the Phase 9.1 export before using this page."
+			    )
+		displayFolder: Checks & Labels
+		lineageTag: 1ef9c789-5bb1-5162-8ca5-29e2d8bcbe88
+
+	/// Confirms the Tier 3 lower bound equals the saved decision threshold.
+	measure 'Tier Rule Check' =
+			VAR Tier3Lower =
+			    CALCULATE ( MAX ( 'Risk Tier'[Lower Bound] ), REMOVEFILTERS ( 'Risk Tier' ), 'Risk Tier'[Tier Short Name] = "Tier 3" )
+			RETURN
+			    IF (
+			        Tier3Lower = [Credit Decision Threshold],
+			        "Tier rules match the saved threshold " & FORMAT ( [Credit Decision Threshold], "0.00" ),
+			        "MISMATCH: Tier 3 starts at " & FORMAT ( Tier3Lower, "0.00" ) & " but the saved threshold is " & FORMAT ( [Credit Decision Threshold], "0.00" )
+			    )
+		displayFolder: Checks & Labels
+		lineageTag: 0d764a49-ab25-5e90-ad53-99873522d816
+
+	/// All loans in the model, ignoring every filter (32,411).
+	measure 'Portfolio Rows (All)' =
+			CALCULATE ( [Total Loans], REMOVEFILTERS ( 'Credit Loans' ) )
+		formatString: #,0
+		displayFolder: Checks & Labels
+		lineageTag: 4728eea7-6b8d-5725-8f7b-ec78952a7228
+
+	/// Subtitle stating the population behind the page's figures.
+	measure 'Filter Context Label' =
+			VAR Shown = COALESCE ( [Total Loans], 0 )
+			VAR AllRows = [Portfolio Rows (All)]
+			RETURN
+			    "Showing " & FORMAT ( Shown, "#,0" ) & " of " & FORMAT ( AllRows, "#,0" )
+			        & " cleaned benchmark loans"
+			        & IF ( Shown < AllRows, " (filtered)", " (training and held-out partitions; observed outcomes)" )
+		displayFolder: Checks & Labels
+		lineageTag: 97c77525-d704-5fb2-beae-87196bbfa15d
+
+	/// States how many interest rates are missing and that they are excluded, not zero.
+	measure 'Interest Rate Coverage Note' =
+			VAR Recorded = COALESCE ( [Loans with Interest Rate], 0 )
+			VAR Total = COALESCE ( [Total Loans], 0 )
+			RETURN
+			    FORMAT ( Recorded, "#,0" ) & " of " & FORMAT ( Total, "#,0" )
+			        & " loans have a recorded interest rate; the other " & FORMAT ( Total - Recorded, "#,0" )
+			        & " are excluded from rate averages, not counted as 0%."
+		displayFolder: Checks & Labels
+		lineageTag: 9e9c4a7f-772c-521b-bb7f-b878a5b052d2
+
+	/// Population statement for the model-performance page.
+	measure 'Held-out Scope Note' =
+			"Held-out test partition: " & FORMAT ( [HO Applicants], "#,0" )
+			    & " applicants (20% stratified split, random_state 42), threshold "
+			    & FORMAT ( [Credit Decision Threshold], "0.00" )
+			    & ". These figures ignore every report filter."
+		displayFolder: Checks & Labels
+		lineageTag: 3674b1a5-1f1f-5913-bc0e-59a7b09c01e4
+
+	/// States whether any connected table is filtered and that held-out figures ignore those filters.
+	measure 'Credit Page Filter Notice' =
+			VAR AnyReportFilter =
+			    ISFILTERED ( 'Credit Loans' ) || ISFILTERED ( 'Loan Grade' ) || ISFILTERED ( 'Loan Purpose' )
+			        || ISFILTERED ( 'Home Ownership' ) || ISFILTERED ( 'Prior Default' ) || ISFILTERED ( 'Loan Outcome' ) || ISFILTERED ( 'Model Partition' )
+			        || ISFILTERED ( 'Risk Tier' ) || ISFILTERED ( 'Income Band' ) || ISFILTERED ( 'Age Band' ) || ISFILTERED ( 'Employment Band' )
+			        || ISFILTERED ( 'Loan Amount Band' ) || ISFILTERED ( 'Loan-to-Income Band' ) || ISFILTERED ( 'Interest Rate Band' ) || ISFILTERED ( 'Score Band' )
+			RETURN
+			    IF (
+			        AnyReportFilter,
+			        "Report filters are active. Held-out metrics and the confusion matrix ignore them; the held-out score chart keeps only its own score-band, tier or outcome axis.",
+			        "Held-out figures are fixed to the original " & FORMAT ( [HO Applicants], "#,0" ) & "-row test population."
+			    )
+		displayFolder: Checks & Labels
+		lineageTag: 336165d3-7b51-529d-80cf-b954d4b2cd8b
+
+	/// Hex colour of the risk tier in context (conditional formatting: Format style = Field value).
+	measure 'Risk Tier Colour' =
+			SELECTEDVALUE ( 'Risk Tier'[Tier Colour] )
+		displayFolder: Checks & Labels
+		lineageTag: 1daf90f6-2d22-51a4-807e-5cca36867e56
+
+	/// Hex colour of the tier a score band belongs to (histogram bar colour, Field value).
+	measure 'Score Band Colour' =
+			SWITCH (
+			    SELECTEDVALUE ( 'Score Band'[Tier of Band] ),
+			    "Tier 1 (Prime)", "#58B483",
+			    "Tier 2 (Moderate)", "#B26F19",
+			    "Tier 3 (High Default Risk)", "#96372F"
+			)
+		displayFolder: Checks & Labels
+		lineageTag: 92dcb903-5704-53a1-9af4-c1482050debf
+
+	column '(measure table)'
+		dataType: string
+		isHidden
+		lineageTag: a85bfd21-9394-5a82-86e7-cebf28e09d4c
+		summarizeBy: none
+		sourceColumn: (measure table)
+
+		annotation SummarizationSetBy = User
+
+	partition 'Credit Measures' = m
+		mode: import
+		source =
+				#table(type table [#"(measure table)" = text], {})
+
+	annotation PBI_ResultType = Table

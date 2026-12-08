@@ -1,0 +1,26 @@
+table 'Income Band'
+	lineageTag: 1820b305-75d6-5a42-ad9c-dfddb91f273c
+
+	column 'Income Band'
+		dataType: string
+		lineageTag: 5e88f549-1a10-5a67-88ce-4bfdf8770042
+		summarizeBy: none
+		sourceColumn: Income Band
+		sortByColumn: 'Band Order'
+
+		annotation SummarizationSetBy = User
+
+	column 'Band Order'
+		dataType: int64
+		lineageTag: 499969b8-fd47-57d1-add6-96420b0bcfab
+		summarizeBy: none
+		sourceColumn: Band Order
+
+		annotation SummarizationSetBy = User
+
+	partition 'Income Band' = m
+		mode: import
+		source =
+				fnCreditBandDimension(#"Credit Report Band Definitions"[Income])
+
+	annotation PBI_ResultType = Table

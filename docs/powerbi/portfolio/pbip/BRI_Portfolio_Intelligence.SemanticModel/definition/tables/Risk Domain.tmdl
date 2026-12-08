@@ -1,0 +1,133 @@
+table 'Risk Domain'
+	lineageTag: aac95f69-5342-51ed-83a9-fac40d59e0f5
+
+	column 'Domain Key'
+		dataType: string
+		isHidden
+		lineageTag: f8a985f4-fb16-5af6-9783-c06720dc869e
+		summarizeBy: none
+		sourceColumn: Domain Key
+
+		annotation SummarizationSetBy = User
+
+	column 'Domain'
+		dataType: string
+		lineageTag: cfa053fb-b1e4-58fc-8a6f-0a58a5c512c1
+		summarizeBy: none
+		sourceColumn: Domain
+		sortByColumn: 'Domain Order'
+
+		annotation SummarizationSetBy = User
+
+	column 'Domain Order'
+		dataType: int64
+		isHidden
+		lineageTag: 432039bb-1fb8-5a89-a8d6-6ea528d4c790
+		summarizeBy: none
+		sourceColumn: Domain Order
+
+		annotation SummarizationSetBy = User
+
+	column 'Prediction Target'
+		dataType: string
+		lineageTag: 8d303908-3cc2-5358-97cb-c32430067a18
+		summarizeBy: none
+		sourceColumn: Prediction Target
+
+		annotation SummarizationSetBy = User
+
+	column 'Unit of Analysis'
+		dataType: string
+		lineageTag: b07ca087-f797-5ac0-a183-2a3d3b013f67
+		summarizeBy: none
+		sourceColumn: Unit of Analysis
+
+		annotation SummarizationSetBy = User
+
+	column 'Positive Class'
+		dataType: string
+		lineageTag: 25c9713a-f468-5cb9-8239-dd4aa0b1d9be
+		summarizeBy: none
+		sourceColumn: Positive Class
+
+		annotation SummarizationSetBy = User
+
+	column 'Evaluation Population'
+		dataType: string
+		lineageTag: 0e6cf5e1-71b1-5476-9526-fd5651ee28d0
+		summarizeBy: none
+		sourceColumn: Evaluation Population
+
+		annotation SummarizationSetBy = User
+
+	column 'Threshold Selection'
+		dataType: string
+		lineageTag: a21832b6-ef19-52bf-81a4-b07502a3f72e
+		summarizeBy: none
+		sourceColumn: Threshold Selection
+
+		annotation SummarizationSetBy = User
+
+	column 'False Positive Meaning'
+		dataType: string
+		lineageTag: c7b7419c-8272-5bcd-a591-f198ca069207
+		summarizeBy: none
+		sourceColumn: False Positive Meaning
+
+		annotation SummarizationSetBy = User
+
+	column 'False Negative Meaning'
+		dataType: string
+		lineageTag: 3c914b5c-5fb9-5c33-ada4-8f89ac721e7b
+		summarizeBy: none
+		sourceColumn: False Negative Meaning
+
+		annotation SummarizationSetBy = User
+
+	column 'Source Files'
+		dataType: string
+		lineageTag: df08b11d-a043-5196-9f00-ea9dc49b567a
+		summarizeBy: none
+		sourceColumn: Source Files
+
+		annotation SummarizationSetBy = User
+
+	partition 'Risk Domain' = m
+		mode: import
+		source =
+				#table(
+				    type table [
+				        #"Domain Key" = text,
+				        #"Domain" = text,
+				        #"Domain Order" = Int64.Type,
+				        #"Prediction Target" = text,
+				        #"Unit of Analysis" = text,
+				        #"Positive Class" = text,
+				        #"Evaluation Population" = text,
+				        #"Threshold Selection" = text,
+				        #"False Positive Meaning" = text,
+				        #"False Negative Meaning" = text,
+				        #"Source Files" = text
+				    ],
+				    {
+				        {"credit", "Credit risk", 1,
+				         "Will the borrower default on the loan? (observed loan_status = 1)",
+				         "Loan application",
+				         "Default",
+				         "Held-out test partition of the cleaned credit benchmark: 20% stratified split, random_state 42; never used to fit the model or choose the threshold",
+				         "Maximises F1 in 5-fold stratified cross-validation on the training partition",
+				         "A borrower who would have repaid is flagged as likely to default. A creditworthy applicant may be declined or priced higher, so the lender loses interest income and goodwill.",
+				         "A borrower who defaults is not flagged. The loan is approved on normal terms and the lender bears the credit loss.",
+				         "credit_scored.csv; models/credit_risk_metadata.json"},
+				        {"fraud", "Fraud detection", 2,
+				         "Is the card transaction fraudulent? (observed Class = 1)",
+				         "Card transaction",
+				         "Fraud",
+				         "Held-out test partition of the cleaned card-fraud benchmark: 20% of a 64/16/20 stratified split, random_state 42; never used to fit the model or choose the threshold",
+				         "Chosen on the separate 16% validation partition",
+				         "A legitimate transaction is flagged as fraud. The customer's payment may be declined or held for review, causing friction and review workload.",
+				         "A fraudulent transaction is not flagged. The fraud goes through and the bank or customer bears the loss and recovery cost.",
+				         "fraud_test_scored.csv; fraud_kpi_summary.csv; fraud_dataset_metadata.json; models/fraud_detection_metadata.json"}
+				    })
+
+	annotation PBI_ResultType = Table

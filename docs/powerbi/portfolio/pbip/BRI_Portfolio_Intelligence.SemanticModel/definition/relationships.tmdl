@@ -1,0 +1,75 @@
+relationship 1074d571-d74c-58c1-afb8-1248ef72e25c
+	fromColumn: 'Credit Loans'.'Loan Grade'
+	toColumn: 'Loan Grade'.'Loan Grade'
+
+relationship 27099493-ab94-59c5-9bff-6daa8927fe0e
+	fromColumn: 'Credit Loans'.'Loan Purpose Code'
+	toColumn: 'Loan Purpose'.'Loan Purpose Code'
+
+relationship a4caebb2-8dd9-5058-9459-b56d3f92a66b
+	fromColumn: 'Credit Loans'.'Home Ownership Code'
+	toColumn: 'Home Ownership'.'Home Ownership Code'
+
+relationship 43f513dd-441e-575d-903d-9db3785b5edd
+	fromColumn: 'Credit Loans'.'Prior Default Code'
+	toColumn: 'Prior Default'.'Prior Default Code'
+
+relationship a154983a-80da-51c6-8526-8e743d3bf6a2
+	fromColumn: 'Credit Loans'.'Loan Status'
+	toColumn: 'Loan Outcome'.'Loan Status'
+
+relationship fce65f04-494b-5739-a394-2ee8bcbd43bf
+	fromColumn: 'Credit Loans'.'Model Partition'
+	toColumn: 'Model Partition'.'Model Partition Key'
+
+relationship cc8a5629-162b-5c21-b7d1-cdeab5939cea
+	fromColumn: 'Credit Loans'.'Risk Tier'
+	toColumn: 'Risk Tier'.'Risk Tier'
+
+relationship 05ea3e7a-db99-5782-97c5-2becb0acb86e
+	fromColumn: 'Credit Loans'.'Income Band'
+	toColumn: 'Income Band'.'Income Band'
+
+relationship 29a1ace5-e410-5fef-bc94-d0046217048a
+	fromColumn: 'Credit Loans'.'Age Band'
+	toColumn: 'Age Band'.'Age Band'
+
+relationship 911998d9-c36a-5599-b044-7c6697d33125
+	fromColumn: 'Credit Loans'.'Employment Band'
+	toColumn: 'Employment Band'.'Employment Band'
+
+relationship 8c36055c-30c1-5cf2-81d6-c3879abcb7f0
+	fromColumn: 'Credit Loans'.'Loan Amount Band'
+	toColumn: 'Loan Amount Band'.'Loan Amount Band'
+
+relationship 2950a202-b584-5960-aa58-a9e26bba2961
+	fromColumn: 'Credit Loans'.'Loan-to-Income Band'
+	toColumn: 'Loan-to-Income Band'.'Loan-to-Income Band'
+
+relationship 48a8ee05-1ce6-5314-b3ca-fb97986e6cc1
+	fromColumn: 'Credit Loans'.'Interest Rate Band'
+	toColumn: 'Interest Rate Band'.'Interest Rate Band'
+
+relationship 0b32e6db-abcc-5d3a-a171-9324a630659f
+	fromColumn: 'Credit Loans'.'Score Band'
+	toColumn: 'Score Band'.'Score Band'
+
+relationship 81f816a0-5e4b-597f-9e1e-4a6cd5854b81
+	fromColumn: 'Fraud Transactions'.'Actual Class'
+	toColumn: 'Actual Outcome'.'Actual Class'
+
+relationship 3d0f3517-93b1-5fa9-bb57-6510e563e202
+	fromColumn: 'Fraud Transactions'.'Predicted Class'
+	toColumn: 'Predicted Outcome'.'Predicted Class'
+
+relationship 9685cd71-66a4-5c25-a91f-724275ce048f
+	fromColumn: 'Fraud Transactions'.'Risk Category Key'
+	toColumn: 'Risk Category'.'Risk Category Key'
+
+relationship d1174ccd-6c4f-5552-b742-37e68457d2d8
+	fromColumn: 'Fraud Transactions'.'Probability Band'
+	toColumn: 'Probability Band'.'Probability Band'
+
+relationship cbd9bf48-25a9-55ab-ba20-83cd09c4e0b9
+	fromColumn: 'Fraud Transactions'.'Amount Band'
+	toColumn: 'Amount Band'.'Amount Band'

@@ -1,0 +1,127 @@
+table 'Credit Model Metrics'
+	lineageTag: 1c3b2f3e-10ca-5a9f-867f-467f4b7b5ca6
+
+	column 'Threshold Setting'
+		dataType: string
+		lineageTag: c77cc473-2890-5710-b3e9-f9c37f56b9bc
+		summarizeBy: none
+		sourceColumn: Threshold Setting
+
+		annotation SummarizationSetBy = User
+
+	column 'Threshold Label'
+		dataType: string
+		lineageTag: 18231c30-e9fc-5e1d-ba52-8bab377e5759
+		summarizeBy: none
+		sourceColumn: Threshold Label
+		sortByColumn: 'Threshold Order'
+
+		annotation SummarizationSetBy = User
+
+	column 'Threshold'
+		dataType: double
+		lineageTag: cb0a65ea-44a8-5510-9cc5-58fa13b317a0
+		summarizeBy: none
+		sourceColumn: Threshold
+
+		annotation SummarizationSetBy = User
+
+	column 'Threshold Order'
+		dataType: int64
+		lineageTag: 06db0f7b-a438-5d1a-ad53-5820f0ab3d85
+		summarizeBy: none
+		sourceColumn: Threshold Order
+
+		annotation SummarizationSetBy = User
+
+	column 'Metric Key'
+		dataType: string
+		lineageTag: 1721529c-e88f-5aa4-890d-2ac2a95e9046
+		summarizeBy: none
+		sourceColumn: Metric Key
+
+		annotation SummarizationSetBy = User
+
+	column 'Metric'
+		dataType: string
+		lineageTag: fc5ab92a-fd94-53d0-8b86-fd950b81b480
+		summarizeBy: none
+		sourceColumn: Metric
+		sortByColumn: 'Metric Order'
+
+		annotation SummarizationSetBy = User
+
+	column 'Value Kind'
+		dataType: string
+		lineageTag: 0ccda15e-0552-5d8f-bbbc-476d814b0f66
+		summarizeBy: none
+		sourceColumn: Value Kind
+
+		annotation SummarizationSetBy = User
+
+	column 'Metric Order'
+		dataType: int64
+		lineageTag: 9576f836-91d4-502d-beb7-199c540daedf
+		summarizeBy: none
+		sourceColumn: Metric Order
+
+		annotation SummarizationSetBy = User
+
+	column 'Value'
+		dataType: double
+		lineageTag: bf1ee623-06c7-5936-b3fc-db97fbf41c33
+		summarizeBy: none
+		sourceColumn: Value
+
+		annotation SummarizationSetBy = User
+
+	partition 'Credit Model Metrics' = m
+		mode: import
+		source =
+				let
+				    Source = Json.Document(File.Contents(CreditModelMetadataFile)),
+				    Metrics = Source[test_set_metrics],
+				    Thresholds = Source[decision_thresholds],
+				    SettingInfo = [
+				        selected_threshold_0_45 = [Threshold = Thresholds[selected_optimal_threshold], Label = "Selected 0.45 (saved model)", Order = 1],
+				        default_threshold_0_50 = [Threshold = Thresholds[default_threshold], Label = "Default 0.50 (comparison only)", Order = 2]
+				    ],
+				    MetricInfo = {
+				        {"roc_auc", "ROC-AUC", "ratio", 1},
+				        {"pr_auc", "PR-AUC", "ratio", 2},
+				        {"precision", "Precision", "ratio", 3},
+				        {"recall", "Recall", "ratio", 4},
+				        {"f1_score", "F1-score", "ratio", 5},
+				        {"TP", "True positives", "count", 6},
+				        {"FP", "False positives", "count", 7},
+				        {"FN", "False negatives", "count", 8},
+				        {"TN", "True negatives", "count", 9}
+				    },
+				    Settings = Record.FieldNames(Metrics),
+				    Unknown = List.Difference(Settings, Record.FieldNames(SettingInfo)),
+				    Rows = List.Combine(List.Transform(Settings, (setting) =>
+				        let
+				            m = Record.Field(Metrics, setting),
+				            info = Record.Field(SettingInfo, setting)
+				        in
+				            List.Transform(MetricInfo, (mi) => {
+				                setting, info[Label], info[Threshold], info[Order],
+				                mi{0}, mi{1}, mi{2}, mi{3},
+				                if mi{2} = "count" then Record.Field(m[confusion_matrix], mi{0}) else Record.Field(m, mi{0})
+				            }))),
+				    Result = #table(
+				        type table [
+				            #"Threshold Setting" = text, #"Threshold Label" = text, #"Threshold" = number, #"Threshold Order" = Int64.Type,
+				            #"Metric Key" = text, #"Metric" = text, #"Value Kind" = text, #"Metric Order" = Int64.Type,
+				            #"Value" = number
+				        ],
+				        Rows),
+				    Checked =
+				        if not List.IsEmpty(Unknown) then
+				            error Error.Record("Unexpected threshold setting", "credit_risk_metadata.json has test_set_metrics entries this report does not describe.", Unknown)
+				        else
+				            Result
+				in
+				    Checked
+
+	annotation PBI_ResultType = Table

@@ -1,0 +1,26 @@
+table 'Loan Amount Band'
+	lineageTag: 3c58d827-4551-5fa4-aa43-fd641b3ddd99
+
+	column 'Loan Amount Band'
+		dataType: string
+		lineageTag: 691fd9e7-6b1c-5e88-b9fe-1497dc8a2f34
+		summarizeBy: none
+		sourceColumn: Loan Amount Band
+		sortByColumn: 'Band Order'
+
+		annotation SummarizationSetBy = User
+
+	column 'Band Order'
+		dataType: int64
+		lineageTag: f86837a2-05ff-562f-a20c-1edd8f15abe3
+		summarizeBy: none
+		sourceColumn: Band Order
+
+		annotation SummarizationSetBy = User
+
+	partition 'Loan Amount Band' = m
+		mode: import
+		source =
+				fnCreditBandDimension(#"Credit Report Band Definitions"[LoanAmount])
+
+	annotation PBI_ResultType = Table

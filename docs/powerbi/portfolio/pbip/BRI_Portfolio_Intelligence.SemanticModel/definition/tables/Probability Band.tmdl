@@ -1,0 +1,59 @@
+table 'Probability Band'
+	lineageTag: 03de2411-753c-533a-ac36-bb6a659799b7
+
+	column 'Probability Band'
+		dataType: string
+		lineageTag: a1e4868a-6b7e-52f2-8bad-eefa64b17112
+		summarizeBy: none
+		sourceColumn: Probability Band
+		sortByColumn: 'Band Order'
+
+		annotation SummarizationSetBy = User
+
+	column 'Band Order'
+		dataType: int64
+		lineageTag: c8febeb7-dab8-5f71-ae50-83c4407d410d
+		summarizeBy: none
+		sourceColumn: Band Order
+
+		annotation SummarizationSetBy = User
+
+	column 'Lower Bound'
+		dataType: double
+		lineageTag: e28d9bc0-64b6-5e19-86df-90eb7cb4535a
+		summarizeBy: none
+		sourceColumn: Lower Bound
+
+		annotation SummarizationSetBy = User
+
+	column 'Upper Bound'
+		dataType: double
+		lineageTag: 37c4db7a-8718-5c2b-9dac-a3fbe93b1ca8
+		summarizeBy: none
+		sourceColumn: Upper Bound
+
+		annotation SummarizationSetBy = User
+
+	column 'Risk Category of Band'
+		dataType: string
+		lineageTag: 565896c7-2996-5391-ba12-dbff503608a9
+		summarizeBy: none
+		sourceColumn: Risk Category of Band
+
+		annotation SummarizationSetBy = User
+
+	partition 'Probability Band' = m
+		mode: import
+		source =
+				let
+				    Base = fnFraudBandDimension(#"Fraud Report Band Definitions"[Probability]),
+				    Threshold = #"Fraud Model Info"{0}[Decision Threshold],
+				    WithCategory = Table.AddColumn(Base, "Risk Category of Band", each
+				        if [Lower Bound] < 0.10 then "Low"
+				        else if [Lower Bound] < Threshold then "Moderate"
+				        else if [Lower Bound] < 0.75 then "High"
+				        else "Very High", type text)
+				in
+				    WithCategory
+
+	annotation PBI_ResultType = Table

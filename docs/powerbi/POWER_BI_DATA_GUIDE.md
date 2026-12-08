@@ -6,6 +6,13 @@ Phase 9.1 prepares data sources for a later Power BI implementation. No `.pbix` 
 
 > **Phase 9.7:** the Fraud Intelligence dashboard builds on `fraud_test_scored.csv`, `fraud_kpi_summary.csv` and `fraud_dataset_metadata.json`, and is specified in [`fraud/README.md`](fraud/README.md). It reuses the same theme, never relates fraud data to credit data, and has no composite score.
 
+> **Phase 9.8:** the combined Portfolio Intelligence report ([`portfolio/README.md`](portfolio/README.md)) reads the same exports as Phases 9.6 and 9.7, unchanged, through the same Power Query checks. It is a generated Power BI project (`.pbip`) that has been refreshed, queried and rendered in Power BI Desktop.
+>
+> - Credit and fraud keep separate fact tables, with no relationship between them.
+> - Each domain shows only its own held-out population: 6,483 applications and 56,746 transactions. The two are never added.
+> - No composite score exists.
+> - Before the first refresh on another machine, point the four path parameters (`CreditExportFolder`, `CreditModelMetadataFile`, `FraudExportFolder`, `FraudModelMetadataFile`) at that machine's `data/processed/powerbi` folder and `models/` metadata files.
+
 ## Local prerequisites
 
 - PostgreSQL connection details: host `localhost`, port `5432`, database `banking_risk_intelligence`, and a database role authorized to read the credit tables and create views. The repository's credit loader uses the `postgres` role. Supply the password through your local PostgreSQL/Power BI credential prompt; do not put passwords in this guide, SQL files, or source control.

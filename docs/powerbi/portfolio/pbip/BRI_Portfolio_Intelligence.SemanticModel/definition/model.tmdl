@@ -1,0 +1,45 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	discourageImplicitMeasures
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation PBI_QueryOrder = ["CreditExportFolder", "CreditModelMetadataFile", "Credit Report Band Definitions", "fnCreditBandDimension", "FraudExportFolder", "FraudModelMetadataFile", "Fraud Report Band Definitions", "fnFraudBandDimension", "Credit Loans", "Loan Grade", "Loan Purpose", "Home Ownership", "Prior Default", "Loan Outcome", "Model Partition", "Risk Tier", "Income Band", "Age Band", "Employment Band", "Loan Amount Band", "Loan-to-Income Band", "Interest Rate Band", "Score Band", "Credit Model Info", "Credit Model Metrics", "Credit Confusion Matrix Layout", "Credit Measures", "Fraud Transactions", "Actual Outcome", "Predicted Outcome", "Risk Category", "Probability Band", "Amount Band", "Fraud Model Info", "Fraud Benchmark KPIs", "Fraud Confusion Matrix Layout", "Fraud Measures", "Risk Domain", "Comparison Metric", "Portfolio Measures"]
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+ref table 'Credit Loans'
+ref table 'Loan Grade'
+ref table 'Loan Purpose'
+ref table 'Home Ownership'
+ref table 'Prior Default'
+ref table 'Loan Outcome'
+ref table 'Model Partition'
+ref table 'Risk Tier'
+ref table 'Income Band'
+ref table 'Age Band'
+ref table 'Employment Band'
+ref table 'Loan Amount Band'
+ref table 'Loan-to-Income Band'
+ref table 'Interest Rate Band'
+ref table 'Score Band'
+ref table 'Credit Model Info'
+ref table 'Credit Model Metrics'
+ref table 'Credit Confusion Matrix Layout'
+ref table 'Credit Measures'
+ref table 'Fraud Transactions'
+ref table 'Actual Outcome'
+ref table 'Predicted Outcome'
+ref table 'Risk Category'
+ref table 'Probability Band'
+ref table 'Amount Band'
+ref table 'Fraud Model Info'
+ref table 'Fraud Benchmark KPIs'
+ref table 'Fraud Confusion Matrix Layout'
+ref table 'Fraud Measures'
+ref table 'Risk Domain'
+ref table 'Comparison Metric'
+ref table 'Portfolio Measures'

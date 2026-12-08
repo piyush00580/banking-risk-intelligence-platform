@@ -1,0 +1,26 @@
+table 'Interest Rate Band'
+	lineageTag: c70aaddc-e331-576b-a9a0-19848e28cccc
+
+	column 'Interest Rate Band'
+		dataType: string
+		lineageTag: b0622185-8fa1-539b-bdbc-7489c8f3f390
+		summarizeBy: none
+		sourceColumn: Interest Rate Band
+		sortByColumn: 'Band Order'
+
+		annotation SummarizationSetBy = User
+
+	column 'Band Order'
+		dataType: int64
+		lineageTag: 98d6a082-ddc0-5868-8dd6-c522a8e8dde0
+		summarizeBy: none
+		sourceColumn: Band Order
+
+		annotation SummarizationSetBy = User
+
+	partition 'Interest Rate Band' = m
+		mode: import
+		source =
+				fnCreditBandDimension(#"Credit Report Band Definitions"[InterestRate])
+
+	annotation PBI_ResultType = Table

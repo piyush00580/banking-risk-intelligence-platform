@@ -1,0 +1,37 @@
+table 'Loan Purpose'
+	lineageTag: 690485eb-48e7-5b1a-a0db-6c5e176a4148
+
+	column 'Loan Purpose Code'
+		dataType: string
+		lineageTag: bb17c45a-e03e-51ae-a1ff-84312b0e4adf
+		summarizeBy: none
+		sourceColumn: Loan Purpose Code
+
+		annotation SummarizationSetBy = User
+
+	column 'Loan Purpose'
+		dataType: string
+		lineageTag: 1dee0bab-7ec7-576d-8bba-7dca8e48aac4
+		summarizeBy: none
+		sourceColumn: Loan Purpose
+		sortByColumn: 'Purpose Order'
+
+		annotation SummarizationSetBy = User
+
+	column 'Purpose Order'
+		dataType: int64
+		lineageTag: 228fbd4a-6d8f-53cd-9cb9-0820aeaa136f
+		summarizeBy: none
+		sourceColumn: Purpose Order
+
+		annotation SummarizationSetBy = User
+
+	partition 'Loan Purpose' = m
+		mode: import
+		source =
+				#table(type table [#"Loan Purpose Code" = text, #"Loan Purpose" = text, #"Purpose Order" = Int64.Type],
+				    {{"DEBTCONSOLIDATION", "Debt consolidation", 1}, {"EDUCATION", "Education", 2},
+				     {"HOMEIMPROVEMENT", "Home improvement", 3}, {"MEDICAL", "Medical", 4},
+				     {"PERSONAL", "Personal", 5}, {"VENTURE", "Venture", 6}})
+
+	annotation PBI_ResultType = Table

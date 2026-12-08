@@ -1,0 +1,319 @@
+// =====================================================================================
+// Portfolio Intelligence report — NEW DAX measures (Phase 9.8)
+//
+// The combined model reuses every Phase 9.6 credit measure (docs/powerbi/credit_risk/dax/
+// credit_measures.dax) and every Phase 9.7 fraud measure (docs/powerbi/fraud/dax/fraud_measures.dax)
+// unchanged, except for two measure names that would collide in one model (see DATA_MODEL.md):
+//   [Decision Threshold]  -> [Credit Decision Threshold] / [Fraud Decision Threshold]
+//   [Page Filter Notice]  -> [Credit Page Filter Notice] / [Fraud Page Filter Notice]
+// src/build_powerbi_portfolio_pbip.py applies those renames when it builds the PBIP project.
+//
+// This file holds only the measures that are new in Phase 9.8, all in 'Portfolio Measures'.
+//
+// RULES THESE MEASURES FOLLOW
+//   * No measure adds, averages or blends a credit figure with a fraud figure. There is no
+//     composite score and no combined population.
+//   * [Domain Metric Value] returns the figure of ONE domain: it calls that domain's own validated
+//     measure. With no single domain in context (a total row, or both domains selected) it returns
+//     BLANK, so a matrix total can never add the two domains.
+//   * The cross-domain tables ('Risk Domain', 'Comparison Metric') are disconnected. They cannot
+//     filter either fact table, and the domain measures they call are already isolated from report
+//     filters by Phase 9.6 / 9.7 design.
+//   * [Domain Isolation Check] proves at run time that no relationship path joins the two domains.
+//
+// "///" line format:  folder | format string | description
+// =====================================================================================
+DEFINE
+
+    // ---------------------------------------------------------------- Cross-domain comparison
+    /// Cross-Domain | General | The benchmark figure for the ONE Domain and ONE Metric in context, read from that domain's own measure. BLANK on totals and when both domains are in context, so domains are never added.
+    MEASURE 'Portfolio Measures'[Domain Metric Value] =
+        VAR DomainKey = SELECTEDVALUE ( 'Risk Domain'[Domain Key] )
+        VAR MetricKey = SELECTEDVALUE ( 'Comparison Metric'[Metric Key] )
+        RETURN
+            SWITCH (
+                DomainKey,
+                "credit",
+                    SWITCH (
+                        MetricKey,
+                        "population", [HO Applicants],
+                        "positives", [HO Observed Defaults],
+                        "prevalence", [HO Observed Default Rate],
+                        "threshold", [Credit Decision Threshold],
+                        "flagged", [HO True Positives] + [HO False Positives],
+                        "tp", [HO True Positives],
+                        "fp", [HO False Positives],
+                        "fn", [HO False Negatives],
+                        "tn", [HO True Negatives],
+                        "precision", [HO Precision],
+                        "recall", [HO Recall],
+                        "f1", [HO F1 Score],
+                        "roc_auc", [HO ROC-AUC],
+                        "pr_auc", [HO PR-AUC],
+                        "pr_auc_baseline", [HO Observed Default Rate]
+                    ),
+                "fraud",
+                    SWITCH (
+                        MetricKey,
+                        "population", [Total Test Transactions],
+                        "positives", [Actual Fraud Transactions],
+                        "prevalence", [Fraud Prevalence],
+                        "threshold", [Fraud Decision Threshold],
+                        "flagged", [Predicted Fraud Transactions],
+                        "tp", [True Positives],
+                        "fp", [False Positives],
+                        "fn", [False Negatives],
+                        "tn", [True Negatives],
+                        "precision", [Precision],
+                        "recall", [Recall],
+                        "f1", [F1 Score],
+                        "roc_auc", [ROC-AUC],
+                        "pr_auc", [PR-AUC],
+                        "pr_auc_baseline", [Fraud Prevalence]
+                    )
+            )
+
+    /// Cross-Domain | General | [Domain Metric Value] formatted with the metric's own display format (counts, percentages or a threshold). Text, so one matrix can mix formats without a dynamic format string.
+    MEASURE 'Portfolio Measures'[Domain Metric Display] =
+        VAR V = [Domain Metric Value]
+        VAR Fmt = SELECTEDVALUE ( 'Comparison Metric'[Display Format] )
+        RETURN
+            IF ( NOT ISBLANK ( V ) && NOT ISBLANK ( Fmt ), FORMAT ( V, Fmt ) )
+
+    /// Cross-Domain | General | Plain-language definition of the metric in context (tooltip text).
+    MEASURE 'Portfolio Measures'[Metric Definition] =
+        SELECTEDVALUE ( 'Comparison Metric'[Definition] )
+
+    /// Cross-Domain | General | States how far apart the two target prevalences are. A descriptive ratio of two separate rates, not a combined figure.
+    MEASURE 'Portfolio Measures'[Prevalence Context Note] =
+        VAR CreditRate = [HO Observed Default Rate]
+        VAR FraudRate = [Fraud Prevalence]
+        RETURN
+            "Defaults are " & FORMAT ( CreditRate, "0.00%" ) & " of held-out credit applications; frauds are "
+                & FORMAT ( FraudRate, "0.000%" ) & " of held-out card transactions, about "
+                & FORMAT ( DIVIDE ( CreditRate, FraudRate ), "#,0" )
+                & " times rarer. Precision, recall and PR-AUC depend on that balance, so equal-looking values do not mean equal difficulty."
+
+    // ---------------------------------------------------------------- Executive overview
+    /// Executive Overview | General | One-line population statement for the credit column of the overview page.
+    MEASURE 'Portfolio Measures'[Credit Population Note] =
+        FORMAT ( [HO Applicants], "#,0" ) & " held-out loan applications · "
+            & FORMAT ( [HO Observed Defaults], "#,0" ) & " observed defaults · threshold "
+            & FORMAT ( [Credit Decision Threshold], "0.00" )
+
+    /// Executive Overview | General | One-line population statement for the fraud column of the overview page.
+    MEASURE 'Portfolio Measures'[Fraud Population Note] =
+        FORMAT ( [Total Test Transactions], "#,0" ) & " held-out card transactions · "
+            & FORMAT ( [Actual Fraud Transactions], "#,0" ) & " observed frauds · threshold "
+            & FORMAT ( [Fraud Decision Threshold], "0.00" )
+
+    /// Executive Overview | General | States that the two evaluations are separate and never summed.
+    MEASURE 'Portfolio Measures'[Portfolio Scope Statement] =
+        "Two separate held-out evaluations: " & FORMAT ( [HO Applicants], "#,0" ) & " loan applications and "
+            & FORMAT ( [Total Test Transactions], "#,0" )
+            & " card transactions. They differ in unit, target and threshold, so their populations are never added and no combined score exists."
+
+    // ---------------------------------------------------------------- Checks
+    /// Checks | General | "Verified" when a filter on any dimension of one domain leaves the other domain's fact table untouched, the cross-domain tables filter neither fact table, and each domain's own filters still work (controls).
+    MEASURE 'Portfolio Measures'[Domain Isolation Check] =
+        VAR CreditAll = CALCULATE ( COUNTROWS ( 'Credit Loans' ), REMOVEFILTERS () )
+        VAR FraudAll = CALCULATE ( COUNTROWS ( 'Fraud Transactions' ), REMOVEFILTERS () )
+        -- Every fraud dimension filtered at once: credit rows must be unchanged.
+        VAR CreditUnderFraudFilters =
+            CALCULATE (
+                COUNTROWS ( 'Credit Loans' ),
+                REMOVEFILTERS (),
+                'Actual Outcome'[Actual Class] = 1,
+                'Predicted Outcome'[Predicted Class] = 1,
+                'Risk Category'[Risk Category Key] = "very_high",
+                'Probability Band'[Probability Band] = "0.90-1.00",
+                'Amount Band'[Amount Band] = "2,500+"
+            )
+        -- Credit dimensions filtered: fraud rows must be unchanged.
+        VAR FraudUnderCreditFilters =
+            CALCULATE (
+                COUNTROWS ( 'Fraud Transactions' ),
+                REMOVEFILTERS (),
+                'Loan Grade'[Loan Grade] = "G",
+                'Loan Outcome'[Loan Status] = 1,
+                'Model Partition'[Model Partition Key] = "train_in_sample",
+                'Risk Tier'[Risk Tier] = "Tier 3 (High Default Risk)",
+                'Score Band'[Score Band] = "0.95-1.00"
+            )
+        -- The cross-domain axis tables must filter neither fact table.
+        VAR CreditUnderDomainAxis =
+            CALCULATE ( COUNTROWS ( 'Credit Loans' ), REMOVEFILTERS (), 'Risk Domain'[Domain Key] = "fraud", 'Comparison Metric'[Metric Key] = "precision" )
+        VAR FraudUnderDomainAxis =
+            CALCULATE ( COUNTROWS ( 'Fraud Transactions' ), REMOVEFILTERS (), 'Risk Domain'[Domain Key] = "credit", 'Comparison Metric'[Metric Key] = "recall" )
+        -- Controls: each domain's own dimension DOES filter its own fact table.
+        VAR CreditControl = CALCULATE ( COUNTROWS ( 'Credit Loans' ), REMOVEFILTERS (), 'Loan Grade'[Loan Grade] = "G" )
+        VAR FraudControl = CALCULATE ( COUNTROWS ( 'Fraud Transactions' ), REMOVEFILTERS (), 'Actual Outcome'[Actual Class] = 1 )
+        VAR Isolated =
+            CreditUnderFraudFilters = CreditAll && FraudUnderCreditFilters = FraudAll
+                && CreditUnderDomainAxis = CreditAll && FraudUnderDomainAxis = FraudAll
+        VAR ControlsWork = CreditControl < CreditAll && FraudControl < FraudAll
+        RETURN
+            IF (
+                Isolated && ControlsWork,
+                "Verified: no filter path joins the credit and fraud tables (" & FORMAT ( CreditAll, "#,0" ) & " credit rows and "
+                    & FORMAT ( FraudAll, "#,0" ) & " fraud rows are unchanged by the other domain's filters)",
+                "MISMATCH: a filter on one domain changed the other domain's rows, or a domain's own filter had no effect. Check the model relationships before using this report."
+            )
+
+// =====================================================================================
+// VALIDATION QUERIES — src/verify_powerbi_portfolio_desktop_run.py compares the recorded results with
+// validation/expected_measure_values.json (src/build_powerbi_portfolio_reference.py).
+// tools/Invoke-PortfolioDesktopValidation.ps1 runs every query below, plus the Phase 9.6 and 9.7
+// validation queries, against the refreshed model inside Power BI Desktop.
+// =====================================================================================
+
+// P1. Executive overview  →  "credit.metrics" / "fraud.metrics"
+EVALUATE
+ROW (
+    "Credit Held-out Applicants", [HO Applicants],
+    "Credit Observed Defaults", [HO Observed Defaults],
+    "Credit Default Rate", [HO Observed Default Rate],
+    "Credit Threshold", [Credit Decision Threshold],
+    "Credit Precision", [HO Precision],
+    "Credit Recall", [HO Recall],
+    "Credit F1", [HO F1 Score],
+    "Credit ROC-AUC", [HO ROC-AUC],
+    "Credit PR-AUC", [HO PR-AUC],
+    "Fraud Test Transactions", [Total Test Transactions],
+    "Fraud Cases", [Actual Fraud Transactions],
+    "Fraud Prevalence", [Fraud Prevalence],
+    "Fraud Threshold", [Fraud Decision Threshold],
+    "Fraud Precision", [Precision],
+    "Fraud Recall", [Recall],
+    "Fraud F1", [F1 Score],
+    "Fraud ROC-AUC", [ROC-AUC],
+    "Fraud PR-AUC", [PR-AUC]
+)
+
+// P2. Cross-domain matrix  →  "cross_domain.matrix" (15 metrics x 2 domains = 30 rows)
+EVALUATE
+SUMMARIZECOLUMNS (
+    'Comparison Metric'[Metric Order],
+    'Comparison Metric'[Metric Key],
+    'Risk Domain'[Domain Key],
+    "Value", [Domain Metric Value],
+    "Display", [Domain Metric Display]
+)
+ORDER BY 'Comparison Metric'[Metric Order], 'Risk Domain'[Domain Key]
+
+// P3. No cross-domain total  →  every column must be BLANK
+EVALUATE
+ROW (
+    "Precision, no domain in context", CALCULATE ( [Domain Metric Value], 'Comparison Metric'[Metric Key] = "precision" ),
+    "Population, both domains in context",
+        CALCULATE ( [Domain Metric Value], 'Comparison Metric'[Metric Key] = "population", TREATAS ( { "credit", "fraud" }, 'Risk Domain'[Domain Key] ) ),
+    "Credit, no metric in context", CALCULATE ( [Domain Metric Value], 'Risk Domain'[Domain Key] = "credit" )
+)
+
+// P4. Domain isolation  →  "domain_separation". Credit columns must equal the unfiltered values in
+//     every fraud-filter row, fraud columns must equal them in every credit-filter row, and the
+//     "own-domain control" must change.
+EVALUATE
+UNION (
+    ROW (
+        "Scenario", "No filters",
+        "Credit Rows", COUNTROWS ( 'Credit Loans' ), "Credit Total Loans", [Total Loans], "Credit HO Applicants", [HO Applicants],
+        "Credit HO Precision", [HO Precision], "Fraud Rows", COUNTROWS ( 'Fraud Transactions' ),
+        "Fraud Test Transactions", [Total Test Transactions], "Fraud Precision", [Precision]
+    ),
+    CALCULATETABLE (
+        ROW (
+            "Scenario", "Fraud filters: Fraud + Flagged + Very High + 0.90-1.00 + 2,500+",
+            "Credit Rows", COUNTROWS ( 'Credit Loans' ), "Credit Total Loans", [Total Loans], "Credit HO Applicants", [HO Applicants],
+            "Credit HO Precision", [HO Precision], "Fraud Rows", COUNTROWS ( 'Fraud Transactions' ),
+            "Fraud Test Transactions", [Total Test Transactions], "Fraud Precision", [Precision]
+        ),
+        TREATAS ( { 1 }, 'Actual Outcome'[Actual Class] ),
+        TREATAS ( { 1 }, 'Predicted Outcome'[Predicted Class] ),
+        TREATAS ( { "very_high" }, 'Risk Category'[Risk Category Key] ),
+        TREATAS ( { "0.90-1.00" }, 'Probability Band'[Probability Band] ),
+        TREATAS ( { "2,500+" }, 'Amount Band'[Amount Band] )
+    ),
+    CALCULATETABLE (
+        ROW (
+            "Scenario", "Credit filters: Grade G + Default + training partition",
+            "Credit Rows", COUNTROWS ( 'Credit Loans' ), "Credit Total Loans", [Total Loans], "Credit HO Applicants", [HO Applicants],
+            "Credit HO Precision", [HO Precision], "Fraud Rows", COUNTROWS ( 'Fraud Transactions' ),
+            "Fraud Test Transactions", [Total Test Transactions], "Fraud Precision", [Precision]
+        ),
+        TREATAS ( { "G" }, 'Loan Grade'[Loan Grade] ),
+        TREATAS ( { 1 }, 'Loan Outcome'[Loan Status] ),
+        TREATAS ( { "train_in_sample" }, 'Model Partition'[Model Partition Key] )
+    ),
+    CALCULATETABLE (
+        ROW (
+            "Scenario", "Cross-domain axis: Domain = fraud, Metric = precision",
+            "Credit Rows", COUNTROWS ( 'Credit Loans' ), "Credit Total Loans", [Total Loans], "Credit HO Applicants", [HO Applicants],
+            "Credit HO Precision", [HO Precision], "Fraud Rows", COUNTROWS ( 'Fraud Transactions' ),
+            "Fraud Test Transactions", [Total Test Transactions], "Fraud Precision", [Precision]
+        ),
+        TREATAS ( { "fraud" }, 'Risk Domain'[Domain Key] ),
+        TREATAS ( { "precision" }, 'Comparison Metric'[Metric Key] )
+    )
+)
+
+// P5. Credit page population: the page filter Model Partition = held_out_test  →  "credit.page"
+EVALUATE
+CALCULATETABLE (
+    ROW (
+        "Total Loans", [Total Loans],
+        "Defaulted Loans", [Defaulted Loans],
+        "Non-defaulted Loans", [Non-defaulted Loans],
+        "Default Rate", [Default Rate],
+        "Average Predicted Default Probability", [Average Predicted Default Probability],
+        "HO Applicants", [HO Applicants]
+    ),
+    TREATAS ( { "held_out_test" }, 'Model Partition'[Model Partition Key] )
+)
+
+// P6. Credit page: default rate by grade and by tier under the held-out page filter  →  "credit.page"
+EVALUATE
+CALCULATETABLE (
+    SUMMARIZECOLUMNS ( 'Loan Grade'[Loan Grade], "Total Loans", [Total Loans], "Default Rate", [Default Rate] ),
+    TREATAS ( { "held_out_test" }, 'Model Partition'[Model Partition Key] )
+)
+ORDER BY 'Loan Grade'[Loan Grade]
+
+EVALUATE
+CALCULATETABLE (
+    SUMMARIZECOLUMNS (
+        'Risk Tier'[Risk Tier],
+        "Total Loans", [Total Loans],
+        "Share of Loans", [Share of Loans],
+        "Default Rate", [Default Rate],
+        "HO Loans in Score Band", [HO Loans in Score Band]
+    ),
+    TREATAS ( { "held_out_test" }, 'Model Partition'[Model Partition Key] )
+)
+ORDER BY 'Risk Tier'[Risk Tier]
+
+EVALUATE
+CALCULATETABLE (
+    SUMMARIZECOLUMNS ( 'Loan Outcome'[Outcome], "Total Loans", [Total Loans] ),
+    TREATAS ( { "held_out_test" }, 'Model Partition'[Model Partition Key] )
+)
+ORDER BY 'Loan Outcome'[Outcome]
+
+// P7. Built-in checks  →  each must start with "Verified" / "Tier rules match" / "Threshold 0.35 matches"
+EVALUATE
+ROW (
+    "Domain Isolation Check", [Domain Isolation Check],
+    "HO Metrics Check", [HO Metrics Check],
+    "Tier Rule Check", [Tier Rule Check],
+    "Benchmark KPI Check", [Benchmark KPI Check],
+    "Threshold Check", [Threshold Check]
+)
+
+// P8. Text measures shown on the overview and cross-domain pages  →  "cross_domain.texts"
+EVALUATE
+ROW (
+    "Credit Population Note", [Credit Population Note],
+    "Fraud Population Note", [Fraud Population Note],
+    "Portfolio Scope Statement", [Portfolio Scope Statement],
+    "Prevalence Context Note", [Prevalence Context Note]
+)

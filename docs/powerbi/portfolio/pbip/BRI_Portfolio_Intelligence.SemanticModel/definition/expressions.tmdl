@@ -1,0 +1,96 @@
+expression 'CreditExportFolder' = "C:\Users\Admin\banking-risk-intelligence-platform\data\processed\powerbi" meta [IsParameterQuery = true, Type = "Text", IsParameterQueryRequired = true]
+	lineageTag: 67f97308-9561-58a3-a480-6fab00ca6d86
+
+	annotation PBI_ResultType = Text
+
+expression 'CreditModelMetadataFile' = "C:\Users\Admin\banking-risk-intelligence-platform\models\credit_risk_metadata.json" meta [IsParameterQuery = true, Type = "Text", IsParameterQueryRequired = true]
+	lineageTag: 6577876a-b502-5450-9745-a3400155394e
+
+	annotation PBI_ResultType = Text
+
+expression 'Credit Report Band Definitions' =
+		[
+		    Income = [Column = "Annual Income", Band = "Income Band",
+		        Edges = {25000, 50000, 100000},
+		        Labels = {"Under 25k", "25k-<50k", "50k-<100k", "100k+"}],
+		    Age = [Column = "Applicant Age", Band = "Age Band",
+		        Edges = {25, 35, 45, 55},
+		        Labels = {"Under 25", "25-34", "35-44", "45-54", "55+"}],
+		    Employment = [Column = "Employment Length (Years)", Band = "Employment Band",
+		        Edges = {1, 3, 6, 10},
+		        Labels = {"Under 1 year", "1-2 years", "3-5 years", "6-9 years", "10+ years"}],
+		    LoanAmount = [Column = "Loan Amount", Band = "Loan Amount Band",
+		        Edges = {5000, 10000, 15000, 20000},
+		        Labels = {"Under 5k", "5k-<10k", "10k-<15k", "15k-<20k", "20k+"}],
+		    LoanToIncome = [Column = "Loan-to-Income Ratio", Band = "Loan-to-Income Band",
+		        Edges = {0.10, 0.20, 0.30, 0.40},
+		        Labels = {"Under 10%", "10%-<20%", "20%-<30%", "30%-<40%", "40%+"}],
+		    InterestRate = [Column = "Interest Rate (%)", Band = "Interest Rate Band",
+		        Edges = {8, 11, 14, 17},
+		        Labels = {"Under 8%", "8%-<11%", "11%-<14%", "14%-<17%", "17%+"}],
+		    Score = [Column = "Predicted Default Probability", Band = "Score Band",
+		        Edges = {0.05, 0.10, 0.15, 0.20, 0.25, 0.30, 0.35, 0.40, 0.45, 0.50,
+		                 0.55, 0.60, 0.65, 0.70, 0.75, 0.80, 0.85, 0.90, 0.95},
+		        Labels = {"0.00-0.05", "0.05-0.10", "0.10-0.15", "0.15-0.20", "0.20-0.25",
+		                  "0.25-0.30", "0.30-0.35", "0.35-0.40", "0.40-0.45", "0.45-0.50",
+		                  "0.50-0.55", "0.55-0.60", "0.60-0.65", "0.65-0.70", "0.70-0.75",
+		                  "0.75-0.80", "0.80-0.85", "0.85-0.90", "0.90-0.95", "0.95-1.00"}]
+		]
+	lineageTag: 1457d8ed-69f3-5f13-94c4-55eaea6089c4
+
+	annotation PBI_ResultType = Record
+
+expression 'fnCreditBandDimension' =
+		(def as record) as table =>
+		let
+		    Labels = def[Labels] & {"Not recorded"},
+		    Built = Table.FromColumns({Labels, List.Numbers(1, List.Count(Labels))}, {def[Band], "Band Order"}),
+		    Typed = Table.TransformColumnTypes(Built, {{def[Band], type text}, {"Band Order", Int64.Type}})
+		in
+		    Typed
+	lineageTag: 8ab1ab2f-f56d-587d-b70e-6ea1fc2625a8
+
+	annotation PBI_ResultType = Function
+
+expression 'FraudExportFolder' = "C:\Users\Admin\banking-risk-intelligence-platform\data\processed\powerbi" meta [IsParameterQuery = true, Type = "Text", IsParameterQueryRequired = true]
+	lineageTag: e11dd30e-d407-511e-a003-ba2bd1f2c3ea
+
+	annotation PBI_ResultType = Text
+
+expression 'FraudModelMetadataFile' = "C:\Users\Admin\banking-risk-intelligence-platform\models\fraud_detection_metadata.json" meta [IsParameterQuery = true, Type = "Text", IsParameterQueryRequired = true]
+	lineageTag: 41ec1e1f-a13c-5a49-8416-636640b37ac8
+
+	annotation PBI_ResultType = Text
+
+expression 'Fraud Report Band Definitions' =
+		[
+		    Probability = [Column = "Fraud Probability", Band = "Probability Band", Top = 1,
+		        Edges = {0.001, 0.01, 0.05, 0.10, 0.20, 0.35, 0.50, 0.75, 0.90},
+		        Labels = {"0.000-<0.001", "0.001-<0.01", "0.01-<0.05", "0.05-<0.10", "0.10-<0.20",
+		                  "0.20-<0.35", "0.35-<0.50", "0.50-<0.75", "0.75-<0.90", "0.90-1.00"}],
+		    Amount = [Column = "Transaction Amount", Band = "Amount Band", Top = null,
+		        Edges = {1, 5, 10, 25, 50, 100, 250, 500, 1000, 2500},
+		        Labels = {"Under 1", "1-<5", "5-<10", "10-<25", "25-<50", "50-<100", "100-<250",
+		                  "250-<500", "500-<1,000", "1,000-<2,500", "2,500+"}]
+		]
+	lineageTag: 1edd0914-d0ed-5850-a6fc-8a77c6877b6b
+
+	annotation PBI_ResultType = Record
+
+expression 'fnFraudBandDimension' =
+		(def as record) as table =>
+		let
+		    Labels = def[Labels],
+		    Rows = List.Transform(List.Positions(Labels), (i) =>
+		        {Labels{i}, i + 1,
+		         if i = 0 then 0 else def[Edges]{i - 1},
+		         if i = List.Count(def[Edges]) then def[Top] else def[Edges]{i}}),
+		    Result = #table(
+		        type table [Band = text, #"Band Order" = Int64.Type, #"Lower Bound" = number, #"Upper Bound" = nullable number],
+		        Rows),
+		    Named = Table.RenameColumns(Result, {{"Band", def[Band]}})
+		in
+		    Named
+	lineageTag: 3b126e0c-ae3c-572a-adca-02f9aa1e3dce
+
+	annotation PBI_ResultType = Function
