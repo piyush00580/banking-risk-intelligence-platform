@@ -1,0 +1,2075 @@
+{
+    "_about":  "Recorded by docs/powerbi/portfolio/tools/Invoke-PortfolioDesktopValidation.ps1 from a real Power BI Desktop session. Compare with expected values using src/verify_powerbi_portfolio_desktop_run.py.",
+    "recorded_at_utc":  "2026-12-08T11:17:25Z",
+    "power_bi_desktop_version":  "2.160.1151.0 (26.11)+fa98583fc25e3043c51ca825580d994cef5089a2",
+    "analysis_services_version":  "17.0.97.16",
+    "project":  "docs/powerbi/portfolio/pbip/BRI_Portfolio_Intelligence.pbip",
+    "model":  {
+                  "tables":  32,
+                  "measures":  120,
+                  "relationships":  19
+              },
+    "refresh":  {
+                    "status":  "succeeded",
+                    "seconds":  101.4
+                },
+    "row_counts":  {
+                       "Comparison Metric":  15,
+                       "Credit Loans":  32411,
+                       "Risk Domain":  2,
+                       "Fraud Transactions":  56746
+                   },
+    "queries":  [
+                    {
+                        "id":  "credit_01",
+                        "domain":  "credit",
+                        "label":  "1. Unfiltered portfolio KPIs  →  \"portfolio_unfiltered\"",
+                        "source":  "docs/powerbi/credit_risk/dax/credit_measures.dax",
+                        "status":  "ok",
+                        "columns":  [
+                                        "[Total Loans]",
+                                        "[Total Loan Amount]",
+                                        "[Average Loan Amount]",
+                                        "[Defaulted Loans]",
+                                        "[Non-defaulted Loans]",
+                                        "[Default Rate]",
+                                        "[Average Interest Rate]",
+                                        "[Loans with Interest Rate]",
+                                        "[Average Annual Income]",
+                                        "[Median Annual Income]",
+                                        "[Average Loan-to-Income Ratio]"
+                                    ],
+                        "rows":  [
+                                     [
+                                         32411,
+                                         310937900,
+                                         9593.591681836413,
+                                         7089,
+                                         25322,
+                                         0.21872203881398292,
+                                         0.11017117031074124,
+                                         29317,
+                                         65897.955169541208,
+                                         55000,
+                                         0.17025886273178858
+                                     ]
+                                 ],
+                        "milliseconds":  119
+                    },
+                    {
+                        "id":  "credit_02",
+                        "domain":  "credit",
+                        "label":  "2. Default rate by grade and by risk tier  →  \"portfolio_breakdowns\"",
+                        "source":  "docs/powerbi/credit_risk/dax/credit_measures.dax",
+                        "status":  "ok",
+                        "columns":  [
+                                        "Loan Grade[Loan Grade]",
+                                        "[Total Loans]",
+                                        "[Total Loan Amount]",
+                                        "[Default Rate]"
+                                    ],
+                        "rows":  [
+                                     [
+                                         "A",
+                                         10703,
+                                         91464650,
+                                         0.099598243483135576
+                                     ],
+                                     [
+                                         "B",
+                                         10384,
+                                         103742875,
+                                         0.16323189522342066
+                                     ],
+                                     [
+                                         "C",
+                                         6436,
+                                         59343250,
+                                         0.20758234928527036
+                                     ],
+                                     [
+                                         "D",
+                                         3620,
+                                         39297850,
+                                         0.59060773480662987
+                                     ],
+                                     [
+                                         "E",
+                                         963,
+                                         12441875,
+                                         0.64485981308411211
+                                     ],
+                                     [
+                                         "F",
+                                         241,
+                                         3546875,
+                                         0.70539419087136934
+                                     ],
+                                     [
+                                         "G",
+                                         64,
+                                         1100525,
+                                         0.984375
+                                     ]
+                                 ],
+                        "milliseconds":  29
+                    },
+                    {
+                        "id":  "credit_03",
+                        "domain":  "credit",
+                        "label":  "",
+                        "source":  "docs/powerbi/credit_risk/dax/credit_measures.dax",
+                        "status":  "ok",
+                        "columns":  [
+                                        "Risk Tier[Risk Tier]",
+                                        "Model Partition[Population]",
+                                        "[Total Loans]",
+                                        "[Default Rate]"
+                                    ],
+                        "rows":  [
+                                     [
+                                         "Tier 1 (Prime)",
+                                         "Held-out test",
+                                         4530,
+                                         0.043267108167770421
+                                     ],
+                                     [
+                                         "Tier 1 (Prime)",
+                                         "Training (in-sample)",
+                                         18185,
+                                         0.035523783337915865
+                                     ],
+                                     [
+                                         "Tier 2 (Moderate)",
+                                         "Held-out test",
+                                         874,
+                                         0.21853546910755148
+                                     ],
+                                     [
+                                         "Tier 2 (Moderate)",
+                                         "Training (in-sample)",
+                                         3425,
+                                         0.23854014598540146
+                                     ],
+                                     [
+                                         "Tier 3 (High Default Risk)",
+                                         "Held-out test",
+                                         1079,
+                                         0.95551436515291932
+                                     ],
+                                     [
+                                         "Tier 3 (High Default Risk)",
+                                         "Training (in-sample)",
+                                         4318,
+                                         0.97452524316813338
+                                     ]
+                                 ],
+                        "milliseconds":  15
+                    },
+                    {
+                        "id":  "credit_04",
+                        "domain":  "credit",
+                        "label":  "3. Held-out filter isolation  →  \"held_out_filter_isolation\" in expected_measure_values.json.",
+                        "source":  "docs/powerbi/credit_risk/dax/credit_measures.dax",
+                        "status":  "ok",
+                        "columns":  [
+                                        "[Scenario]",
+                                        "[Portfolio Loans (control, must change)]",
+                                        "[HO Applicants]",
+                                        "[HO TP]",
+                                        "[HO FP]",
+                                        "[HO FN]",
+                                        "[HO TN]",
+                                        "[HO Precision]",
+                                        "[HO Recall]",
+                                        "[HO F1]",
+                                        "[HO ROC-AUC]",
+                                        "[HO PR-AUC]"
+                                    ],
+                        "rows":  [
+                                     [
+                                         "No filters",
+                                         32411,
+                                         6483,
+                                         1031,
+                                         48,
+                                         387,
+                                         5017,
+                                         0.95551436515291932,
+                                         0.72708039492242593,
+                                         0.82579094913896667,
+                                         0.9409,
+                                         0.8955
+                                     ],
+                                     [
+                                         "Loan Grade D",
+                                         3620,
+                                         6483,
+                                         1031,
+                                         48,
+                                         387,
+                                         5017,
+                                         0.95551436515291932,
+                                         0.72708039492242593,
+                                         0.82579094913896667,
+                                         0.9409,
+                                         0.8955
+                                     ],
+                                     [
+                                         "Rent home ownership",
+                                         16375,
+                                         6483,
+                                         1031,
+                                         48,
+                                         387,
+                                         5017,
+                                         0.95551436515291932,
+                                         0.72708039492242593,
+                                         0.82579094913896667,
+                                         0.9409,
+                                         0.8955
+                                     ],
+                                     [
+                                         "Income band under 25k",
+                                         2225,
+                                         6483,
+                                         1031,
+                                         48,
+                                         387,
+                                         5017,
+                                         0.95551436515291932,
+                                         0.72708039492242593,
+                                         0.82579094913896667,
+                                         0.9409,
+                                         0.8955
+                                     ],
+                                     [
+                                         "Tier 3",
+                                         5397,
+                                         6483,
+                                         1031,
+                                         48,
+                                         387,
+                                         5017,
+                                         0.95551436515291932,
+                                         0.72708039492242593,
+                                         0.82579094913896667,
+                                         0.9409,
+                                         0.8955
+                                     ],
+                                     [
+                                         "Training partition",
+                                         25928,
+                                         6483,
+                                         1031,
+                                         48,
+                                         387,
+                                         5017,
+                                         0.95551436515291932,
+                                         0.72708039492242593,
+                                         0.82579094913896667,
+                                         0.9409,
+                                         0.8955
+                                     ],
+                                     [
+                                         "Score band 0.95-1.00 + Default outcome",
+                                         3441,
+                                         6483,
+                                         1031,
+                                         48,
+                                         387,
+                                         5017,
+                                         0.95551436515291932,
+                                         0.72708039492242593,
+                                         0.82579094913896667,
+                                         0.9409,
+                                         0.8955
+                                     ],
+                                     [
+                                         "Grade D + Rent + Tier 3 + annual income \u003c 25,000",
+                                         179,
+                                         6483,
+                                         1031,
+                                         48,
+                                         387,
+                                         5017,
+                                         0.95551436515291932,
+                                         0.72708039492242593,
+                                         0.82579094913896667,
+                                         0.9409,
+                                         0.8955
+                                     ]
+                                 ],
+                        "milliseconds":  225
+                    },
+                    {
+                        "id":  "credit_05",
+                        "domain":  "credit",
+                        "label":  "4. Built-in checks  →  both must start with \"Verified\" / \"Tier rules match\"",
+                        "source":  "docs/powerbi/credit_risk/dax/credit_measures.dax",
+                        "status":  "ok",
+                        "columns":  [
+                                        "[HO Metrics Check]",
+                                        "[Tier Rule Check]"
+                                    ],
+                        "rows":  [
+                                     [
+                                         "Verified: confusion matrix, precision, recall and F1 recomputed from the 6,483 held-out rows match models/credit_risk_metadata.json",
+                                         "Tier rules match the saved threshold 0.45"
+                                     ]
+                                 ],
+                        "milliseconds":  93
+                    },
+                    {
+                        "id":  "credit_06",
+                        "domain":  "credit",
+                        "label":  "5. Held-out score distribution  →  \"score_bands_0_05\". Three runs; each must list the same 20",
+                        "source":  "docs/powerbi/credit_risk/dax/credit_measures.dax",
+                        "status":  "ok",
+                        "columns":  [
+                                        "Score Band[Score Band]",
+                                        "[Is Total]",
+                                        "[HO Loans]",
+                                        "[HO Default Rate]"
+                                    ],
+                        "rows":  [
+                                     [
+                                         "0.00-0.05",
+                                         false,
+                                         2525,
+                                         0.018217821782178217
+                                     ],
+                                     [
+                                         "0.05-0.10",
+                                         false,
+                                         1380,
+                                         0.055072463768115941
+                                     ],
+                                     [
+                                         "0.10-0.15",
+                                         false,
+                                         625,
+                                         0.1184
+                                     ],
+                                     [
+                                         "0.15-0.20",
+                                         false,
+                                         408,
+                                         0.17156862745098039
+                                     ],
+                                     [
+                                         "0.20-0.25",
+                                         false,
+                                         218,
+                                         0.1834862385321101
+                                     ],
+                                     [
+                                         "0.25-0.30",
+                                         false,
+                                         106,
+                                         0.32075471698113206
+                                     ],
+                                     [
+                                         "0.30-0.35",
+                                         false,
+                                         47,
+                                         0.27659574468085107
+                                     ],
+                                     [
+                                         "0.35-0.40",
+                                         false,
+                                         58,
+                                         0.27586206896551724
+                                     ],
+                                     [
+                                         "0.40-0.45",
+                                         false,
+                                         37,
+                                         0.48648648648648651
+                                     ],
+                                     [
+                                         "0.45-0.50",
+                                         false,
+                                         23,
+                                         0.30434782608695654
+                                     ],
+                                     [
+                                         "0.50-0.55",
+                                         false,
+                                         15,
+                                         0.53333333333333333
+                                     ],
+                                     [
+                                         "0.55-0.60",
+                                         false,
+                                         9,
+                                         0.44444444444444442
+                                     ],
+                                     [
+                                         "0.60-0.65",
+                                         false,
+                                         14,
+                                         0.5
+                                     ],
+                                     [
+                                         "0.65-0.70",
+                                         false,
+                                         5,
+                                         0.6
+                                     ],
+                                     [
+                                         "0.70-0.75",
+                                         false,
+                                         16,
+                                         0.875
+                                     ],
+                                     [
+                                         "0.75-0.80",
+                                         false,
+                                         37,
+                                         0.918918918918919
+                                     ],
+                                     [
+                                         "0.80-0.85",
+                                         false,
+                                         55,
+                                         0.90909090909090906
+                                     ],
+                                     [
+                                         "0.85-0.90",
+                                         false,
+                                         67,
+                                         0.9850746268656716
+                                     ],
+                                     [
+                                         "0.90-0.95",
+                                         false,
+                                         157,
+                                         1
+                                     ],
+                                     [
+                                         "0.95-1.00",
+                                         false,
+                                         681,
+                                         1
+                                     ],
+                                     [
+                                         null,
+                                         true,
+                                         6483,
+                                         0.2187258985037791
+                                     ]
+                                 ],
+                        "milliseconds":  53
+                    },
+                    {
+                        "id":  "credit_07",
+                        "domain":  "credit",
+                        "label":  "",
+                        "source":  "docs/powerbi/credit_risk/dax/credit_measures.dax",
+                        "status":  "ok",
+                        "columns":  [
+                                        "Score Band[Score Band]",
+                                        "[Is Total]",
+                                        "[HO Loans]"
+                                    ],
+                        "rows":  [
+                                     [
+                                         "0.00-0.05",
+                                         false,
+                                         2525
+                                     ],
+                                     [
+                                         "0.05-0.10",
+                                         false,
+                                         1380
+                                     ],
+                                     [
+                                         "0.10-0.15",
+                                         false,
+                                         625
+                                     ],
+                                     [
+                                         "0.15-0.20",
+                                         false,
+                                         408
+                                     ],
+                                     [
+                                         "0.20-0.25",
+                                         false,
+                                         218
+                                     ],
+                                     [
+                                         "0.25-0.30",
+                                         false,
+                                         106
+                                     ],
+                                     [
+                                         "0.30-0.35",
+                                         false,
+                                         47
+                                     ],
+                                     [
+                                         "0.35-0.40",
+                                         false,
+                                         58
+                                     ],
+                                     [
+                                         "0.40-0.45",
+                                         false,
+                                         37
+                                     ],
+                                     [
+                                         "0.45-0.50",
+                                         false,
+                                         23
+                                     ],
+                                     [
+                                         "0.50-0.55",
+                                         false,
+                                         15
+                                     ],
+                                     [
+                                         "0.55-0.60",
+                                         false,
+                                         9
+                                     ],
+                                     [
+                                         "0.60-0.65",
+                                         false,
+                                         14
+                                     ],
+                                     [
+                                         "0.65-0.70",
+                                         false,
+                                         5
+                                     ],
+                                     [
+                                         "0.70-0.75",
+                                         false,
+                                         16
+                                     ],
+                                     [
+                                         "0.75-0.80",
+                                         false,
+                                         37
+                                     ],
+                                     [
+                                         "0.80-0.85",
+                                         false,
+                                         55
+                                     ],
+                                     [
+                                         "0.85-0.90",
+                                         false,
+                                         67
+                                     ],
+                                     [
+                                         "0.90-0.95",
+                                         false,
+                                         157
+                                     ],
+                                     [
+                                         "0.95-1.00",
+                                         false,
+                                         681
+                                     ],
+                                     [
+                                         null,
+                                         true,
+                                         6483
+                                     ]
+                                 ],
+                        "milliseconds":  25
+                    },
+                    {
+                        "id":  "credit_08",
+                        "domain":  "credit",
+                        "label":  "5c. Axis context is preserved where the visual groups by tier: Tier 1 4,530 · Tier 2 874 · Tier 3 1,079.",
+                        "source":  "docs/powerbi/credit_risk/dax/credit_measures.dax",
+                        "status":  "ok",
+                        "columns":  [
+                                        "Risk Tier[Risk Tier]",
+                                        "[Is Total]",
+                                        "[HO Loans]"
+                                    ],
+                        "rows":  [
+                                     [
+                                         "Tier 1 (Prime)",
+                                         false,
+                                         4530
+                                     ],
+                                     [
+                                         "Tier 2 (Moderate)",
+                                         false,
+                                         874
+                                     ],
+                                     [
+                                         "Tier 3 (High Default Risk)",
+                                         false,
+                                         1079
+                                     ],
+                                     [
+                                         null,
+                                         true,
+                                         6483
+                                     ]
+                                 ],
+                        "milliseconds":  24
+                    },
+                    {
+                        "id":  "fraud_09",
+                        "domain":  "fraud",
+                        "label":  "1. Benchmark overview  →  \"benchmark_overview\"",
+                        "source":  "docs/powerbi/fraud/dax/fraud_measures.dax",
+                        "status":  "ok",
+                        "columns":  [
+                                        "[Total Test Transactions]",
+                                        "[Actual Fraud Transactions]",
+                                        "[Legitimate Transactions]",
+                                        "[Fraud Prevalence]",
+                                        "[Predicted Fraud Transactions]",
+                                        "[Predicted Legitimate Transactions]",
+                                        "[Average Fraud Probability]",
+                                        "[Average Transaction Amount]",
+                                        "[Median Transaction Amount]"
+                                    ],
+                        "rows":  [
+                                     [
+                                         56746,
+                                         95,
+                                         56651,
+                                         0.0016741268107003137,
+                                         73,
+                                         56673,
+                                         0.0013723803577638486,
+                                         88.814933211151455,
+                                         21.585
+                                     ]
+                                 ],
+                        "milliseconds":  77
+                    },
+                    {
+                        "id":  "fraud_10",
+                        "domain":  "fraud",
+                        "label":  "2. Classification performance  →  \"classification_performance\"",
+                        "source":  "docs/powerbi/fraud/dax/fraud_measures.dax",
+                        "status":  "ok",
+                        "columns":  [
+                                        "[True Positives]",
+                                        "[False Positives]",
+                                        "[True Negatives]",
+                                        "[False Negatives]",
+                                        "[Precision]",
+                                        "[Recall]",
+                                        "[F1 Score]",
+                                        "[False Positive Rate]",
+                                        "[False Negative Rate]",
+                                        "[Specificity]",
+                                        "[PR-AUC]",
+                                        "[ROC-AUC]",
+                                        "[Decision Threshold]"
+                                    ],
+                        "rows":  [
+                                     [
+                                         71,
+                                         2,
+                                         56649,
+                                         24,
+                                         0.9726027397260274,
+                                         0.74736842105263157,
+                                         0.84523809523809523,
+                                         3.5303878131012692E-05,
+                                         0.25263157894736843,
+                                         0.999964696121869,
+                                         0.8297313133,
+                                         0.9724761676,
+                                         0.35
+                                     ]
+                                 ],
+                        "milliseconds":  83
+                    },
+                    {
+                        "id":  "fraud_11",
+                        "domain":  "fraud",
+                        "label":  "3. Benchmark filter isolation  →  \"filter_isolation\" in expected_measure_values.json.",
+                        "source":  "docs/powerbi/fraud/dax/fraud_measures.dax",
+                        "status":  "ok",
+                        "columns":  [
+                                        "[Scenario]",
+                                        "[Rows under filter (control, must change)]",
+                                        "[Total Test Transactions]",
+                                        "[Actual Fraud]",
+                                        "[Low Risk]",
+                                        "[TP]",
+                                        "[FP]",
+                                        "[TN]",
+                                        "[FN]",
+                                        "[Precision]",
+                                        "[Recall]",
+                                        "[F1]",
+                                        "[Specificity]",
+                                        "[Average Amount]"
+                                    ],
+                        "rows":  [
+                                     [
+                                         "No filters",
+                                         56746,
+                                         56746,
+                                         95,
+                                         56664,
+                                         71,
+                                         2,
+                                         56649,
+                                         24,
+                                         0.9726027397260274,
+                                         0.74736842105263157,
+                                         0.84523809523809523,
+                                         0.999964696121869,
+                                         88.814933211151455
+                                     ],
+                                     [
+                                         "Actual outcome Fraud",
+                                         95,
+                                         56746,
+                                         95,
+                                         56664,
+                                         71,
+                                         2,
+                                         56649,
+                                         24,
+                                         0.9726027397260274,
+                                         0.74736842105263157,
+                                         0.84523809523809523,
+                                         0.999964696121869,
+                                         88.814933211151455
+                                     ],
+                                     [
+                                         "Predicted outcome Flagged as fraud",
+                                         73,
+                                         56746,
+                                         95,
+                                         56664,
+                                         71,
+                                         2,
+                                         56649,
+                                         24,
+                                         0.9726027397260274,
+                                         0.74736842105263157,
+                                         0.84523809523809523,
+                                         0.999964696121869,
+                                         88.814933211151455
+                                     ],
+                                     [
+                                         "Risk category Very High",
+                                         70,
+                                         56746,
+                                         95,
+                                         56664,
+                                         71,
+                                         2,
+                                         56649,
+                                         24,
+                                         0.9726027397260274,
+                                         0.74736842105263157,
+                                         0.84523809523809523,
+                                         0.999964696121869,
+                                         88.814933211151455
+                                     ],
+                                     [
+                                         "Probability band 0.000-\u003c0.001",
+                                         55816,
+                                         56746,
+                                         95,
+                                         56664,
+                                         71,
+                                         2,
+                                         56649,
+                                         24,
+                                         0.9726027397260274,
+                                         0.74736842105263157,
+                                         0.84523809523809523,
+                                         0.999964696121869,
+                                         88.814933211151455
+                                     ],
+                                     [
+                                         "Amount band 2,500+",
+                                         90,
+                                         56746,
+                                         95,
+                                         56664,
+                                         71,
+                                         2,
+                                         56649,
+                                         24,
+                                         0.9726027397260274,
+                                         0.74736842105263157,
+                                         0.84523809523809523,
+                                         0.999964696121869,
+                                         88.814933211151455
+                                     ],
+                                     [
+                                         "Transaction amount under 1 (fact column)",
+                                         3418,
+                                         56746,
+                                         95,
+                                         56664,
+                                         71,
+                                         2,
+                                         56649,
+                                         24,
+                                         0.9726027397260274,
+                                         0.74736842105263157,
+                                         0.84523809523809523,
+                                         0.999964696121869,
+                                         88.814933211151455
+                                     ],
+                                     [
+                                         "Fraud + Not flagged + Low + amount band 1-\u003c5",
+                                         7,
+                                         56746,
+                                         95,
+                                         56664,
+                                         71,
+                                         2,
+                                         56649,
+                                         24,
+                                         0.9726027397260274,
+                                         0.74736842105263157,
+                                         0.84523809523809523,
+                                         0.999964696121869,
+                                         88.814933211151455
+                                     ]
+                                 ],
+                        "milliseconds":  432
+                    },
+                    {
+                        "id":  "fraud_12",
+                        "domain":  "fraud",
+                        "label":  "4. Built-in checks  →  must start with \"Verified\" and \"Threshold 0.35 matches\"",
+                        "source":  "docs/powerbi/fraud/dax/fraud_measures.dax",
+                        "status":  "ok",
+                        "columns":  [
+                                        "[Benchmark KPI Check]",
+                                        "[Threshold Check]"
+                                    ],
+                        "rows":  [
+                                     [
+                                         "Verified: confusion matrix, precision, recall, F1 and prevalence recomputed from the 56,746 held-out test transactions match fraud_kpi_summary.csv",
+                                         "Threshold 0.35 matches the model metadata, the KPI summary and the High risk-category boundary"
+                                     ]
+                                 ],
+                        "milliseconds":  429
+                    },
+                    {
+                        "id":  "fraud_13",
+                        "domain":  "fraud",
+                        "label":  "5a. Probability bands, no filters: 10 bands, total 56,746.",
+                        "source":  "docs/powerbi/fraud/dax/fraud_measures.dax",
+                        "status":  "ok",
+                        "columns":  [
+                                        "Probability Band[Probability Band]",
+                                        "[Is Total]",
+                                        "[Transactions]",
+                                        "[Actual Fraud]",
+                                        "[Predicted Fraud]",
+                                        "[Actual Fraud Rate]"
+                                    ],
+                        "rows":  [
+                                     [
+                                         "0.000-\u003c0.001",
+                                         false,
+                                         55816,
+                                         12,
+                                         0,
+                                         0.00021499211695571161
+                                     ],
+                                     [
+                                         "0.001-\u003c0.01",
+                                         false,
+                                         766,
+                                         3,
+                                         0,
+                                         0.0039164490861618795
+                                     ],
+                                     [
+                                         "0.01-\u003c0.05",
+                                         false,
+                                         70,
+                                         4,
+                                         0,
+                                         0.057142857142857141
+                                     ],
+                                     [
+                                         "0.05-\u003c0.10",
+                                         false,
+                                         12,
+                                         2,
+                                         0,
+                                         0.16666666666666666
+                                     ],
+                                     [
+                                         "0.10-\u003c0.20",
+                                         false,
+                                         4,
+                                         1,
+                                         0,
+                                         0.25
+                                     ],
+                                     [
+                                         "0.20-\u003c0.35",
+                                         false,
+                                         5,
+                                         2,
+                                         0,
+                                         0.4
+                                     ],
+                                     [
+                                         "0.35-\u003c0.50",
+                                         false,
+                                         0,
+                                         0,
+                                         0,
+                                         null
+                                     ],
+                                     [
+                                         "0.50-\u003c0.75",
+                                         false,
+                                         3,
+                                         2,
+                                         3,
+                                         0.66666666666666663
+                                     ],
+                                     [
+                                         "0.75-\u003c0.90",
+                                         false,
+                                         5,
+                                         5,
+                                         5,
+                                         1
+                                     ],
+                                     [
+                                         "0.90-1.00",
+                                         false,
+                                         65,
+                                         64,
+                                         65,
+                                         0.98461538461538467
+                                     ],
+                                     [
+                                         null,
+                                         true,
+                                         56746,
+                                         95,
+                                         73,
+                                         0.0016741268107003137
+                                     ]
+                                 ],
+                        "milliseconds":  352
+                    },
+                    {
+                        "id":  "fraud_14",
+                        "domain":  "fraud",
+                        "label":  "5b. The same bands under Very High + Fraud + amount 2,500+ slicer filters: identical to 5a.",
+                        "source":  "docs/powerbi/fraud/dax/fraud_measures.dax",
+                        "status":  "ok",
+                        "columns":  [
+                                        "Probability Band[Probability Band]",
+                                        "[Is Total]",
+                                        "[Transactions]",
+                                        "[Actual Fraud]"
+                                    ],
+                        "rows":  [
+                                     [
+                                         "0.000-\u003c0.001",
+                                         false,
+                                         55816,
+                                         12
+                                     ],
+                                     [
+                                         "0.001-\u003c0.01",
+                                         false,
+                                         766,
+                                         3
+                                     ],
+                                     [
+                                         "0.01-\u003c0.05",
+                                         false,
+                                         70,
+                                         4
+                                     ],
+                                     [
+                                         "0.05-\u003c0.10",
+                                         false,
+                                         12,
+                                         2
+                                     ],
+                                     [
+                                         "0.10-\u003c0.20",
+                                         false,
+                                         4,
+                                         1
+                                     ],
+                                     [
+                                         "0.20-\u003c0.35",
+                                         false,
+                                         5,
+                                         2
+                                     ],
+                                     [
+                                         "0.35-\u003c0.50",
+                                         false,
+                                         0,
+                                         0
+                                     ],
+                                     [
+                                         "0.50-\u003c0.75",
+                                         false,
+                                         3,
+                                         2
+                                     ],
+                                     [
+                                         "0.75-\u003c0.90",
+                                         false,
+                                         5,
+                                         5
+                                     ],
+                                     [
+                                         "0.90-1.00",
+                                         false,
+                                         65,
+                                         64
+                                     ],
+                                     [
+                                         null,
+                                         true,
+                                         56746,
+                                         95
+                                     ]
+                                 ],
+                        "milliseconds":  104
+                    },
+                    {
+                        "id":  "fraud_15",
+                        "domain":  "fraud",
+                        "label":  "5c. Risk categories under an amount-band filter: Low 56,664 · Moderate 9 · High 3 · Very High 70.",
+                        "source":  "docs/powerbi/fraud/dax/fraud_measures.dax",
+                        "status":  "ok",
+                        "columns":  [
+                                        "Risk Category[Risk Category]",
+                                        "[Is Total]",
+                                        "[Transactions]",
+                                        "[Share]",
+                                        "[Actual Fraud]",
+                                        "[Actual Fraud Rate]",
+                                        "[Share of Actual Fraud]",
+                                        "[Average Fraud Score]"
+                                    ],
+                        "rows":  [
+                                     [
+                                         "High",
+                                         false,
+                                         3,
+                                         5.28671624431678E-05,
+                                         2,
+                                         0.66666666666666663,
+                                         0.021052631578947368,
+                                         0.55272277196666664
+                                     ],
+                                     [
+                                         "Low",
+                                         false,
+                                         56664,
+                                         0.99855496422655343,
+                                         21,
+                                         0.00037060567556120288,
+                                         0.22105263157894736,
+                                         0.00012753946296885821
+                                     ],
+                                     [
+                                         "Moderate",
+                                         false,
+                                         9,
+                                         0.00015860148732950341,
+                                         3,
+                                         0.33333333333333331,
+                                         0.031578947368421054,
+                                         0.19953123727777777
+                                     ],
+                                     [
+                                         "Very High",
+                                         false,
+                                         70,
+                                         0.0012335671236739154,
+                                         69,
+                                         0.98571428571428577,
+                                         0.72631578947368425,
+                                         0.95994643143714253
+                                     ],
+                                     [
+                                         null,
+                                         true,
+                                         56746,
+                                         1,
+                                         95,
+                                         0.0016741268107003137,
+                                         1,
+                                         0.0013723803577638486
+                                     ]
+                                 ],
+                        "milliseconds":  385
+                    },
+                    {
+                        "id":  "fraud_16",
+                        "domain":  "fraud",
+                        "label":  "5d. Class separation: each actual class\u0027s 10 bands sum to 100%.",
+                        "source":  "docs/powerbi/fraud/dax/fraud_measures.dax",
+                        "status":  "ok",
+                        "columns":  [
+                                        "Actual Outcome[Actual Outcome]",
+                                        "Probability Band[Probability Band]",
+                                        "[Transactions]",
+                                        "[Share of Actual Class]"
+                                    ],
+                        "rows":  [
+                                     [
+                                         "Fraud",
+                                         "0.000-\u003c0.001",
+                                         12,
+                                         0.12631578947368421
+                                     ],
+                                     [
+                                         "Fraud",
+                                         "0.001-\u003c0.01",
+                                         3,
+                                         0.031578947368421054
+                                     ],
+                                     [
+                                         "Fraud",
+                                         "0.01-\u003c0.05",
+                                         4,
+                                         0.042105263157894736
+                                     ],
+                                     [
+                                         "Fraud",
+                                         "0.05-\u003c0.10",
+                                         2,
+                                         0.021052631578947368
+                                     ],
+                                     [
+                                         "Fraud",
+                                         "0.10-\u003c0.20",
+                                         1,
+                                         0.010526315789473684
+                                     ],
+                                     [
+                                         "Fraud",
+                                         "0.20-\u003c0.35",
+                                         2,
+                                         0.021052631578947368
+                                     ],
+                                     [
+                                         "Fraud",
+                                         "0.35-\u003c0.50",
+                                         0,
+                                         0
+                                     ],
+                                     [
+                                         "Fraud",
+                                         "0.50-\u003c0.75",
+                                         2,
+                                         0.021052631578947368
+                                     ],
+                                     [
+                                         "Fraud",
+                                         "0.75-\u003c0.90",
+                                         5,
+                                         0.052631578947368418
+                                     ],
+                                     [
+                                         "Fraud",
+                                         "0.90-1.00",
+                                         64,
+                                         0.67368421052631577
+                                     ],
+                                     [
+                                         "Legitimate",
+                                         "0.000-\u003c0.001",
+                                         55804,
+                                         0.98504880761151614
+                                     ],
+                                     [
+                                         "Legitimate",
+                                         "0.001-\u003c0.01",
+                                         763,
+                                         0.013468429506981341
+                                     ],
+                                     [
+                                         "Legitimate",
+                                         "0.01-\u003c0.05",
+                                         66,
+                                         0.0011650279783234189
+                                     ],
+                                     [
+                                         "Legitimate",
+                                         "0.05-\u003c0.10",
+                                         10,
+                                         0.00017651939065506346
+                                     ],
+                                     [
+                                         "Legitimate",
+                                         "0.10-\u003c0.20",
+                                         3,
+                                         5.2955817196519035E-05
+                                     ],
+                                     [
+                                         "Legitimate",
+                                         "0.20-\u003c0.35",
+                                         3,
+                                         5.2955817196519035E-05
+                                     ],
+                                     [
+                                         "Legitimate",
+                                         "0.35-\u003c0.50",
+                                         0,
+                                         0
+                                     ],
+                                     [
+                                         "Legitimate",
+                                         "0.50-\u003c0.75",
+                                         1,
+                                         1.7651939065506346E-05
+                                     ],
+                                     [
+                                         "Legitimate",
+                                         "0.75-\u003c0.90",
+                                         0,
+                                         0
+                                     ],
+                                     [
+                                         "Legitimate",
+                                         "0.90-1.00",
+                                         1,
+                                         1.7651939065506346E-05
+                                     ]
+                                 ],
+                        "milliseconds":  57
+                    },
+                    {
+                        "id":  "fraud_17",
+                        "domain":  "fraud",
+                        "label":  "5e. Actual vs predicted, and amounts by actual outcome.",
+                        "source":  "docs/powerbi/fraud/dax/fraud_measures.dax",
+                        "status":  "ok",
+                        "columns":  [
+                                        "Actual Outcome[Actual Outcome]",
+                                        "Predicted Outcome[Predicted Outcome]",
+                                        "[Is Total]",
+                                        "[Transactions]"
+                                    ],
+                        "rows":  [
+                                     [
+                                         "Fraud",
+                                         "Flagged as fraud",
+                                         false,
+                                         71
+                                     ],
+                                     [
+                                         "Fraud",
+                                         "Not flagged",
+                                         false,
+                                         24
+                                     ],
+                                     [
+                                         "Legitimate",
+                                         "Flagged as fraud",
+                                         false,
+                                         2
+                                     ],
+                                     [
+                                         "Legitimate",
+                                         "Not flagged",
+                                         false,
+                                         56649
+                                     ],
+                                     [
+                                         null,
+                                         "Flagged as fraud",
+                                         true,
+                                         73
+                                     ],
+                                     [
+                                         null,
+                                         "Not flagged",
+                                         true,
+                                         56673
+                                     ]
+                                 ],
+                        "milliseconds":  52
+                    },
+                    {
+                        "id":  "fraud_18",
+                        "domain":  "fraud",
+                        "label":  "",
+                        "source":  "docs/powerbi/fraud/dax/fraud_measures.dax",
+                        "status":  "ok",
+                        "columns":  [
+                                        "Actual Outcome[Actual Outcome]",
+                                        "[Is Total]",
+                                        "[Average Amount]",
+                                        "[Median Amount]"
+                                    ],
+                        "rows":  [
+                                     [
+                                         "Fraud",
+                                         false,
+                                         155.43484210526316,
+                                         12.31
+                                     ],
+                                     [
+                                         "Legitimate",
+                                         false,
+                                         88.703216006778334,
+                                         21.6
+                                     ],
+                                     [
+                                         null,
+                                         true,
+                                         88.814933211151455,
+                                         21.585
+                                     ]
+                                 ],
+                        "milliseconds":  185
+                    },
+                    {
+                        "id":  "fraud_19",
+                        "domain":  "fraud",
+                        "label":  "5f. Amount bands: 11 bands, total 56,746.",
+                        "source":  "docs/powerbi/fraud/dax/fraud_measures.dax",
+                        "status":  "ok",
+                        "columns":  [
+                                        "Amount Band[Amount Band]",
+                                        "[Is Total]",
+                                        "[Transactions]",
+                                        "[Actual Fraud]",
+                                        "[Actual Fraud Rate]"
+                                    ],
+                        "rows":  [
+                                     [
+                                         "1,000-\u003c2,500",
+                                         false,
+                                         545,
+                                         3,
+                                         0.0055045871559633031
+                                     ],
+                                     [
+                                         "1-\u003c5",
+                                         false,
+                                         10116,
+                                         26,
+                                         0.0025701858442071963
+                                     ],
+                                     [
+                                         "10-\u003c25",
+                                         false,
+                                         10240,
+                                         3,
+                                         0.00029296875
+                                     ],
+                                     [
+                                         "100-\u003c250",
+                                         false,
+                                         6803,
+                                         8,
+                                         0.0011759517859767749
+                                     ],
+                                     [
+                                         "2,500+",
+                                         false,
+                                         90,
+                                         0,
+                                         0
+                                     ],
+                                     [
+                                         "25-\u003c50",
+                                         false,
+                                         8078,
+                                         7,
+                                         0.00086655112651646442
+                                     ],
+                                     [
+                                         "250-\u003c500",
+                                         false,
+                                         2670,
+                                         6,
+                                         0.0022471910112359553
+                                     ],
+                                     [
+                                         "5-\u003c10",
+                                         false,
+                                         5989,
+                                         3,
+                                         0.00050091835030889966
+                                     ],
+                                     [
+                                         "50-\u003c100",
+                                         false,
+                                         7531,
+                                         12,
+                                         0.0015934138892577346
+                                     ],
+                                     [
+                                         "500-\u003c1,000",
+                                         false,
+                                         1266,
+                                         9,
+                                         0.0071090047393364926
+                                     ],
+                                     [
+                                         "Under 1",
+                                         false,
+                                         3418,
+                                         18,
+                                         0.0052662375658279695
+                                     ],
+                                     [
+                                         null,
+                                         true,
+                                         56746,
+                                         95,
+                                         0.0016741268107003137
+                                     ]
+                                 ],
+                        "milliseconds":  48
+                    },
+                    {
+                        "id":  "fraud_20",
+                        "domain":  "fraud",
+                        "label":  "6. Confusion matrix under a Predicted-outcome filter: still TP 71 · FN 24 · FP 2 · TN 56,649.",
+                        "source":  "docs/powerbi/fraud/dax/fraud_measures.dax",
+                        "status":  "ok",
+                        "columns":  [
+                                        "Fraud Confusion Matrix Layout[Actual Outcome]",
+                                        "Fraud Confusion Matrix Layout[Predicted Outcome]",
+                                        "[Count]",
+                                        "[Share of Actual]"
+                                    ],
+                        "rows":  [
+                                     [
+                                         "Fraud",
+                                         "Flagged as fraud",
+                                         71,
+                                         0.74736842105263157
+                                     ],
+                                     [
+                                         "Legitimate",
+                                         "Flagged as fraud",
+                                         2,
+                                         3.5303878131012692E-05
+                                     ],
+                                     [
+                                         "Fraud",
+                                         "Not flagged",
+                                         24,
+                                         0.25263157894736843
+                                     ],
+                                     [
+                                         "Legitimate",
+                                         "Not flagged",
+                                         56649,
+                                         0.999964696121869
+                                     ]
+                                 ],
+                        "milliseconds":  86
+                    },
+                    {
+                        "id":  "shared_21",
+                        "domain":  "shared",
+                        "label":  "P1. Executive overview  →  \"credit.metrics\" / \"fraud.metrics\"",
+                        "source":  "docs/powerbi/portfolio/dax/portfolio_measures.dax",
+                        "status":  "ok",
+                        "columns":  [
+                                        "[Credit Held-out Applicants]",
+                                        "[Credit Observed Defaults]",
+                                        "[Credit Default Rate]",
+                                        "[Credit Threshold]",
+                                        "[Credit Precision]",
+                                        "[Credit Recall]",
+                                        "[Credit F1]",
+                                        "[Credit ROC-AUC]",
+                                        "[Credit PR-AUC]",
+                                        "[Fraud Test Transactions]",
+                                        "[Fraud Cases]",
+                                        "[Fraud Prevalence]",
+                                        "[Fraud Threshold]",
+                                        "[Fraud Precision]",
+                                        "[Fraud Recall]",
+                                        "[Fraud F1]",
+                                        "[Fraud ROC-AUC]",
+                                        "[Fraud PR-AUC]"
+                                    ],
+                        "rows":  [
+                                     [
+                                         6483,
+                                         1418,
+                                         0.2187258985037791,
+                                         0.45,
+                                         0.95551436515291932,
+                                         0.72708039492242593,
+                                         0.82579094913896667,
+                                         0.9409,
+                                         0.8955,
+                                         56746,
+                                         95,
+                                         0.0016741268107003137,
+                                         0.35,
+                                         0.9726027397260274,
+                                         0.74736842105263157,
+                                         0.84523809523809523,
+                                         0.9724761676,
+                                         0.8297313133
+                                     ]
+                                 ],
+                        "milliseconds":  77
+                    },
+                    {
+                        "id":  "shared_22",
+                        "domain":  "shared",
+                        "label":  "P2. Cross-domain matrix  →  \"cross_domain.matrix\" (15 metrics x 2 domains = 30 rows)",
+                        "source":  "docs/powerbi/portfolio/dax/portfolio_measures.dax",
+                        "status":  "ok",
+                        "columns":  [
+                                        "Comparison Metric[Metric Order]",
+                                        "Comparison Metric[Metric Key]",
+                                        "Risk Domain[Domain Key]",
+                                        "[Value]",
+                                        "[Display]"
+                                    ],
+                        "rows":  [
+                                     [
+                                         1,
+                                         "population",
+                                         "credit",
+                                         6483,
+                                         "6,483"
+                                     ],
+                                     [
+                                         1,
+                                         "population",
+                                         "fraud",
+                                         56746,
+                                         "56,746"
+                                     ],
+                                     [
+                                         2,
+                                         "positives",
+                                         "credit",
+                                         1418,
+                                         "1,418"
+                                     ],
+                                     [
+                                         2,
+                                         "positives",
+                                         "fraud",
+                                         95,
+                                         "95"
+                                     ],
+                                     [
+                                         3,
+                                         "prevalence",
+                                         "credit",
+                                         0.2187258985037791,
+                                         "21.873%"
+                                     ],
+                                     [
+                                         3,
+                                         "prevalence",
+                                         "fraud",
+                                         0.0016741268107003137,
+                                         "0.167%"
+                                     ],
+                                     [
+                                         4,
+                                         "threshold",
+                                         "credit",
+                                         0.45,
+                                         "0.45"
+                                     ],
+                                     [
+                                         4,
+                                         "threshold",
+                                         "fraud",
+                                         0.35,
+                                         "0.35"
+                                     ],
+                                     [
+                                         5,
+                                         "flagged",
+                                         "credit",
+                                         1079,
+                                         "1,079"
+                                     ],
+                                     [
+                                         5,
+                                         "flagged",
+                                         "fraud",
+                                         73,
+                                         "73"
+                                     ],
+                                     [
+                                         6,
+                                         "tp",
+                                         "credit",
+                                         1031,
+                                         "1,031"
+                                     ],
+                                     [
+                                         6,
+                                         "tp",
+                                         "fraud",
+                                         71,
+                                         "71"
+                                     ],
+                                     [
+                                         7,
+                                         "fp",
+                                         "credit",
+                                         48,
+                                         "48"
+                                     ],
+                                     [
+                                         7,
+                                         "fp",
+                                         "fraud",
+                                         2,
+                                         "2"
+                                     ],
+                                     [
+                                         8,
+                                         "fn",
+                                         "credit",
+                                         387,
+                                         "387"
+                                     ],
+                                     [
+                                         8,
+                                         "fn",
+                                         "fraud",
+                                         24,
+                                         "24"
+                                     ],
+                                     [
+                                         9,
+                                         "tn",
+                                         "credit",
+                                         5017,
+                                         "5,017"
+                                     ],
+                                     [
+                                         9,
+                                         "tn",
+                                         "fraud",
+                                         56649,
+                                         "56,649"
+                                     ],
+                                     [
+                                         10,
+                                         "precision",
+                                         "credit",
+                                         0.95551436515291932,
+                                         "95.55%"
+                                     ],
+                                     [
+                                         10,
+                                         "precision",
+                                         "fraud",
+                                         0.9726027397260274,
+                                         "97.26%"
+                                     ],
+                                     [
+                                         11,
+                                         "recall",
+                                         "credit",
+                                         0.72708039492242593,
+                                         "72.71%"
+                                     ],
+                                     [
+                                         11,
+                                         "recall",
+                                         "fraud",
+                                         0.74736842105263157,
+                                         "74.74%"
+                                     ],
+                                     [
+                                         12,
+                                         "f1",
+                                         "credit",
+                                         0.82579094913896667,
+                                         "82.58%"
+                                     ],
+                                     [
+                                         12,
+                                         "f1",
+                                         "fraud",
+                                         0.84523809523809523,
+                                         "84.52%"
+                                     ],
+                                     [
+                                         13,
+                                         "roc_auc",
+                                         "credit",
+                                         0.9409,
+                                         "94.09%"
+                                     ],
+                                     [
+                                         13,
+                                         "roc_auc",
+                                         "fraud",
+                                         0.9724761676,
+                                         "97.25%"
+                                     ],
+                                     [
+                                         14,
+                                         "pr_auc",
+                                         "credit",
+                                         0.8955,
+                                         "89.55%"
+                                     ],
+                                     [
+                                         14,
+                                         "pr_auc",
+                                         "fraud",
+                                         0.8297313133,
+                                         "82.97%"
+                                     ],
+                                     [
+                                         15,
+                                         "pr_auc_baseline",
+                                         "credit",
+                                         0.2187258985037791,
+                                         "21.873%"
+                                     ],
+                                     [
+                                         15,
+                                         "pr_auc_baseline",
+                                         "fraud",
+                                         0.0016741268107003137,
+                                         "0.167%"
+                                     ]
+                                 ],
+                        "milliseconds":  736
+                    },
+                    {
+                        "id":  "shared_23",
+                        "domain":  "shared",
+                        "label":  "P3. No cross-domain total  →  every column must be BLANK",
+                        "source":  "docs/powerbi/portfolio/dax/portfolio_measures.dax",
+                        "status":  "ok",
+                        "columns":  [
+                                        "[Precision, no domain in context]",
+                                        "[Population, both domains in context]",
+                                        "[Credit, no metric in context]"
+                                    ],
+                        "rows":  [
+                                     [
+                                         null,
+                                         null,
+                                         null
+                                     ]
+                                 ],
+                        "milliseconds":  96
+                    },
+                    {
+                        "id":  "shared_24",
+                        "domain":  "shared",
+                        "label":  "P4. Domain isolation  →  \"domain_separation\". Credit columns must equal the unfiltered values in",
+                        "source":  "docs/powerbi/portfolio/dax/portfolio_measures.dax",
+                        "status":  "ok",
+                        "columns":  [
+                                        "[Scenario]",
+                                        "[Credit Rows]",
+                                        "[Credit Total Loans]",
+                                        "[Credit HO Applicants]",
+                                        "[Credit HO Precision]",
+                                        "[Fraud Rows]",
+                                        "[Fraud Test Transactions]",
+                                        "[Fraud Precision]"
+                                    ],
+                        "rows":  [
+                                     [
+                                         "No filters",
+                                         32411,
+                                         32411,
+                                         6483,
+                                         0.95551436515291932,
+                                         56746,
+                                         56746,
+                                         0.9726027397260274
+                                     ],
+                                     [
+                                         "Fraud filters: Fraud + Flagged + Very High + 0.90-1.00 + 2,500+",
+                                         32411,
+                                         32411,
+                                         6483,
+                                         0.95551436515291932,
+                                         null,
+                                         56746,
+                                         0.9726027397260274
+                                     ],
+                                     [
+                                         "Credit filters: Grade G + Default + training partition",
+                                         47,
+                                         47,
+                                         6483,
+                                         0.95551436515291932,
+                                         56746,
+                                         56746,
+                                         0.9726027397260274
+                                     ],
+                                     [
+                                         "Cross-domain axis: Domain = fraud, Metric = precision",
+                                         32411,
+                                         32411,
+                                         6483,
+                                         0.95551436515291932,
+                                         56746,
+                                         56746,
+                                         0.9726027397260274
+                                     ]
+                                 ],
+                        "milliseconds":  161
+                    },
+                    {
+                        "id":  "shared_25",
+                        "domain":  "shared",
+                        "label":  "P5. Credit page population: the page filter Model Partition = held_out_test  →  \"credit.page\"",
+                        "source":  "docs/powerbi/portfolio/dax/portfolio_measures.dax",
+                        "status":  "ok",
+                        "columns":  [
+                                        "[Total Loans]",
+                                        "[Defaulted Loans]",
+                                        "[Non-defaulted Loans]",
+                                        "[Default Rate]",
+                                        "[Average Predicted Default Probability]",
+                                        "[HO Applicants]"
+                                    ],
+                        "rows":  [
+                                     [
+                                         6483,
+                                         1418,
+                                         5065,
+                                         0.2187258985037791,
+                                         0.21944623374466987,
+                                         6483
+                                     ]
+                                 ],
+                        "milliseconds":  64
+                    },
+                    {
+                        "id":  "shared_26",
+                        "domain":  "shared",
+                        "label":  "P6. Credit page: default rate by grade and by tier under the held-out page filter  →  \"credit.page\"",
+                        "source":  "docs/powerbi/portfolio/dax/portfolio_measures.dax",
+                        "status":  "ok",
+                        "columns":  [
+                                        "Loan Grade[Loan Grade]",
+                                        "[Total Loans]",
+                                        "[Default Rate]"
+                                    ],
+                        "rows":  [
+                                     [
+                                         "A",
+                                         2143,
+                                         0.0975268315445637
+                                     ],
+                                     [
+                                         "B",
+                                         2026,
+                                         0.16831194471865746
+                                     ],
+                                     [
+                                         "C",
+                                         1319,
+                                         0.19332827899924185
+                                     ],
+                                     [
+                                         "D",
+                                         731,
+                                         0.59233926128590975
+                                     ],
+                                     [
+                                         "E",
+                                         198,
+                                         0.65656565656565657
+                                     ],
+                                     [
+                                         "F",
+                                         50,
+                                         0.68
+                                     ],
+                                     [
+                                         "G",
+                                         16,
+                                         1
+                                     ]
+                                 ],
+                        "milliseconds":  47
+                    },
+                    {
+                        "id":  "shared_27",
+                        "domain":  "shared",
+                        "label":  "",
+                        "source":  "docs/powerbi/portfolio/dax/portfolio_measures.dax",
+                        "status":  "ok",
+                        "columns":  [
+                                        "Risk Tier[Risk Tier]",
+                                        "[Total Loans]",
+                                        "[Share of Loans]",
+                                        "[Default Rate]",
+                                        "[HO Loans in Score Band]"
+                                    ],
+                        "rows":  [
+                                     [
+                                         "Tier 1 (Prime)",
+                                         4530,
+                                         0.69875057843590926,
+                                         0.043267108167770421,
+                                         4530
+                                     ],
+                                     [
+                                         "Tier 2 (Moderate)",
+                                         874,
+                                         0.13481412926114453,
+                                         0.21853546910755148,
+                                         874
+                                     ],
+                                     [
+                                         "Tier 3 (High Default Risk)",
+                                         1079,
+                                         0.16643529230294618,
+                                         0.95551436515291932,
+                                         1079
+                                     ]
+                                 ],
+                        "milliseconds":  73
+                    },
+                    {
+                        "id":  "shared_28",
+                        "domain":  "shared",
+                        "label":  "",
+                        "source":  "docs/powerbi/portfolio/dax/portfolio_measures.dax",
+                        "status":  "ok",
+                        "columns":  [
+                                        "Loan Outcome[Outcome]",
+                                        "[Total Loans]"
+                                    ],
+                        "rows":  [
+                                     [
+                                         "Default",
+                                         1418
+                                     ],
+                                     [
+                                         "Non-default",
+                                         5065
+                                     ]
+                                 ],
+                        "milliseconds":  66
+                    },
+                    {
+                        "id":  "shared_29",
+                        "domain":  "shared",
+                        "label":  "P7. Built-in checks  →  each must start with \"Verified\" / \"Tier rules match\" / \"Threshold 0.35 matches\"",
+                        "source":  "docs/powerbi/portfolio/dax/portfolio_measures.dax",
+                        "status":  "ok",
+                        "columns":  [
+                                        "[Domain Isolation Check]",
+                                        "[HO Metrics Check]",
+                                        "[Tier Rule Check]",
+                                        "[Benchmark KPI Check]",
+                                        "[Threshold Check]"
+                                    ],
+                        "rows":  [
+                                     [
+                                         "Verified: no filter path joins the credit and fraud tables (32,411 credit rows and 56,746 fraud rows are unchanged by the other domain\u0027s filters)",
+                                         "Verified: confusion matrix, precision, recall and F1 recomputed from the 6,483 held-out rows match models/credit_risk_metadata.json",
+                                         "Tier rules match the saved threshold 0.45",
+                                         "Verified: confusion matrix, precision, recall, F1 and prevalence recomputed from the 56,746 held-out test transactions match fraud_kpi_summary.csv",
+                                         "Threshold 0.35 matches the model metadata, the KPI summary and the High risk-category boundary"
+                                     ]
+                                 ],
+                        "milliseconds":  199
+                    },
+                    {
+                        "id":  "shared_30",
+                        "domain":  "shared",
+                        "label":  "P8. Text measures shown on the overview and cross-domain pages  →  \"cross_domain.texts\"",
+                        "source":  "docs/powerbi/portfolio/dax/portfolio_measures.dax",
+                        "status":  "ok",
+                        "columns":  [
+                                        "[Credit Population Note]",
+                                        "[Fraud Population Note]",
+                                        "[Portfolio Scope Statement]",
+                                        "[Prevalence Context Note]"
+                                    ],
+                        "rows":  [
+                                     [
+                                         "6,483 held-out loan applications · 1,418 observed defaults · threshold 0.45",
+                                         "56,746 held-out card transactions · 95 observed frauds · threshold 0.35",
+                                         "Two separate held-out evaluations: 6,483 loan applications and 56,746 card transactions. They differ in unit, target and threshold, so their populations are never added and no combined score exists.",
+                                         "Defaults are 21.87% of held-out credit applications; frauds are 0.167% of held-out card transactions, about 131 times rarer. Precision, recall and PR-AUC depend on that balance, so equal-looking values do not mean equal difficulty."
+                                     ]
+                                 ],
+                        "milliseconds":  79
+                    }
+                ],
+    "screenshots":  [
+                        {
+                            "page":  "p1_portfolio_overview",
+                            "display_name":  "Executive portfolio overview",
+                            "navigated":  "click",
+                            "rendering_stable":  true,
+                            "selected_at_capture":  true,
+                            "identical_to_previous_capture":  false,
+                            "attempts":  1,
+                            "seconds_waited":  16,
+                            "size":  "1326x741",
+                            "file":  "screenshots/p1_portfolio_overview.png"
+                        },
+                        {
+                            "page":  "p2_credit_risk",
+                            "display_name":  "Credit risk intelligence",
+                            "navigated":  "select",
+                            "rendering_stable":  true,
+                            "selected_at_capture":  true,
+                            "identical_to_previous_capture":  false,
+                            "attempts":  1,
+                            "seconds_waited":  17,
+                            "size":  "1326x741",
+                            "file":  "screenshots/p2_credit_risk.png"
+                        },
+                        {
+                            "page":  "p3_fraud",
+                            "display_name":  "Fraud intelligence",
+                            "navigated":  "click",
+                            "rendering_stable":  true,
+                            "selected_at_capture":  true,
+                            "identical_to_previous_capture":  false,
+                            "attempts":  1,
+                            "seconds_waited":  15,
+                            "size":  "1326x741",
+                            "file":  "screenshots/p3_fraud.png"
+                        },
+                        {
+                            "page":  "p4_cross_domain",
+                            "display_name":  "Cross-domain analysis",
+                            "navigated":  "select",
+                            "rendering_stable":  true,
+                            "selected_at_capture":  true,
+                            "identical_to_previous_capture":  false,
+                            "attempts":  1,
+                            "seconds_waited":  15,
+                            "size":  "1326x741",
+                            "file":  "screenshots/p4_cross_domain.png"
+                        }
+                    ]
+}

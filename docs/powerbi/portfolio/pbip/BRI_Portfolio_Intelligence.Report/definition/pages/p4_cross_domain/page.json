@@ -1,0 +1,210 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "p4_cross_domain",
+  "displayName": "Cross-domain analysis",
+  "displayOption": "FitToPage",
+  "height": 720,
+  "width": 1280,
+  "objects": {
+    "background": [
+      {
+        "properties": {
+          "color": {
+            "solid": {
+              "color": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'#F6F2E9'"
+                  }
+                }
+              }
+            }
+          },
+          "transparency": {
+            "expr": {
+              "Literal": {
+                "Value": "0D"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "outspace": [
+      {
+        "properties": {
+          "color": {
+            "solid": {
+              "color": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'#EFEADF'"
+                  }
+                }
+              }
+            }
+          },
+          "transparency": {
+            "expr": {
+              "Literal": {
+                "Value": "0D"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "visualInteractions": [
+    {
+      "source": "scope",
+      "target": "context",
+      "type": "NoFilter"
+    },
+    {
+      "source": "scope",
+      "target": "metrics",
+      "type": "NoFilter"
+    },
+    {
+      "source": "scope",
+      "target": "consequences",
+      "type": "NoFilter"
+    },
+    {
+      "source": "scope",
+      "target": "prevalence",
+      "type": "NoFilter"
+    },
+    {
+      "source": "scope",
+      "target": "isolation_check",
+      "type": "NoFilter"
+    },
+    {
+      "source": "context",
+      "target": "scope",
+      "type": "NoFilter"
+    },
+    {
+      "source": "context",
+      "target": "metrics",
+      "type": "NoFilter"
+    },
+    {
+      "source": "context",
+      "target": "consequences",
+      "type": "NoFilter"
+    },
+    {
+      "source": "context",
+      "target": "prevalence",
+      "type": "NoFilter"
+    },
+    {
+      "source": "context",
+      "target": "isolation_check",
+      "type": "NoFilter"
+    },
+    {
+      "source": "metrics",
+      "target": "scope",
+      "type": "NoFilter"
+    },
+    {
+      "source": "metrics",
+      "target": "context",
+      "type": "NoFilter"
+    },
+    {
+      "source": "metrics",
+      "target": "consequences",
+      "type": "NoFilter"
+    },
+    {
+      "source": "metrics",
+      "target": "prevalence",
+      "type": "NoFilter"
+    },
+    {
+      "source": "metrics",
+      "target": "isolation_check",
+      "type": "NoFilter"
+    },
+    {
+      "source": "consequences",
+      "target": "scope",
+      "type": "NoFilter"
+    },
+    {
+      "source": "consequences",
+      "target": "context",
+      "type": "NoFilter"
+    },
+    {
+      "source": "consequences",
+      "target": "metrics",
+      "type": "NoFilter"
+    },
+    {
+      "source": "consequences",
+      "target": "prevalence",
+      "type": "NoFilter"
+    },
+    {
+      "source": "consequences",
+      "target": "isolation_check",
+      "type": "NoFilter"
+    },
+    {
+      "source": "prevalence",
+      "target": "scope",
+      "type": "NoFilter"
+    },
+    {
+      "source": "prevalence",
+      "target": "context",
+      "type": "NoFilter"
+    },
+    {
+      "source": "prevalence",
+      "target": "metrics",
+      "type": "NoFilter"
+    },
+    {
+      "source": "prevalence",
+      "target": "consequences",
+      "type": "NoFilter"
+    },
+    {
+      "source": "prevalence",
+      "target": "isolation_check",
+      "type": "NoFilter"
+    },
+    {
+      "source": "isolation_check",
+      "target": "scope",
+      "type": "NoFilter"
+    },
+    {
+      "source": "isolation_check",
+      "target": "context",
+      "type": "NoFilter"
+    },
+    {
+      "source": "isolation_check",
+      "target": "metrics",
+      "type": "NoFilter"
+    },
+    {
+      "source": "isolation_check",
+      "target": "consequences",
+      "type": "NoFilter"
+    },
+    {
+      "source": "isolation_check",
+      "target": "prevalence",
+      "type": "NoFilter"
+    }
+  ]
+}

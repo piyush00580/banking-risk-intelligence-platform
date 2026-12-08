@@ -1,0 +1,44 @@
+table 'Model Partition'
+	lineageTag: 5c856b7b-293b-5bb5-9304-93898f36a908
+
+	column 'Model Partition Key'
+		dataType: string
+		lineageTag: 97cb1489-c7c2-5c7c-8666-fe2a7358f1e5
+		summarizeBy: none
+		sourceColumn: Model Partition Key
+
+		annotation SummarizationSetBy = User
+
+	column 'Population'
+		dataType: string
+		lineageTag: f844c82d-33b0-5a33-a938-ea216ecba17e
+		summarizeBy: none
+		sourceColumn: Population
+		sortByColumn: 'Population Order'
+
+		annotation SummarizationSetBy = User
+
+	column 'Population Description'
+		dataType: string
+		lineageTag: 0c385373-093c-58d8-aace-566d346ca5d9
+		summarizeBy: none
+		sourceColumn: Population Description
+
+		annotation SummarizationSetBy = User
+
+	column 'Population Order'
+		dataType: int64
+		lineageTag: 925b1c2d-4668-53b8-a6f2-8e17984335fa
+		summarizeBy: none
+		sourceColumn: Population Order
+
+		annotation SummarizationSetBy = User
+
+	partition 'Model Partition' = m
+		mode: import
+		source =
+				#table(type table [#"Model Partition Key" = text, #"Population" = text, #"Population Description" = text, #"Population Order" = Int64.Type],
+				    {{"held_out_test", "Held-out test", "20% stratified test split (random_state 42); never used to fit the model or choose the threshold", 1},
+				     {"train_in_sample", "Training (in-sample)", "80% training split; the model saw these rows, so their predictions are optimistic", 2}})
+
+	annotation PBI_ResultType = Table

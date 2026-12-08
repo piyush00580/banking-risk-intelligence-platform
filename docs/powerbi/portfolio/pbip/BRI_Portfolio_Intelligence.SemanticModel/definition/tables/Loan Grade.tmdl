@@ -1,0 +1,27 @@
+table 'Loan Grade'
+	lineageTag: 36076334-4ad4-516c-8433-ee07c2b9ab31
+
+	column 'Loan Grade'
+		dataType: string
+		lineageTag: bdc88487-b663-517d-97a1-27fd855bf5b6
+		summarizeBy: none
+		sourceColumn: Loan Grade
+		sortByColumn: 'Grade Order'
+
+		annotation SummarizationSetBy = User
+
+	column 'Grade Order'
+		dataType: int64
+		lineageTag: c481fe1f-2cf8-5ba7-8373-e14bee3afb8d
+		summarizeBy: none
+		sourceColumn: Grade Order
+
+		annotation SummarizationSetBy = User
+
+	partition 'Loan Grade' = m
+		mode: import
+		source =
+				#table(type table [#"Loan Grade" = text, #"Grade Order" = Int64.Type],
+				    {{"A", 1}, {"B", 2}, {"C", 3}, {"D", 4}, {"E", 5}, {"F", 6}, {"G", 7}})
+
+	annotation PBI_ResultType = Table

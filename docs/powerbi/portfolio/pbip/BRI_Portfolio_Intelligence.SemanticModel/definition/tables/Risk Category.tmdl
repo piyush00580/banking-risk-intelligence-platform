@@ -1,0 +1,81 @@
+table 'Risk Category'
+	lineageTag: 8442906d-e116-52e8-9c32-60ebebe4930a
+
+	column 'Risk Category Key'
+		dataType: string
+		lineageTag: ec0dd6a2-d842-5f9f-85d6-76cadea4fea5
+		summarizeBy: none
+		sourceColumn: Risk Category Key
+
+		annotation SummarizationSetBy = User
+
+	column 'Risk Category'
+		dataType: string
+		lineageTag: 7b9d565c-fcea-579f-b119-3180be483223
+		summarizeBy: none
+		sourceColumn: Risk Category
+		sortByColumn: 'Category Order'
+
+		annotation SummarizationSetBy = User
+
+	column 'Lower Bound'
+		dataType: double
+		lineageTag: 61cedad0-9c9e-5998-a1fb-7c05108fcc33
+		summarizeBy: none
+		sourceColumn: Lower Bound
+
+		annotation SummarizationSetBy = User
+
+	column 'Upper Bound'
+		dataType: double
+		lineageTag: cab0087e-1140-5a00-9ba6-4ef68f55871e
+		summarizeBy: none
+		sourceColumn: Upper Bound
+
+		annotation SummarizationSetBy = User
+
+	column 'Score Rule'
+		dataType: string
+		lineageTag: 3a2bf6d8-3c4a-5e17-b66c-b34f855d9e24
+		summarizeBy: none
+		sourceColumn: Score Rule
+
+		annotation SummarizationSetBy = User
+
+	column 'Category Order'
+		dataType: int64
+		lineageTag: 98993d96-c873-598c-9c17-630d5629802a
+		summarizeBy: none
+		sourceColumn: Category Order
+
+		annotation SummarizationSetBy = User
+
+	column 'Category Colour'
+		dataType: string
+		lineageTag: 6306d189-e308-5d0e-9b05-7fbab3ac6f0a
+		summarizeBy: none
+		sourceColumn: Category Colour
+
+		annotation SummarizationSetBy = User
+
+	partition 'Risk Category' = m
+		mode: import
+		source =
+				let
+				    Threshold = #"Fraud Model Info"{0}[Decision Threshold],
+				    Fmt = (n as number) as text => Number.ToText(n, "0.00", "en-US"),
+				    Rows = {
+				        {"low", "Low", 0, 0.10, "probability < " & Fmt(0.10), 1, "#58B483"},
+				        {"moderate", "Moderate", 0.10, Threshold, Fmt(0.10) & " <= probability < " & Fmt(Threshold), 2, "#CA9740"},
+				        {"high", "High", Threshold, 0.75, Fmt(Threshold) & " <= probability < " & Fmt(0.75), 3, "#A86018"},
+				        {"very_high", "Very High", 0.75, 1, "probability >= " & Fmt(0.75), 4, "#8C2626"}
+				    },
+				    Result = #table(
+				        type table [#"Risk Category Key" = text, #"Risk Category" = text, #"Lower Bound" = number,
+				                    #"Upper Bound" = number, #"Score Rule" = text, #"Category Order" = Int64.Type,
+				                    #"Category Colour" = text],
+				        Rows)
+				in
+				    Result
+
+	annotation PBI_ResultType = Table

@@ -1,0 +1,26 @@
+table 'Loan-to-Income Band'
+	lineageTag: 63243462-c6d4-5414-9062-99dd40fc5b82
+
+	column 'Loan-to-Income Band'
+		dataType: string
+		lineageTag: 50b3d609-4e7a-5ab1-b9ae-85a9db076035
+		summarizeBy: none
+		sourceColumn: Loan-to-Income Band
+		sortByColumn: 'Band Order'
+
+		annotation SummarizationSetBy = User
+
+	column 'Band Order'
+		dataType: int64
+		lineageTag: 9ea368e4-b19e-5c59-a0dd-5fdc00b28ca0
+		summarizeBy: none
+		sourceColumn: Band Order
+
+		annotation SummarizationSetBy = User
+
+	partition 'Loan-to-Income Band' = m
+		mode: import
+		source =
+				fnCreditBandDimension(#"Credit Report Band Definitions"[LoanToIncome])
+
+	annotation PBI_ResultType = Table

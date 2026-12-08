@@ -1,0 +1,42 @@
+table 'Amount Band'
+	lineageTag: 12171c28-dd21-5ba9-84d3-606284ed987d
+
+	column 'Amount Band'
+		dataType: string
+		lineageTag: 000c1b04-d33f-5f90-b512-69569da27010
+		summarizeBy: none
+		sourceColumn: Amount Band
+		sortByColumn: 'Band Order'
+
+		annotation SummarizationSetBy = User
+
+	column 'Band Order'
+		dataType: int64
+		lineageTag: 6e3c0f6d-1b7e-55e7-9ac9-ac70e855db06
+		summarizeBy: none
+		sourceColumn: Band Order
+
+		annotation SummarizationSetBy = User
+
+	column 'Lower Bound'
+		dataType: double
+		lineageTag: adbd9407-12f5-5335-bfb3-6959aeed5661
+		summarizeBy: none
+		sourceColumn: Lower Bound
+
+		annotation SummarizationSetBy = User
+
+	column 'Upper Bound'
+		dataType: double
+		lineageTag: 63fe6c3f-a32f-5889-8f43-672eff75b965
+		summarizeBy: none
+		sourceColumn: Upper Bound
+
+		annotation SummarizationSetBy = User
+
+	partition 'Amount Band' = m
+		mode: import
+		source =
+				fnFraudBandDimension(#"Fraud Report Band Definitions"[Amount])
+
+	annotation PBI_ResultType = Table

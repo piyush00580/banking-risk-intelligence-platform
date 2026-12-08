@@ -1,0 +1,164 @@
+table 'Fraud Benchmark KPIs'
+	lineageTag: 8b672b7d-bf5a-53a4-a4dc-55d076588b42
+
+	column 'Test Transactions'
+		dataType: int64
+		lineageTag: 960819df-fba1-5636-8043-21fdbde245f7
+		summarizeBy: none
+		sourceColumn: Test Transactions
+
+		annotation SummarizationSetBy = User
+
+	column 'Actual Fraud'
+		dataType: int64
+		lineageTag: f63d7858-021d-5bf0-8b3d-b34715ad492e
+		summarizeBy: none
+		sourceColumn: Actual Fraud
+
+		annotation SummarizationSetBy = User
+
+	column 'Actual Legitimate'
+		dataType: int64
+		lineageTag: 85777eba-39f2-5a62-94c5-b9f77d411ead
+		summarizeBy: none
+		sourceColumn: Actual Legitimate
+
+		annotation SummarizationSetBy = User
+
+	column 'Fraud Prevalence'
+		dataType: double
+		lineageTag: f76c087d-309e-57bb-889c-d679bf272899
+		summarizeBy: none
+		sourceColumn: Fraud Prevalence
+
+		annotation SummarizationSetBy = User
+
+	column 'True Positives'
+		dataType: int64
+		lineageTag: 119f223b-5525-5d9e-aa99-86bfacf5f522
+		summarizeBy: none
+		sourceColumn: True Positives
+
+		annotation SummarizationSetBy = User
+
+	column 'False Positives'
+		dataType: int64
+		lineageTag: d895694c-89d6-5106-bed0-af06182b9769
+		summarizeBy: none
+		sourceColumn: False Positives
+
+		annotation SummarizationSetBy = User
+
+	column 'True Negatives'
+		dataType: int64
+		lineageTag: f23c7d70-530f-5b28-a5a6-7c6e9867b9ae
+		summarizeBy: none
+		sourceColumn: True Negatives
+
+		annotation SummarizationSetBy = User
+
+	column 'False Negatives'
+		dataType: int64
+		lineageTag: 5456e1f3-6bd2-57fe-b88b-bec336fa1df7
+		summarizeBy: none
+		sourceColumn: False Negatives
+
+		annotation SummarizationSetBy = User
+
+	column 'Precision'
+		dataType: double
+		lineageTag: 10b850cc-1763-5741-9162-03a3ac076cb1
+		summarizeBy: none
+		sourceColumn: Precision
+
+		annotation SummarizationSetBy = User
+
+	column 'Recall'
+		dataType: double
+		lineageTag: 065b5f26-9950-5609-9797-b856b3e74a7b
+		summarizeBy: none
+		sourceColumn: Recall
+
+		annotation SummarizationSetBy = User
+
+	column 'F1 Score'
+		dataType: double
+		lineageTag: 8da39bd1-090d-5cca-b676-5f2457cf0487
+		summarizeBy: none
+		sourceColumn: F1 Score
+
+		annotation SummarizationSetBy = User
+
+	column 'PR-AUC (Average Precision)'
+		dataType: double
+		lineageTag: 60052e8b-0862-5441-8aa4-e8a5268c6744
+		summarizeBy: none
+		sourceColumn: PR-AUC (Average Precision)
+
+		annotation SummarizationSetBy = User
+
+	column 'ROC-AUC'
+		dataType: double
+		lineageTag: 4fcc3859-4acf-5726-a3b4-3b13153f7a96
+		summarizeBy: none
+		sourceColumn: ROC-AUC
+
+		annotation SummarizationSetBy = User
+
+	column 'Decision Threshold'
+		dataType: double
+		lineageTag: 91511aed-5b5d-5bec-9900-c7580f1f5fa6
+		summarizeBy: none
+		sourceColumn: Decision Threshold
+
+		annotation SummarizationSetBy = User
+
+	partition 'Fraud Benchmark KPIs' = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(
+				        File.Contents(FraudExportFolder & "\fraud_kpi_summary.csv"),
+				        [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    ExpectedColumns = {
+				        "test_total_transactions", "test_actual_fraud_transactions", "test_actual_legitimate_transactions",
+				        "test_fraud_prevalence", "test_true_positives", "test_false_positives", "test_true_negatives",
+				        "test_false_negatives", "test_precision", "test_recall", "test_f1_score",
+				        "test_pr_auc_average_precision", "test_roc_auc", "decision_threshold"},
+				    SchemaChecked =
+				        if Table.ColumnNames(Promoted) = ExpectedColumns and Table.RowCount(Promoted) = 1 then Promoted
+				        else error Error.Record("KPI summary changed", "fraud_kpi_summary.csv must have exactly one row and the 14 documented columns.",
+				            [columns = Table.ColumnNames(Promoted), rows = Table.RowCount(Promoted)]),
+				    Typed = Table.TransformColumnTypes(SchemaChecked, {
+				        {"test_total_transactions", Int64.Type}, {"test_actual_fraud_transactions", Int64.Type},
+				        {"test_actual_legitimate_transactions", Int64.Type}, {"test_fraud_prevalence", type number},
+				        {"test_true_positives", Int64.Type}, {"test_false_positives", Int64.Type},
+				        {"test_true_negatives", Int64.Type}, {"test_false_negatives", Int64.Type},
+				        {"test_precision", type number}, {"test_recall", type number}, {"test_f1_score", type number},
+				        {"test_pr_auc_average_precision", type number}, {"test_roc_auc", type number},
+				        {"decision_threshold", type number}
+				    }, "en-US"),
+				    Renamed = Table.RenameColumns(Typed, {
+				        {"test_total_transactions", "Test Transactions"}, {"test_actual_fraud_transactions", "Actual Fraud"},
+				        {"test_actual_legitimate_transactions", "Actual Legitimate"}, {"test_fraud_prevalence", "Fraud Prevalence"},
+				        {"test_true_positives", "True Positives"}, {"test_false_positives", "False Positives"},
+				        {"test_true_negatives", "True Negatives"}, {"test_false_negatives", "False Negatives"},
+				        {"test_precision", "Precision"}, {"test_recall", "Recall"}, {"test_f1_score", "F1 Score"},
+				        {"test_pr_auc_average_precision", "PR-AUC (Average Precision)"}, {"test_roc_auc", "ROC-AUC"},
+				        {"decision_threshold", "Decision Threshold"}
+				    }),
+				    Info = #"Fraud Model Info"{0},
+				    Kpi = Renamed{0},
+				    Checked =
+				        if Kpi[Decision Threshold] <> Info[Decision Threshold] then
+				            error Error.Record("Threshold mismatch", "fraud_kpi_summary.csv was not produced at the saved 0.35 threshold.", Kpi[Decision Threshold])
+				        else if Kpi[Test Transactions] <> Info[Test Rows] or Kpi[Actual Fraud] <> Info[Test Fraud Rows] then
+				            error Error.Record("KPI population mismatch", "fraud_kpi_summary.csv does not describe the held-out test partition in the metadata.",
+				                [kpi_rows = Kpi[Test Transactions], metadata_rows = Info[Test Rows]])
+				        else
+				            Renamed
+				in
+				    Checked
+
+	annotation PBI_ResultType = Table

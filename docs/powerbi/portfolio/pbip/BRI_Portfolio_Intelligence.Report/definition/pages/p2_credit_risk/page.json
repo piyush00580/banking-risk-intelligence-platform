@@ -1,0 +1,1649 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "p2_credit_risk",
+  "displayName": "Credit risk intelligence",
+  "displayOption": "FitToPage",
+  "height": 720,
+  "width": 1280,
+  "objects": {
+    "background": [
+      {
+        "properties": {
+          "color": {
+            "solid": {
+              "color": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'#F6F2E9'"
+                  }
+                }
+              }
+            }
+          },
+          "transparency": {
+            "expr": {
+              "Literal": {
+                "Value": "0D"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "outspace": [
+      {
+        "properties": {
+          "color": {
+            "solid": {
+              "color": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'#EFEADF'"
+                  }
+                }
+              }
+            }
+          },
+          "transparency": {
+            "expr": {
+              "Literal": {
+                "Value": "0D"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "credit_page_held_out_only",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Model Partition"
+              }
+            },
+            "Property": "Model Partition Key"
+          }
+        },
+        "type": "Categorical",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "f",
+              "Entity": "Model Partition",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "In": {
+                  "Expressions": [
+                    {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Source": "f"
+                          }
+                        },
+                        "Property": "Model Partition Key"
+                      }
+                    }
+                  ],
+                  "Values": [
+                    [
+                      {
+                        "Literal": {
+                          "Value": "'held_out_test'"
+                        }
+                      }
+                    ]
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "howCreated": "User",
+        "isLockedInViewMode": true
+      }
+    ]
+  },
+  "visualInteractions": [
+    {
+      "source": "scope",
+      "target": "kpi_1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "scope",
+      "target": "kpi_2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "scope",
+      "target": "kpi_3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "scope",
+      "target": "kpi_4",
+      "type": "NoFilter"
+    },
+    {
+      "source": "scope",
+      "target": "kpi_5",
+      "type": "NoFilter"
+    },
+    {
+      "source": "scope",
+      "target": "kpi_6",
+      "type": "NoFilter"
+    },
+    {
+      "source": "scope",
+      "target": "kpi_7",
+      "type": "NoFilter"
+    },
+    {
+      "source": "scope",
+      "target": "kpi_8",
+      "type": "NoFilter"
+    },
+    {
+      "source": "scope",
+      "target": "kpi_9",
+      "type": "NoFilter"
+    },
+    {
+      "source": "scope",
+      "target": "outcomes",
+      "type": "NoFilter"
+    },
+    {
+      "source": "scope",
+      "target": "grade_rate",
+      "type": "NoFilter"
+    },
+    {
+      "source": "scope",
+      "target": "tiers",
+      "type": "NoFilter"
+    },
+    {
+      "source": "scope",
+      "target": "confusion",
+      "type": "NoFilter"
+    },
+    {
+      "source": "scope",
+      "target": "score_distribution",
+      "type": "NoFilter"
+    },
+    {
+      "source": "scope",
+      "target": "metrics_check",
+      "type": "NoFilter"
+    },
+    {
+      "source": "scope",
+      "target": "tier_check",
+      "type": "NoFilter"
+    },
+    {
+      "source": "scope",
+      "target": "filter_notice",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_1",
+      "target": "scope",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_1",
+      "target": "kpi_2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_1",
+      "target": "kpi_3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_1",
+      "target": "kpi_4",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_1",
+      "target": "kpi_5",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_1",
+      "target": "kpi_6",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_1",
+      "target": "kpi_7",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_1",
+      "target": "kpi_8",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_1",
+      "target": "kpi_9",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_1",
+      "target": "outcomes",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_1",
+      "target": "grade_rate",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_1",
+      "target": "tiers",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_1",
+      "target": "confusion",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_1",
+      "target": "score_distribution",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_1",
+      "target": "metrics_check",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_1",
+      "target": "tier_check",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_1",
+      "target": "filter_notice",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_2",
+      "target": "scope",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_2",
+      "target": "kpi_1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_2",
+      "target": "kpi_3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_2",
+      "target": "kpi_4",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_2",
+      "target": "kpi_5",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_2",
+      "target": "kpi_6",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_2",
+      "target": "kpi_7",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_2",
+      "target": "kpi_8",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_2",
+      "target": "kpi_9",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_2",
+      "target": "outcomes",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_2",
+      "target": "grade_rate",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_2",
+      "target": "tiers",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_2",
+      "target": "confusion",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_2",
+      "target": "score_distribution",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_2",
+      "target": "metrics_check",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_2",
+      "target": "tier_check",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_2",
+      "target": "filter_notice",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_3",
+      "target": "scope",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_3",
+      "target": "kpi_1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_3",
+      "target": "kpi_2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_3",
+      "target": "kpi_4",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_3",
+      "target": "kpi_5",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_3",
+      "target": "kpi_6",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_3",
+      "target": "kpi_7",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_3",
+      "target": "kpi_8",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_3",
+      "target": "kpi_9",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_3",
+      "target": "outcomes",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_3",
+      "target": "grade_rate",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_3",
+      "target": "tiers",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_3",
+      "target": "confusion",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_3",
+      "target": "score_distribution",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_3",
+      "target": "metrics_check",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_3",
+      "target": "tier_check",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_3",
+      "target": "filter_notice",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_4",
+      "target": "scope",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_4",
+      "target": "kpi_1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_4",
+      "target": "kpi_2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_4",
+      "target": "kpi_3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_4",
+      "target": "kpi_5",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_4",
+      "target": "kpi_6",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_4",
+      "target": "kpi_7",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_4",
+      "target": "kpi_8",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_4",
+      "target": "kpi_9",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_4",
+      "target": "outcomes",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_4",
+      "target": "grade_rate",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_4",
+      "target": "tiers",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_4",
+      "target": "confusion",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_4",
+      "target": "score_distribution",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_4",
+      "target": "metrics_check",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_4",
+      "target": "tier_check",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_4",
+      "target": "filter_notice",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_5",
+      "target": "scope",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_5",
+      "target": "kpi_1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_5",
+      "target": "kpi_2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_5",
+      "target": "kpi_3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_5",
+      "target": "kpi_4",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_5",
+      "target": "kpi_6",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_5",
+      "target": "kpi_7",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_5",
+      "target": "kpi_8",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_5",
+      "target": "kpi_9",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_5",
+      "target": "outcomes",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_5",
+      "target": "grade_rate",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_5",
+      "target": "tiers",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_5",
+      "target": "confusion",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_5",
+      "target": "score_distribution",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_5",
+      "target": "metrics_check",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_5",
+      "target": "tier_check",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_5",
+      "target": "filter_notice",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_6",
+      "target": "scope",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_6",
+      "target": "kpi_1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_6",
+      "target": "kpi_2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_6",
+      "target": "kpi_3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_6",
+      "target": "kpi_4",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_6",
+      "target": "kpi_5",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_6",
+      "target": "kpi_7",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_6",
+      "target": "kpi_8",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_6",
+      "target": "kpi_9",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_6",
+      "target": "outcomes",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_6",
+      "target": "grade_rate",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_6",
+      "target": "tiers",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_6",
+      "target": "confusion",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_6",
+      "target": "score_distribution",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_6",
+      "target": "metrics_check",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_6",
+      "target": "tier_check",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_6",
+      "target": "filter_notice",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_7",
+      "target": "scope",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_7",
+      "target": "kpi_1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_7",
+      "target": "kpi_2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_7",
+      "target": "kpi_3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_7",
+      "target": "kpi_4",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_7",
+      "target": "kpi_5",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_7",
+      "target": "kpi_6",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_7",
+      "target": "kpi_8",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_7",
+      "target": "kpi_9",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_7",
+      "target": "outcomes",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_7",
+      "target": "grade_rate",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_7",
+      "target": "tiers",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_7",
+      "target": "confusion",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_7",
+      "target": "score_distribution",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_7",
+      "target": "metrics_check",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_7",
+      "target": "tier_check",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_7",
+      "target": "filter_notice",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_8",
+      "target": "scope",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_8",
+      "target": "kpi_1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_8",
+      "target": "kpi_2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_8",
+      "target": "kpi_3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_8",
+      "target": "kpi_4",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_8",
+      "target": "kpi_5",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_8",
+      "target": "kpi_6",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_8",
+      "target": "kpi_7",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_8",
+      "target": "kpi_9",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_8",
+      "target": "outcomes",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_8",
+      "target": "grade_rate",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_8",
+      "target": "tiers",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_8",
+      "target": "confusion",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_8",
+      "target": "score_distribution",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_8",
+      "target": "metrics_check",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_8",
+      "target": "tier_check",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_8",
+      "target": "filter_notice",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_9",
+      "target": "scope",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_9",
+      "target": "kpi_1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_9",
+      "target": "kpi_2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_9",
+      "target": "kpi_3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_9",
+      "target": "kpi_4",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_9",
+      "target": "kpi_5",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_9",
+      "target": "kpi_6",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_9",
+      "target": "kpi_7",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_9",
+      "target": "kpi_8",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_9",
+      "target": "outcomes",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_9",
+      "target": "grade_rate",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_9",
+      "target": "tiers",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_9",
+      "target": "confusion",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_9",
+      "target": "score_distribution",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_9",
+      "target": "metrics_check",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_9",
+      "target": "tier_check",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_9",
+      "target": "filter_notice",
+      "type": "NoFilter"
+    },
+    {
+      "source": "outcomes",
+      "target": "scope",
+      "type": "NoFilter"
+    },
+    {
+      "source": "outcomes",
+      "target": "kpi_1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "outcomes",
+      "target": "kpi_2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "outcomes",
+      "target": "kpi_3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "outcomes",
+      "target": "kpi_4",
+      "type": "NoFilter"
+    },
+    {
+      "source": "outcomes",
+      "target": "kpi_5",
+      "type": "NoFilter"
+    },
+    {
+      "source": "outcomes",
+      "target": "kpi_6",
+      "type": "NoFilter"
+    },
+    {
+      "source": "outcomes",
+      "target": "kpi_7",
+      "type": "NoFilter"
+    },
+    {
+      "source": "outcomes",
+      "target": "kpi_8",
+      "type": "NoFilter"
+    },
+    {
+      "source": "outcomes",
+      "target": "kpi_9",
+      "type": "NoFilter"
+    },
+    {
+      "source": "outcomes",
+      "target": "grade_rate",
+      "type": "NoFilter"
+    },
+    {
+      "source": "outcomes",
+      "target": "tiers",
+      "type": "NoFilter"
+    },
+    {
+      "source": "outcomes",
+      "target": "confusion",
+      "type": "NoFilter"
+    },
+    {
+      "source": "outcomes",
+      "target": "score_distribution",
+      "type": "NoFilter"
+    },
+    {
+      "source": "outcomes",
+      "target": "metrics_check",
+      "type": "NoFilter"
+    },
+    {
+      "source": "outcomes",
+      "target": "tier_check",
+      "type": "NoFilter"
+    },
+    {
+      "source": "outcomes",
+      "target": "filter_notice",
+      "type": "NoFilter"
+    },
+    {
+      "source": "grade_rate",
+      "target": "scope",
+      "type": "NoFilter"
+    },
+    {
+      "source": "grade_rate",
+      "target": "kpi_1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "grade_rate",
+      "target": "kpi_2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "grade_rate",
+      "target": "kpi_3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "grade_rate",
+      "target": "kpi_4",
+      "type": "NoFilter"
+    },
+    {
+      "source": "grade_rate",
+      "target": "kpi_5",
+      "type": "NoFilter"
+    },
+    {
+      "source": "grade_rate",
+      "target": "kpi_6",
+      "type": "NoFilter"
+    },
+    {
+      "source": "grade_rate",
+      "target": "kpi_7",
+      "type": "NoFilter"
+    },
+    {
+      "source": "grade_rate",
+      "target": "kpi_8",
+      "type": "NoFilter"
+    },
+    {
+      "source": "grade_rate",
+      "target": "kpi_9",
+      "type": "NoFilter"
+    },
+    {
+      "source": "grade_rate",
+      "target": "outcomes",
+      "type": "NoFilter"
+    },
+    {
+      "source": "grade_rate",
+      "target": "tiers",
+      "type": "NoFilter"
+    },
+    {
+      "source": "grade_rate",
+      "target": "confusion",
+      "type": "NoFilter"
+    },
+    {
+      "source": "grade_rate",
+      "target": "score_distribution",
+      "type": "NoFilter"
+    },
+    {
+      "source": "grade_rate",
+      "target": "metrics_check",
+      "type": "NoFilter"
+    },
+    {
+      "source": "grade_rate",
+      "target": "tier_check",
+      "type": "NoFilter"
+    },
+    {
+      "source": "grade_rate",
+      "target": "filter_notice",
+      "type": "NoFilter"
+    },
+    {
+      "source": "tiers",
+      "target": "scope",
+      "type": "NoFilter"
+    },
+    {
+      "source": "tiers",
+      "target": "kpi_1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "tiers",
+      "target": "kpi_2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "tiers",
+      "target": "kpi_3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "tiers",
+      "target": "kpi_4",
+      "type": "NoFilter"
+    },
+    {
+      "source": "tiers",
+      "target": "kpi_5",
+      "type": "NoFilter"
+    },
+    {
+      "source": "tiers",
+      "target": "kpi_6",
+      "type": "NoFilter"
+    },
+    {
+      "source": "tiers",
+      "target": "kpi_7",
+      "type": "NoFilter"
+    },
+    {
+      "source": "tiers",
+      "target": "kpi_8",
+      "type": "NoFilter"
+    },
+    {
+      "source": "tiers",
+      "target": "kpi_9",
+      "type": "NoFilter"
+    },
+    {
+      "source": "tiers",
+      "target": "outcomes",
+      "type": "NoFilter"
+    },
+    {
+      "source": "tiers",
+      "target": "grade_rate",
+      "type": "NoFilter"
+    },
+    {
+      "source": "tiers",
+      "target": "confusion",
+      "type": "NoFilter"
+    },
+    {
+      "source": "tiers",
+      "target": "score_distribution",
+      "type": "NoFilter"
+    },
+    {
+      "source": "tiers",
+      "target": "metrics_check",
+      "type": "NoFilter"
+    },
+    {
+      "source": "tiers",
+      "target": "tier_check",
+      "type": "NoFilter"
+    },
+    {
+      "source": "tiers",
+      "target": "filter_notice",
+      "type": "NoFilter"
+    },
+    {
+      "source": "confusion",
+      "target": "scope",
+      "type": "NoFilter"
+    },
+    {
+      "source": "confusion",
+      "target": "kpi_1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "confusion",
+      "target": "kpi_2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "confusion",
+      "target": "kpi_3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "confusion",
+      "target": "kpi_4",
+      "type": "NoFilter"
+    },
+    {
+      "source": "confusion",
+      "target": "kpi_5",
+      "type": "NoFilter"
+    },
+    {
+      "source": "confusion",
+      "target": "kpi_6",
+      "type": "NoFilter"
+    },
+    {
+      "source": "confusion",
+      "target": "kpi_7",
+      "type": "NoFilter"
+    },
+    {
+      "source": "confusion",
+      "target": "kpi_8",
+      "type": "NoFilter"
+    },
+    {
+      "source": "confusion",
+      "target": "kpi_9",
+      "type": "NoFilter"
+    },
+    {
+      "source": "confusion",
+      "target": "outcomes",
+      "type": "NoFilter"
+    },
+    {
+      "source": "confusion",
+      "target": "grade_rate",
+      "type": "NoFilter"
+    },
+    {
+      "source": "confusion",
+      "target": "tiers",
+      "type": "NoFilter"
+    },
+    {
+      "source": "confusion",
+      "target": "score_distribution",
+      "type": "NoFilter"
+    },
+    {
+      "source": "confusion",
+      "target": "metrics_check",
+      "type": "NoFilter"
+    },
+    {
+      "source": "confusion",
+      "target": "tier_check",
+      "type": "NoFilter"
+    },
+    {
+      "source": "confusion",
+      "target": "filter_notice",
+      "type": "NoFilter"
+    },
+    {
+      "source": "score_distribution",
+      "target": "scope",
+      "type": "NoFilter"
+    },
+    {
+      "source": "score_distribution",
+      "target": "kpi_1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "score_distribution",
+      "target": "kpi_2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "score_distribution",
+      "target": "kpi_3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "score_distribution",
+      "target": "kpi_4",
+      "type": "NoFilter"
+    },
+    {
+      "source": "score_distribution",
+      "target": "kpi_5",
+      "type": "NoFilter"
+    },
+    {
+      "source": "score_distribution",
+      "target": "kpi_6",
+      "type": "NoFilter"
+    },
+    {
+      "source": "score_distribution",
+      "target": "kpi_7",
+      "type": "NoFilter"
+    },
+    {
+      "source": "score_distribution",
+      "target": "kpi_8",
+      "type": "NoFilter"
+    },
+    {
+      "source": "score_distribution",
+      "target": "kpi_9",
+      "type": "NoFilter"
+    },
+    {
+      "source": "score_distribution",
+      "target": "outcomes",
+      "type": "NoFilter"
+    },
+    {
+      "source": "score_distribution",
+      "target": "grade_rate",
+      "type": "NoFilter"
+    },
+    {
+      "source": "score_distribution",
+      "target": "tiers",
+      "type": "NoFilter"
+    },
+    {
+      "source": "score_distribution",
+      "target": "confusion",
+      "type": "NoFilter"
+    },
+    {
+      "source": "score_distribution",
+      "target": "metrics_check",
+      "type": "NoFilter"
+    },
+    {
+      "source": "score_distribution",
+      "target": "tier_check",
+      "type": "NoFilter"
+    },
+    {
+      "source": "score_distribution",
+      "target": "filter_notice",
+      "type": "NoFilter"
+    },
+    {
+      "source": "metrics_check",
+      "target": "scope",
+      "type": "NoFilter"
+    },
+    {
+      "source": "metrics_check",
+      "target": "kpi_1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "metrics_check",
+      "target": "kpi_2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "metrics_check",
+      "target": "kpi_3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "metrics_check",
+      "target": "kpi_4",
+      "type": "NoFilter"
+    },
+    {
+      "source": "metrics_check",
+      "target": "kpi_5",
+      "type": "NoFilter"
+    },
+    {
+      "source": "metrics_check",
+      "target": "kpi_6",
+      "type": "NoFilter"
+    },
+    {
+      "source": "metrics_check",
+      "target": "kpi_7",
+      "type": "NoFilter"
+    },
+    {
+      "source": "metrics_check",
+      "target": "kpi_8",
+      "type": "NoFilter"
+    },
+    {
+      "source": "metrics_check",
+      "target": "kpi_9",
+      "type": "NoFilter"
+    },
+    {
+      "source": "metrics_check",
+      "target": "outcomes",
+      "type": "NoFilter"
+    },
+    {
+      "source": "metrics_check",
+      "target": "grade_rate",
+      "type": "NoFilter"
+    },
+    {
+      "source": "metrics_check",
+      "target": "tiers",
+      "type": "NoFilter"
+    },
+    {
+      "source": "metrics_check",
+      "target": "confusion",
+      "type": "NoFilter"
+    },
+    {
+      "source": "metrics_check",
+      "target": "score_distribution",
+      "type": "NoFilter"
+    },
+    {
+      "source": "metrics_check",
+      "target": "tier_check",
+      "type": "NoFilter"
+    },
+    {
+      "source": "metrics_check",
+      "target": "filter_notice",
+      "type": "NoFilter"
+    },
+    {
+      "source": "tier_check",
+      "target": "scope",
+      "type": "NoFilter"
+    },
+    {
+      "source": "tier_check",
+      "target": "kpi_1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "tier_check",
+      "target": "kpi_2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "tier_check",
+      "target": "kpi_3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "tier_check",
+      "target": "kpi_4",
+      "type": "NoFilter"
+    },
+    {
+      "source": "tier_check",
+      "target": "kpi_5",
+      "type": "NoFilter"
+    },
+    {
+      "source": "tier_check",
+      "target": "kpi_6",
+      "type": "NoFilter"
+    },
+    {
+      "source": "tier_check",
+      "target": "kpi_7",
+      "type": "NoFilter"
+    },
+    {
+      "source": "tier_check",
+      "target": "kpi_8",
+      "type": "NoFilter"
+    },
+    {
+      "source": "tier_check",
+      "target": "kpi_9",
+      "type": "NoFilter"
+    },
+    {
+      "source": "tier_check",
+      "target": "outcomes",
+      "type": "NoFilter"
+    },
+    {
+      "source": "tier_check",
+      "target": "grade_rate",
+      "type": "NoFilter"
+    },
+    {
+      "source": "tier_check",
+      "target": "tiers",
+      "type": "NoFilter"
+    },
+    {
+      "source": "tier_check",
+      "target": "confusion",
+      "type": "NoFilter"
+    },
+    {
+      "source": "tier_check",
+      "target": "score_distribution",
+      "type": "NoFilter"
+    },
+    {
+      "source": "tier_check",
+      "target": "metrics_check",
+      "type": "NoFilter"
+    },
+    {
+      "source": "tier_check",
+      "target": "filter_notice",
+      "type": "NoFilter"
+    },
+    {
+      "source": "filter_notice",
+      "target": "scope",
+      "type": "NoFilter"
+    },
+    {
+      "source": "filter_notice",
+      "target": "kpi_1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "filter_notice",
+      "target": "kpi_2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "filter_notice",
+      "target": "kpi_3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "filter_notice",
+      "target": "kpi_4",
+      "type": "NoFilter"
+    },
+    {
+      "source": "filter_notice",
+      "target": "kpi_5",
+      "type": "NoFilter"
+    },
+    {
+      "source": "filter_notice",
+      "target": "kpi_6",
+      "type": "NoFilter"
+    },
+    {
+      "source": "filter_notice",
+      "target": "kpi_7",
+      "type": "NoFilter"
+    },
+    {
+      "source": "filter_notice",
+      "target": "kpi_8",
+      "type": "NoFilter"
+    },
+    {
+      "source": "filter_notice",
+      "target": "kpi_9",
+      "type": "NoFilter"
+    },
+    {
+      "source": "filter_notice",
+      "target": "outcomes",
+      "type": "NoFilter"
+    },
+    {
+      "source": "filter_notice",
+      "target": "grade_rate",
+      "type": "NoFilter"
+    },
+    {
+      "source": "filter_notice",
+      "target": "tiers",
+      "type": "NoFilter"
+    },
+    {
+      "source": "filter_notice",
+      "target": "confusion",
+      "type": "NoFilter"
+    },
+    {
+      "source": "filter_notice",
+      "target": "score_distribution",
+      "type": "NoFilter"
+    },
+    {
+      "source": "filter_notice",
+      "target": "metrics_check",
+      "type": "NoFilter"
+    },
+    {
+      "source": "filter_notice",
+      "target": "tier_check",
+      "type": "NoFilter"
+    }
+  ]
+}

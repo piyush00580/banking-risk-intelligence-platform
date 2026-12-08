@@ -1,0 +1,26 @@
+table 'Age Band'
+	lineageTag: 635ce9e0-43a6-58cd-9eca-f01a2098b078
+
+	column 'Age Band'
+		dataType: string
+		lineageTag: 517bc24a-163d-56e2-966d-0a585aa00513
+		summarizeBy: none
+		sourceColumn: Age Band
+		sortByColumn: 'Band Order'
+
+		annotation SummarizationSetBy = User
+
+	column 'Band Order'
+		dataType: int64
+		lineageTag: 52138ba6-97d7-5516-9752-75e39e257036
+		summarizeBy: none
+		sourceColumn: Band Order
+
+		annotation SummarizationSetBy = User
+
+	partition 'Age Band' = m
+		mode: import
+		source =
+				fnCreditBandDimension(#"Credit Report Band Definitions"[Age])
+
+	annotation PBI_ResultType = Table

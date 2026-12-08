@@ -1,0 +1,66 @@
+table 'Credit Confusion Matrix Layout'
+	lineageTag: 848d4495-f75c-534f-b09a-12214118dc9d
+
+	column 'Actual Outcome'
+		dataType: string
+		lineageTag: 16d2b9c2-cfe1-5a43-b61e-05bed105bbdb
+		summarizeBy: none
+		sourceColumn: Actual Outcome
+		sortByColumn: 'Actual Order'
+
+		annotation SummarizationSetBy = User
+
+	column 'Actual Order'
+		dataType: int64
+		lineageTag: 2cce6f59-c4ad-576b-b44e-b829c33637bf
+		summarizeBy: none
+		sourceColumn: Actual Order
+
+		annotation SummarizationSetBy = User
+
+	column 'Predicted Outcome'
+		dataType: string
+		lineageTag: f89b2810-574b-5e4e-9e6e-903a3ae6a4ff
+		summarizeBy: none
+		sourceColumn: Predicted Outcome
+		sortByColumn: 'Predicted Order'
+
+		annotation SummarizationSetBy = User
+
+	column 'Predicted Order'
+		dataType: int64
+		lineageTag: 45a8f660-ddb0-544a-a438-d4694d85442b
+		summarizeBy: none
+		sourceColumn: Predicted Order
+
+		annotation SummarizationSetBy = User
+
+	column 'Cell'
+		dataType: string
+		lineageTag: 2c0b3410-1919-5d4f-a213-46b50246dc55
+		summarizeBy: none
+		sourceColumn: Cell
+
+		annotation SummarizationSetBy = User
+
+	column 'Cell Meaning'
+		dataType: string
+		lineageTag: 3fbc43d9-a0ea-5c1b-8d24-7c01547812bc
+		summarizeBy: none
+		sourceColumn: Cell Meaning
+
+		annotation SummarizationSetBy = User
+
+	partition 'Credit Confusion Matrix Layout' = m
+		mode: import
+		source =
+				#table(
+				    type table [#"Actual Outcome" = text, #"Actual Order" = Int64.Type,
+				                #"Predicted Outcome" = text, #"Predicted Order" = Int64.Type,
+				                #"Cell" = text, #"Cell Meaning" = text],
+				    {{"Default", 1, "Default", 1, "TP", "Defaulted and flagged (true positive)"},
+				     {"Default", 1, "Non-default", 2, "FN", "Defaulted but not flagged (false negative)"},
+				     {"Non-default", 2, "Default", 1, "FP", "Repaid but flagged (false positive)"},
+				     {"Non-default", 2, "Non-default", 2, "TN", "Repaid and not flagged (true negative)"}})
+
+	annotation PBI_ResultType = Table

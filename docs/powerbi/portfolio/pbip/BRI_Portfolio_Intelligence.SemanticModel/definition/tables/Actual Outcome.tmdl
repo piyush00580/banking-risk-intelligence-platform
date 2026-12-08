@@ -1,0 +1,35 @@
+table 'Actual Outcome'
+	lineageTag: 1d936ee5-1c9a-59f5-bbc9-4222eed6621f
+
+	column 'Actual Class'
+		dataType: int64
+		lineageTag: c77b95a8-e909-514d-8b56-03ca9cfa9719
+		summarizeBy: none
+		sourceColumn: Actual Class
+
+		annotation SummarizationSetBy = User
+
+	column 'Actual Outcome'
+		dataType: string
+		lineageTag: f4f69fce-ed08-5e6a-a703-b027a4ca3efb
+		summarizeBy: none
+		sourceColumn: Actual Outcome
+		sortByColumn: 'Actual Order'
+
+		annotation SummarizationSetBy = User
+
+	column 'Actual Order'
+		dataType: int64
+		lineageTag: 42241527-55ca-55ce-b618-ab6eb41c0706
+		summarizeBy: none
+		sourceColumn: Actual Order
+
+		annotation SummarizationSetBy = User
+
+	partition 'Actual Outcome' = m
+		mode: import
+		source =
+				#table(type table [#"Actual Class" = Int64.Type, #"Actual Outcome" = text, #"Actual Order" = Int64.Type],
+				    {{0, "Legitimate", 1}, {1, "Fraud", 2}})
+
+	annotation PBI_ResultType = Table

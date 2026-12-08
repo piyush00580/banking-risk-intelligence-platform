@@ -1,0 +1,65 @@
+table 'Score Band'
+	lineageTag: 6ab0714c-7380-5430-ab33-a2976b31ed6f
+
+	column 'Score Band'
+		dataType: string
+		lineageTag: 852aa0d4-393f-505b-8725-71660d3031e4
+		summarizeBy: none
+		sourceColumn: Score Band
+		sortByColumn: 'Band Order'
+
+		annotation SummarizationSetBy = User
+
+	column 'Band Order'
+		dataType: int64
+		lineageTag: 97ae0436-c2fa-5686-8606-863d24ae80d1
+		summarizeBy: none
+		sourceColumn: Band Order
+
+		annotation SummarizationSetBy = User
+
+	column 'Lower Bound'
+		dataType: double
+		lineageTag: 9721e963-78a1-56b5-95d9-31bf5913f2b6
+		summarizeBy: none
+		sourceColumn: Lower Bound
+
+		annotation SummarizationSetBy = User
+
+	column 'Upper Bound'
+		dataType: double
+		lineageTag: f4479f3a-1bcc-5472-b89a-705543eaf762
+		summarizeBy: none
+		sourceColumn: Upper Bound
+
+		annotation SummarizationSetBy = User
+
+	column 'Tier of Band'
+		dataType: string
+		lineageTag: c1b1c61b-5c7a-5342-bb6c-772f5a9ac663
+		summarizeBy: none
+		sourceColumn: Tier of Band
+
+		annotation SummarizationSetBy = User
+
+	partition 'Score Band' = m
+		mode: import
+		source =
+				let
+				    Def = #"Credit Report Band Definitions"[Score],
+				    Threshold = #"Credit Model Info"{0}[Decision Threshold],
+				    Rows = List.Transform(List.Positions(Def[Labels]), (i) =>
+				        let
+				            lower = if i = 0 then 0 else Def[Edges]{i - 1},
+				            upper = if i = List.Count(Def[Edges]) then 1 else Def[Edges]{i}
+				        in
+				            {Def[Labels]{i}, i + 1, lower, upper,
+				             if lower < 0.15 then "Tier 1 (Prime)" else if lower < Threshold then "Tier 2 (Moderate)" else "Tier 3 (High Default Risk)"}),
+				    Result = #table(
+				        type table [#"Score Band" = text, #"Band Order" = Int64.Type, #"Lower Bound" = number,
+				                    #"Upper Bound" = number, #"Tier of Band" = text],
+				        Rows)
+				in
+				    Result
+
+	annotation PBI_ResultType = Table

@@ -1,0 +1,35 @@
+table 'Predicted Outcome'
+	lineageTag: 65933217-c451-5e50-8b5c-339e729eed5b
+
+	column 'Predicted Class'
+		dataType: int64
+		lineageTag: 5437f334-daad-5135-98c9-a3e46b35f3c8
+		summarizeBy: none
+		sourceColumn: Predicted Class
+
+		annotation SummarizationSetBy = User
+
+	column 'Predicted Outcome'
+		dataType: string
+		lineageTag: 0a9a31f3-4420-5160-b9fc-e04763296b5e
+		summarizeBy: none
+		sourceColumn: Predicted Outcome
+		sortByColumn: 'Predicted Order'
+
+		annotation SummarizationSetBy = User
+
+	column 'Predicted Order'
+		dataType: int64
+		lineageTag: 9523d67a-0d8f-5bb2-aa7f-8d064d838e06
+		summarizeBy: none
+		sourceColumn: Predicted Order
+
+		annotation SummarizationSetBy = User
+
+	partition 'Predicted Outcome' = m
+		mode: import
+		source =
+				#table(type table [#"Predicted Class" = Int64.Type, #"Predicted Outcome" = text, #"Predicted Order" = Int64.Type],
+				    {{0, "Not flagged", 1}, {1, "Flagged as fraud", 2}})
+
+	annotation PBI_ResultType = Table

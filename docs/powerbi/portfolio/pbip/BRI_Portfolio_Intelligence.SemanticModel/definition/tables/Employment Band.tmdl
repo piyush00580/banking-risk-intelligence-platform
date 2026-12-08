@@ -1,0 +1,26 @@
+table 'Employment Band'
+	lineageTag: a180215e-fbcf-5655-9d8f-29457ae64d3e
+
+	column 'Employment Band'
+		dataType: string
+		lineageTag: 150b3a08-9bab-51ab-b4bf-68775c5546cd
+		summarizeBy: none
+		sourceColumn: Employment Band
+		sortByColumn: 'Band Order'
+
+		annotation SummarizationSetBy = User
+
+	column 'Band Order'
+		dataType: int64
+		lineageTag: 370530c5-afda-58da-902c-12bbde26bd8e
+		summarizeBy: none
+		sourceColumn: Band Order
+
+		annotation SummarizationSetBy = User
+
+	partition 'Employment Band' = m
+		mode: import
+		source =
+				fnCreditBandDimension(#"Credit Report Band Definitions"[Employment])
+
+	annotation PBI_ResultType = Table

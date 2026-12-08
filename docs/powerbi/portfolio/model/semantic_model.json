@@ -1,0 +1,68 @@
+{
+  "_about": "Combined Power BI semantic model for the Portfolio Intelligence report (Phase 9.8). It COMPOSES the Phase 9.6 credit model and the Phase 9.7 fraud model unchanged, renames only the five objects whose names would collide in one model, and adds three disconnected reporting tables. DATA_MODEL.md explains it; src/build_powerbi_portfolio_pbip.py builds the PBIP project from it; tests/test_powerbi_portfolio_dashboard.py checks it.",
+  "project": "BRI_Portfolio_Intelligence",
+  "domains": {
+    "credit": {
+      "label": "Credit risk",
+      "semantic_model": "../credit_risk/model/semantic_model.json",
+      "power_query": "../credit_risk/power_query",
+      "dax": "../credit_risk/dax/credit_measures.dax",
+      "validation": "../credit_risk/validation/expected_measure_values.json",
+      "fact_table": "Credit Loans",
+      "measure_table": "Credit Measures",
+      "renames": {
+        "queries": { "Report Band Definitions": "Credit Report Band Definitions", "fnBandDimension": "fnCreditBandDimension" },
+        "tables": { "Confusion Matrix Layout": "Credit Confusion Matrix Layout" },
+        "measures": { "Decision Threshold": "Credit Decision Threshold", "Page Filter Notice": "Credit Page Filter Notice" }
+      }
+    },
+    "fraud": {
+      "label": "Fraud detection",
+      "semantic_model": "../fraud/model/semantic_model.json",
+      "power_query": "../fraud/power_query",
+      "dax": "../fraud/dax/fraud_measures.dax",
+      "validation": "../fraud/validation/expected_measure_values.json",
+      "fact_table": "Fraud Transactions",
+      "measure_table": "Fraud Measures",
+      "renames": {
+        "queries": { "Report Band Definitions": "Fraud Report Band Definitions", "fnBandDimension": "fnFraudBandDimension" },
+        "tables": { "Confusion Matrix Layout": "Fraud Confusion Matrix Layout" },
+        "measures": { "Decision Threshold": "Fraud Decision Threshold", "Page Filter Notice": "Fraud Page Filter Notice" }
+      }
+    }
+  },
+  "tables": {
+    "Risk Domain": { "role": "disconnected", "domain": "shared", "query": "power_query/01_Risk_Domain.pq",
+      "grain": "One row per analytical domain (2 rows). Descriptive context only; no figures.",
+      "columns": { "Domain Key": "Text", "Domain": "Text", "Domain Order": "Int64", "Prediction Target": "Text",
+                   "Unit of Analysis": "Text", "Positive Class": "Text", "Evaluation Population": "Text",
+                   "Threshold Selection": "Text", "False Positive Meaning": "Text", "False Negative Meaning": "Text",
+                   "Source Files": "Text" },
+      "hidden": ["Domain Key", "Domain Order"],
+      "sort": { "Domain": "Domain Order" } },
+    "Comparison Metric": { "role": "disconnected", "domain": "shared", "query": "power_query/02_Comparison_Metric.pq",
+      "grain": "One row per benchmark figure shown on the cross-domain page (15 rows).",
+      "columns": { "Metric Key": "Text", "Metric": "Text", "Metric Order": "Int64", "Metric Group": "Text",
+                   "Display Format": "Text", "Definition": "Text" },
+      "hidden": ["Metric Key", "Metric Order", "Display Format"],
+      "sort": { "Metric": "Metric Order" } },
+    "Portfolio Measures": { "role": "measures", "domain": "shared", "query": "power_query/02_Comparison_Metric.pq",
+      "columns": { "(measure table)": "Text" }, "hidden": ["(measure table)"] }
+  },
+  "relationships": [],
+  "cross_domain_relationships": [],
+  "rules": {
+    "relationship_defaults": "Every relationship is inherited from its own domain model: many-to-one, single direction (dimension filters fact), active.",
+    "no_cross_domain_relationship": "No relationship joins a credit table to a fraud table, and the shared tables have no relationships at all.",
+    "no_composite_score": "No measure adds, averages or weights a credit figure with a fraud figure.",
+    "page_filters": { "Credit risk intelligence": "Model Partition[Model Partition Key] = held_out_test (locked)" }
+  },
+  "model_options": {
+    "culture": "en-US",
+    "discourageImplicitMeasures": true,
+    "fastCombine": false,
+    "fastCombine_reason": "Not needed: the full refresh in Power BI Desktop 2.160.1151.0 succeeded with privacy levels respected (no Formula.Firewall error). See DATA_MODEL.md, 'Refresh behaviour'."
+  },
+  "dax": "dax/portfolio_measures.dax",
+  "theme": "../credit_risk/theme/BRI_Ledger_theme.json"
+}

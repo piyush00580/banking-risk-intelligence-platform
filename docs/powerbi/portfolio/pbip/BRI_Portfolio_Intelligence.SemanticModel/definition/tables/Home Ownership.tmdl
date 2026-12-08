@@ -1,0 +1,35 @@
+table 'Home Ownership'
+	lineageTag: f771a28f-c873-54c1-8531-c05de59baf5f
+
+	column 'Home Ownership Code'
+		dataType: string
+		lineageTag: 5b51a830-ff46-53ca-a24c-708af1a9a411
+		summarizeBy: none
+		sourceColumn: Home Ownership Code
+
+		annotation SummarizationSetBy = User
+
+	column 'Home Ownership'
+		dataType: string
+		lineageTag: c098a566-52ea-5573-bfd6-1bcd556c7496
+		summarizeBy: none
+		sourceColumn: Home Ownership
+		sortByColumn: 'Ownership Order'
+
+		annotation SummarizationSetBy = User
+
+	column 'Ownership Order'
+		dataType: int64
+		lineageTag: 93bf4de3-b6b7-52a8-b226-02973f660057
+		summarizeBy: none
+		sourceColumn: Ownership Order
+
+		annotation SummarizationSetBy = User
+
+	partition 'Home Ownership' = m
+		mode: import
+		source =
+				#table(type table [#"Home Ownership Code" = text, #"Home Ownership" = text, #"Ownership Order" = Int64.Type],
+				    {{"RENT", "Rent", 1}, {"MORTGAGE", "Mortgage", 2}, {"OWN", "Own", 3}, {"OTHER", "Other", 4}})
+
+	annotation PBI_ResultType = Table

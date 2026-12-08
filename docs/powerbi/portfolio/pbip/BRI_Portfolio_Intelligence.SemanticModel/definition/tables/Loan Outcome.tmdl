@@ -1,0 +1,35 @@
+table 'Loan Outcome'
+	lineageTag: 138fa422-4c60-50d4-a5b9-7869c43f1db1
+
+	column 'Loan Status'
+		dataType: int64
+		lineageTag: 361e1c7c-cad3-566a-a719-d29b5aa4ad60
+		summarizeBy: none
+		sourceColumn: Loan Status
+
+		annotation SummarizationSetBy = User
+
+	column 'Outcome'
+		dataType: string
+		lineageTag: 8ece81a5-6b57-50c4-b0b2-66ea10ac7369
+		summarizeBy: none
+		sourceColumn: Outcome
+		sortByColumn: 'Outcome Order'
+
+		annotation SummarizationSetBy = User
+
+	column 'Outcome Order'
+		dataType: int64
+		lineageTag: 38435910-4733-59a6-abb1-52e6f41f5eed
+		summarizeBy: none
+		sourceColumn: Outcome Order
+
+		annotation SummarizationSetBy = User
+
+	partition 'Loan Outcome' = m
+		mode: import
+		source =
+				#table(type table [#"Loan Status" = Int64.Type, #"Outcome" = text, #"Outcome Order" = Int64.Type],
+				    {{0, "Non-default", 1}, {1, "Default", 2}})
+
+	annotation PBI_ResultType = Table

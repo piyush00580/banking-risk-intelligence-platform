@@ -1,0 +1,166 @@
+table 'Portfolio Measures'
+	lineageTag: 1d7aaed8-2807-5f2c-96a6-7f7d28637376
+
+	/// The benchmark figure for the ONE Domain and ONE Metric in context, read from that domain's own measure. BLANK on totals and when both domains are in context, so domains are never added.
+	measure 'Domain Metric Value' =
+			VAR DomainKey = SELECTEDVALUE ( 'Risk Domain'[Domain Key] )
+			VAR MetricKey = SELECTEDVALUE ( 'Comparison Metric'[Metric Key] )
+			RETURN
+			    SWITCH (
+			        DomainKey,
+			        "credit",
+			            SWITCH (
+			                MetricKey,
+			                "population", [HO Applicants],
+			                "positives", [HO Observed Defaults],
+			                "prevalence", [HO Observed Default Rate],
+			                "threshold", [Credit Decision Threshold],
+			                "flagged", [HO True Positives] + [HO False Positives],
+			                "tp", [HO True Positives],
+			                "fp", [HO False Positives],
+			                "fn", [HO False Negatives],
+			                "tn", [HO True Negatives],
+			                "precision", [HO Precision],
+			                "recall", [HO Recall],
+			                "f1", [HO F1 Score],
+			                "roc_auc", [HO ROC-AUC],
+			                "pr_auc", [HO PR-AUC],
+			                "pr_auc_baseline", [HO Observed Default Rate]
+			            ),
+			        "fraud",
+			            SWITCH (
+			                MetricKey,
+			                "population", [Total Test Transactions],
+			                "positives", [Actual Fraud Transactions],
+			                "prevalence", [Fraud Prevalence],
+			                "threshold", [Fraud Decision Threshold],
+			                "flagged", [Predicted Fraud Transactions],
+			                "tp", [True Positives],
+			                "fp", [False Positives],
+			                "fn", [False Negatives],
+			                "tn", [True Negatives],
+			                "precision", [Precision],
+			                "recall", [Recall],
+			                "f1", [F1 Score],
+			                "roc_auc", [ROC-AUC],
+			                "pr_auc", [PR-AUC],
+			                "pr_auc_baseline", [Fraud Prevalence]
+			            )
+			    )
+		displayFolder: Cross-Domain
+		lineageTag: de152a06-e8bd-5086-82f4-7aa4017c40d5
+
+	/// [Domain Metric Value] formatted with the metric's own display format (counts, percentages or a threshold). Text, so one matrix can mix formats without a dynamic format string.
+	measure 'Domain Metric Display' =
+			VAR V = [Domain Metric Value]
+			VAR Fmt = SELECTEDVALUE ( 'Comparison Metric'[Display Format] )
+			RETURN
+			    IF ( NOT ISBLANK ( V ) && NOT ISBLANK ( Fmt ), FORMAT ( V, Fmt ) )
+		displayFolder: Cross-Domain
+		lineageTag: f6483bf1-2fac-5714-ae58-7fd7c19d143e
+
+	/// Plain-language definition of the metric in context (tooltip text).
+	measure 'Metric Definition' =
+			SELECTEDVALUE ( 'Comparison Metric'[Definition] )
+		displayFolder: Cross-Domain
+		lineageTag: b3effbc3-24be-5b58-a62c-143f00446a79
+
+	/// States how far apart the two target prevalences are. A descriptive ratio of two separate rates, not a combined figure.
+	measure 'Prevalence Context Note' =
+			VAR CreditRate = [HO Observed Default Rate]
+			VAR FraudRate = [Fraud Prevalence]
+			RETURN
+			    "Defaults are " & FORMAT ( CreditRate, "0.00%" ) & " of held-out credit applications; frauds are "
+			        & FORMAT ( FraudRate, "0.000%" ) & " of held-out card transactions, about "
+			        & FORMAT ( DIVIDE ( CreditRate, FraudRate ), "#,0" )
+			        & " times rarer. Precision, recall and PR-AUC depend on that balance, so equal-looking values do not mean equal difficulty."
+		displayFolder: Cross-Domain
+		lineageTag: b890586c-d39b-51f0-b9a9-537566be9606
+
+	/// One-line population statement for the credit column of the overview page.
+	measure 'Credit Population Note' =
+			FORMAT ( [HO Applicants], "#,0" ) & " held-out loan applications · "
+			    & FORMAT ( [HO Observed Defaults], "#,0" ) & " observed defaults · threshold "
+			    & FORMAT ( [Credit Decision Threshold], "0.00" )
+		displayFolder: Executive Overview
+		lineageTag: 851bef4a-55c2-5feb-9c96-392a7243a677
+
+	/// One-line population statement for the fraud column of the overview page.
+	measure 'Fraud Population Note' =
+			FORMAT ( [Total Test Transactions], "#,0" ) & " held-out card transactions · "
+			    & FORMAT ( [Actual Fraud Transactions], "#,0" ) & " observed frauds · threshold "
+			    & FORMAT ( [Fraud Decision Threshold], "0.00" )
+		displayFolder: Executive Overview
+		lineageTag: b4a247eb-f411-53aa-93af-05480ae2aea9
+
+	/// States that the two evaluations are separate and never summed.
+	measure 'Portfolio Scope Statement' =
+			"Two separate held-out evaluations: " & FORMAT ( [HO Applicants], "#,0" ) & " loan applications and "
+			    & FORMAT ( [Total Test Transactions], "#,0" )
+			    & " card transactions. They differ in unit, target and threshold, so their populations are never added and no combined score exists."
+		displayFolder: Executive Overview
+		lineageTag: 41c980f6-e04e-59a9-9124-afe2b7f725b1
+
+	/// "Verified" when a filter on any dimension of one domain leaves the other domain's fact table untouched, the cross-domain tables filter neither fact table, and each domain's own filters still work (controls).
+	measure 'Domain Isolation Check' =
+			VAR CreditAll = CALCULATE ( COUNTROWS ( 'Credit Loans' ), REMOVEFILTERS () )
+			VAR FraudAll = CALCULATE ( COUNTROWS ( 'Fraud Transactions' ), REMOVEFILTERS () )
+			-- Every fraud dimension filtered at once: credit rows must be unchanged.
+			VAR CreditUnderFraudFilters =
+			    CALCULATE (
+			        COUNTROWS ( 'Credit Loans' ),
+			        REMOVEFILTERS (),
+			        'Actual Outcome'[Actual Class] = 1,
+			        'Predicted Outcome'[Predicted Class] = 1,
+			        'Risk Category'[Risk Category Key] = "very_high",
+			        'Probability Band'[Probability Band] = "0.90-1.00",
+			        'Amount Band'[Amount Band] = "2,500+"
+			    )
+			-- Credit dimensions filtered: fraud rows must be unchanged.
+			VAR FraudUnderCreditFilters =
+			    CALCULATE (
+			        COUNTROWS ( 'Fraud Transactions' ),
+			        REMOVEFILTERS (),
+			        'Loan Grade'[Loan Grade] = "G",
+			        'Loan Outcome'[Loan Status] = 1,
+			        'Model Partition'[Model Partition Key] = "train_in_sample",
+			        'Risk Tier'[Risk Tier] = "Tier 3 (High Default Risk)",
+			        'Score Band'[Score Band] = "0.95-1.00"
+			    )
+			-- The cross-domain axis tables must filter neither fact table.
+			VAR CreditUnderDomainAxis =
+			    CALCULATE ( COUNTROWS ( 'Credit Loans' ), REMOVEFILTERS (), 'Risk Domain'[Domain Key] = "fraud", 'Comparison Metric'[Metric Key] = "precision" )
+			VAR FraudUnderDomainAxis =
+			    CALCULATE ( COUNTROWS ( 'Fraud Transactions' ), REMOVEFILTERS (), 'Risk Domain'[Domain Key] = "credit", 'Comparison Metric'[Metric Key] = "recall" )
+			-- Controls: each domain's own dimension DOES filter its own fact table.
+			VAR CreditControl = CALCULATE ( COUNTROWS ( 'Credit Loans' ), REMOVEFILTERS (), 'Loan Grade'[Loan Grade] = "G" )
+			VAR FraudControl = CALCULATE ( COUNTROWS ( 'Fraud Transactions' ), REMOVEFILTERS (), 'Actual Outcome'[Actual Class] = 1 )
+			VAR Isolated =
+			    CreditUnderFraudFilters = CreditAll && FraudUnderCreditFilters = FraudAll
+			        && CreditUnderDomainAxis = CreditAll && FraudUnderDomainAxis = FraudAll
+			VAR ControlsWork = CreditControl < CreditAll && FraudControl < FraudAll
+			RETURN
+			    IF (
+			        Isolated && ControlsWork,
+			        "Verified: no filter path joins the credit and fraud tables (" & FORMAT ( CreditAll, "#,0" ) & " credit rows and "
+			            & FORMAT ( FraudAll, "#,0" ) & " fraud rows are unchanged by the other domain's filters)",
+			        "MISMATCH: a filter on one domain changed the other domain's rows, or a domain's own filter had no effect. Check the model relationships before using this report."
+			    )
+		displayFolder: Checks
+		lineageTag: 28fe71d1-abfa-5a2b-8ff7-697f8527c5a5
+
+	column '(measure table)'
+		dataType: string
+		isHidden
+		lineageTag: 1b1c90cd-d2ac-5c66-adbf-b6a310046b29
+		summarizeBy: none
+		sourceColumn: (measure table)
+
+		annotation SummarizationSetBy = User
+
+	partition 'Portfolio Measures' = m
+		mode: import
+		source =
+				#table(type table [#"(measure table)" = text], {})
+
+	annotation PBI_ResultType = Table

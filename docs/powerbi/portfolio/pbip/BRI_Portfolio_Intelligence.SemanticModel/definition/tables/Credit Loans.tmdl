@@ -1,0 +1,281 @@
+table 'Credit Loans'
+	lineageTag: eb1452e4-4444-5526-9b0c-10d956fca9d1
+
+	column 'Applicant Age'
+		dataType: int64
+		lineageTag: 4d089289-22a0-5fd0-93ba-12f46c9286d8
+		summarizeBy: none
+		sourceColumn: Applicant Age
+
+		annotation SummarizationSetBy = User
+
+	column 'Annual Income'
+		dataType: double
+		lineageTag: ac35ffed-b049-509b-b31c-bae93a4b9d68
+		summarizeBy: none
+		sourceColumn: Annual Income
+
+		annotation SummarizationSetBy = User
+
+	column 'Home Ownership Code'
+		dataType: string
+		isHidden
+		lineageTag: 285fff5d-2f7b-5883-baff-83613c8e8c38
+		summarizeBy: none
+		sourceColumn: Home Ownership Code
+
+		annotation SummarizationSetBy = User
+
+	column 'Employment Length (Years)'
+		dataType: double
+		lineageTag: f37ad7f7-fdfe-55c8-b65d-c322bb31eec3
+		summarizeBy: none
+		sourceColumn: Employment Length (Years)
+
+		annotation SummarizationSetBy = User
+
+	column 'Loan Purpose Code'
+		dataType: string
+		isHidden
+		lineageTag: 9564176e-f432-5e34-9249-3d740f945c1e
+		summarizeBy: none
+		sourceColumn: Loan Purpose Code
+
+		annotation SummarizationSetBy = User
+
+	column 'Loan Grade'
+		dataType: string
+		isHidden
+		lineageTag: 08069d3e-88a8-5b15-8cc2-0e52d3e317ee
+		summarizeBy: none
+		sourceColumn: Loan Grade
+
+		annotation SummarizationSetBy = User
+
+	column 'Loan Amount'
+		dataType: double
+		lineageTag: bf06061a-255b-56ff-b0d4-d4f48850e3d5
+		summarizeBy: none
+		sourceColumn: Loan Amount
+
+		annotation SummarizationSetBy = User
+
+	column 'Interest Rate (%)'
+		dataType: double
+		lineageTag: 9ad0c902-46e4-5f47-8f4b-522b452289ab
+		summarizeBy: none
+		sourceColumn: Interest Rate (%)
+
+		annotation SummarizationSetBy = User
+
+	column 'Loan-to-Income Ratio'
+		dataType: double
+		lineageTag: 72a69b62-02a6-5956-bb62-5f2e06f05aaf
+		summarizeBy: none
+		sourceColumn: Loan-to-Income Ratio
+
+		annotation SummarizationSetBy = User
+
+	column 'Prior Default Code'
+		dataType: string
+		isHidden
+		lineageTag: 13eebbd6-8034-5bbd-9ec4-c79d0679c1d3
+		summarizeBy: none
+		sourceColumn: Prior Default Code
+
+		annotation SummarizationSetBy = User
+
+	column 'Credit History (Years)'
+		dataType: int64
+		lineageTag: 31aff4b0-ca77-5e00-9e2e-fa662756d8c9
+		summarizeBy: none
+		sourceColumn: Credit History (Years)
+
+		annotation SummarizationSetBy = User
+
+	column 'Loan Status'
+		dataType: int64
+		isHidden
+		lineageTag: 1d509a28-3784-5f16-ac6f-6bbfcf6730f4
+		summarizeBy: none
+		sourceColumn: Loan Status
+
+		annotation SummarizationSetBy = User
+
+	column 'Predicted Default Probability'
+		dataType: double
+		lineageTag: 55b6f10a-8b84-5fe6-bdb1-1cafdcd2dc04
+		summarizeBy: none
+		sourceColumn: Predicted Default Probability
+
+		annotation SummarizationSetBy = User
+
+	column 'Predicted Class'
+		dataType: int64
+		isHidden
+		lineageTag: fada115d-1f55-583e-b4fd-8499451b9b23
+		summarizeBy: none
+		sourceColumn: Predicted Class
+
+		annotation SummarizationSetBy = User
+
+	column 'Risk Tier'
+		dataType: string
+		isHidden
+		lineageTag: 33d31560-2cd4-587a-89da-e2b05fab7a4e
+		summarizeBy: none
+		sourceColumn: Risk Tier
+
+		annotation SummarizationSetBy = User
+
+	column 'Model Partition'
+		dataType: string
+		isHidden
+		lineageTag: 10d46574-a133-5952-bd7a-d0428408c3cb
+		summarizeBy: none
+		sourceColumn: Model Partition
+
+		annotation SummarizationSetBy = User
+
+	column 'Income Band'
+		dataType: string
+		isHidden
+		lineageTag: 329ebd35-b21c-5034-8c4f-8b6b5e68598b
+		summarizeBy: none
+		sourceColumn: Income Band
+
+		annotation SummarizationSetBy = User
+
+	column 'Age Band'
+		dataType: string
+		isHidden
+		lineageTag: 06feba3d-c355-5849-a7d0-00ebf47ed11f
+		summarizeBy: none
+		sourceColumn: Age Band
+
+		annotation SummarizationSetBy = User
+
+	column 'Employment Band'
+		dataType: string
+		isHidden
+		lineageTag: 5b4c5966-b4f1-54b5-b85b-4f62e64eb214
+		summarizeBy: none
+		sourceColumn: Employment Band
+
+		annotation SummarizationSetBy = User
+
+	column 'Loan Amount Band'
+		dataType: string
+		isHidden
+		lineageTag: 4cc4cbee-effe-5625-8f73-e6700434986a
+		summarizeBy: none
+		sourceColumn: Loan Amount Band
+
+		annotation SummarizationSetBy = User
+
+	column 'Loan-to-Income Band'
+		dataType: string
+		isHidden
+		lineageTag: f4505d06-9f5a-5249-bee7-b79a5c21a3f7
+		summarizeBy: none
+		sourceColumn: Loan-to-Income Band
+
+		annotation SummarizationSetBy = User
+
+	column 'Interest Rate Band'
+		dataType: string
+		isHidden
+		lineageTag: 0d742763-b72a-5bab-9182-9febbf42a198
+		summarizeBy: none
+		sourceColumn: Interest Rate Band
+
+		annotation SummarizationSetBy = User
+
+	column 'Score Band'
+		dataType: string
+		isHidden
+		lineageTag: 3735ab67-7753-59bb-bb6e-a969d819a662
+		summarizeBy: none
+		sourceColumn: Score Band
+
+		annotation SummarizationSetBy = User
+
+	partition 'Credit Loans' = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(
+				        File.Contents(CreditExportFolder & "\credit_scored.csv"),
+				        [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    ExpectedColumns = {
+				        "credit_dataset_row_id", "person_age", "person_income", "person_home_ownership",
+				        "person_emp_length", "loan_intent", "loan_grade", "loan_amnt", "loan_int_rate",
+				        "loan_percent_income", "cb_person_default_on_file", "cb_person_cred_hist_length",
+				        "loan_status", "predicted_default_probability", "predicted_class", "risk_tier",
+				        "model_partition"},
+				    MissingColumns = List.Difference(ExpectedColumns, Table.ColumnNames(Promoted)),
+				    SchemaChecked =
+				        if List.IsEmpty(MissingColumns) then Promoted
+				        else error Error.Record("Export schema changed", "credit_scored.csv is missing required columns.", MissingColumns),
+				    WithoutRowId = Table.RemoveColumns(SchemaChecked, {"credit_dataset_row_id"}),
+				    // Empty strings become null BEFORE typing, so a blank can never become 0.
+				    BlanksToNull = Table.ReplaceValue(WithoutRowId, "", null, Replacer.ReplaceValue,
+				        {"person_emp_length", "loan_int_rate"}),
+				    Typed = Table.TransformColumnTypes(BlanksToNull, {
+				        {"person_age", Int64.Type}, {"person_income", type number},
+				        {"person_home_ownership", type text}, {"person_emp_length", type number},
+				        {"loan_intent", type text}, {"loan_grade", type text}, {"loan_amnt", type number},
+				        {"loan_int_rate", type number}, {"loan_percent_income", type number},
+				        {"cb_person_default_on_file", type text}, {"cb_person_cred_hist_length", Int64.Type},
+				        {"loan_status", Int64.Type}, {"predicted_default_probability", type number},
+				        {"predicted_class", Int64.Type}, {"risk_tier", type text}, {"model_partition", type text}
+				    }, "en-US"),
+				    Renamed = Table.RenameColumns(Typed, {
+				        {"person_age", "Applicant Age"}, {"person_income", "Annual Income"},
+				        {"person_home_ownership", "Home Ownership Code"}, {"person_emp_length", "Employment Length (Years)"},
+				        {"loan_intent", "Loan Purpose Code"}, {"loan_grade", "Loan Grade"}, {"loan_amnt", "Loan Amount"},
+				        {"loan_int_rate", "Interest Rate (%)"}, {"loan_percent_income", "Loan-to-Income Ratio"},
+				        {"cb_person_default_on_file", "Prior Default Code"}, {"cb_person_cred_hist_length", "Credit History (Years)"},
+				        {"loan_status", "Loan Status"}, {"predicted_default_probability", "Predicted Default Probability"},
+				        {"predicted_class", "Predicted Class"}, {"risk_tier", "Risk Tier"}, {"model_partition", "Model Partition"}
+				    }),
+
+				    // Report bands, all from the single "Report Band Definitions" query.
+				    Bands = #"Credit Report Band Definitions",
+				    BandOf = (value as nullable number, def as record) as text =>
+				        if value = null then "Not recorded"
+				        else def[Labels]{List.Count(List.Select(def[Edges], (edge) => edge <= value))},
+				    WithBands = List.Accumulate(Record.FieldNames(Bands), Renamed, (state, name) =>
+				        let def = Record.Field(Bands, name)
+				        in Table.AddColumn(state, def[Band], (row) => BandOf(Record.Field(row, def[Column]), def), type text)),
+
+				    // Integrity checks against the saved model metadata.
+				    Info = #"Credit Model Info"{0},
+				    Threshold = Info[Decision Threshold],
+				    Tier1Upper = 0.15,   // src/risk_intelligence_engine.py: Tier 1 if score < 0.15
+				    TierOf = (p as number) as text =>
+				        if p < Tier1Upper then "Tier 1 (Prime)"
+				        else if p < Threshold then "Tier 2 (Moderate)"
+				        else "Tier 3 (High Default Risk)",
+				    ClassViolations = Table.RowCount(Table.SelectRows(WithBands, each
+				        [Predicted Class] <> (if [Predicted Default Probability] >= Threshold then 1 else 0))),
+				    TierViolations = Table.RowCount(Table.SelectRows(WithBands, each
+				        [Risk Tier] <> TierOf([Predicted Default Probability]))),
+				    HeldOutRows = Table.RowCount(Table.SelectRows(WithBands, each [Model Partition] = "held_out_test")),
+				    TrainRows = Table.RowCount(Table.SelectRows(WithBands, each [Model Partition] = "train_in_sample")),
+				    Checked =
+				        if ClassViolations > 0 then
+				            error Error.Record("Predicted class mismatch", "Rows whose predicted_class disagrees with the saved threshold.", ClassViolations)
+				        else if TierViolations > 0 then
+				            error Error.Record("Risk tier mismatch", "Rows whose risk_tier disagrees with the established tier rules.", TierViolations)
+				        else if HeldOutRows <> Info[Test Records] or TrainRows <> Info[Train Records]
+				            or HeldOutRows + TrainRows <> Table.RowCount(WithBands) then
+				            error Error.Record("Partition mismatch", "Export partitions do not match credit_risk_metadata.json.",
+				                [held_out_test = HeldOutRows, train_in_sample = TrainRows, expected_test = Info[Test Records], expected_train = Info[Train Records]])
+				        else
+				            WithBands
+				in
+				    Checked
+
+	annotation PBI_ResultType = Table

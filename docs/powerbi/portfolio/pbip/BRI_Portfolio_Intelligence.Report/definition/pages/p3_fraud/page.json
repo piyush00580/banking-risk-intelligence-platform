@@ -1,0 +1,2160 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "p3_fraud",
+  "displayName": "Fraud intelligence",
+  "displayOption": "FitToPage",
+  "height": 720,
+  "width": 1280,
+  "objects": {
+    "background": [
+      {
+        "properties": {
+          "color": {
+            "solid": {
+              "color": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'#F6F2E9'"
+                  }
+                }
+              }
+            }
+          },
+          "transparency": {
+            "expr": {
+              "Literal": {
+                "Value": "0D"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "outspace": [
+      {
+        "properties": {
+          "color": {
+            "solid": {
+              "color": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'#EFEADF'"
+                  }
+                }
+              }
+            }
+          },
+          "transparency": {
+            "expr": {
+              "Literal": {
+                "Value": "0D"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "visualInteractions": [
+    {
+      "source": "scope",
+      "target": "kpi_1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "scope",
+      "target": "kpi_2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "scope",
+      "target": "kpi_3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "scope",
+      "target": "kpi_4",
+      "type": "NoFilter"
+    },
+    {
+      "source": "scope",
+      "target": "kpi_5",
+      "type": "NoFilter"
+    },
+    {
+      "source": "scope",
+      "target": "kpi_6",
+      "type": "NoFilter"
+    },
+    {
+      "source": "scope",
+      "target": "kpi_7",
+      "type": "NoFilter"
+    },
+    {
+      "source": "scope",
+      "target": "kpi_8",
+      "type": "NoFilter"
+    },
+    {
+      "source": "scope",
+      "target": "kpi_9",
+      "type": "NoFilter"
+    },
+    {
+      "source": "scope",
+      "target": "kpi_10",
+      "type": "NoFilter"
+    },
+    {
+      "source": "scope",
+      "target": "class_separation",
+      "type": "NoFilter"
+    },
+    {
+      "source": "scope",
+      "target": "categories",
+      "type": "NoFilter"
+    },
+    {
+      "source": "scope",
+      "target": "confusion",
+      "type": "NoFilter"
+    },
+    {
+      "source": "scope",
+      "target": "error_1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "scope",
+      "target": "error_2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "scope",
+      "target": "error_3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "scope",
+      "target": "error_4",
+      "type": "NoFilter"
+    },
+    {
+      "source": "scope",
+      "target": "kpi_check",
+      "type": "NoFilter"
+    },
+    {
+      "source": "scope",
+      "target": "threshold_check",
+      "type": "NoFilter"
+    },
+    {
+      "source": "scope",
+      "target": "filter_notice",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_1",
+      "target": "scope",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_1",
+      "target": "kpi_2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_1",
+      "target": "kpi_3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_1",
+      "target": "kpi_4",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_1",
+      "target": "kpi_5",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_1",
+      "target": "kpi_6",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_1",
+      "target": "kpi_7",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_1",
+      "target": "kpi_8",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_1",
+      "target": "kpi_9",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_1",
+      "target": "kpi_10",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_1",
+      "target": "class_separation",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_1",
+      "target": "categories",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_1",
+      "target": "confusion",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_1",
+      "target": "error_1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_1",
+      "target": "error_2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_1",
+      "target": "error_3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_1",
+      "target": "error_4",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_1",
+      "target": "kpi_check",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_1",
+      "target": "threshold_check",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_1",
+      "target": "filter_notice",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_2",
+      "target": "scope",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_2",
+      "target": "kpi_1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_2",
+      "target": "kpi_3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_2",
+      "target": "kpi_4",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_2",
+      "target": "kpi_5",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_2",
+      "target": "kpi_6",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_2",
+      "target": "kpi_7",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_2",
+      "target": "kpi_8",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_2",
+      "target": "kpi_9",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_2",
+      "target": "kpi_10",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_2",
+      "target": "class_separation",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_2",
+      "target": "categories",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_2",
+      "target": "confusion",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_2",
+      "target": "error_1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_2",
+      "target": "error_2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_2",
+      "target": "error_3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_2",
+      "target": "error_4",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_2",
+      "target": "kpi_check",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_2",
+      "target": "threshold_check",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_2",
+      "target": "filter_notice",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_3",
+      "target": "scope",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_3",
+      "target": "kpi_1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_3",
+      "target": "kpi_2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_3",
+      "target": "kpi_4",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_3",
+      "target": "kpi_5",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_3",
+      "target": "kpi_6",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_3",
+      "target": "kpi_7",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_3",
+      "target": "kpi_8",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_3",
+      "target": "kpi_9",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_3",
+      "target": "kpi_10",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_3",
+      "target": "class_separation",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_3",
+      "target": "categories",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_3",
+      "target": "confusion",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_3",
+      "target": "error_1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_3",
+      "target": "error_2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_3",
+      "target": "error_3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_3",
+      "target": "error_4",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_3",
+      "target": "kpi_check",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_3",
+      "target": "threshold_check",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_3",
+      "target": "filter_notice",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_4",
+      "target": "scope",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_4",
+      "target": "kpi_1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_4",
+      "target": "kpi_2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_4",
+      "target": "kpi_3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_4",
+      "target": "kpi_5",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_4",
+      "target": "kpi_6",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_4",
+      "target": "kpi_7",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_4",
+      "target": "kpi_8",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_4",
+      "target": "kpi_9",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_4",
+      "target": "kpi_10",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_4",
+      "target": "class_separation",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_4",
+      "target": "categories",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_4",
+      "target": "confusion",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_4",
+      "target": "error_1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_4",
+      "target": "error_2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_4",
+      "target": "error_3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_4",
+      "target": "error_4",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_4",
+      "target": "kpi_check",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_4",
+      "target": "threshold_check",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_4",
+      "target": "filter_notice",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_5",
+      "target": "scope",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_5",
+      "target": "kpi_1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_5",
+      "target": "kpi_2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_5",
+      "target": "kpi_3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_5",
+      "target": "kpi_4",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_5",
+      "target": "kpi_6",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_5",
+      "target": "kpi_7",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_5",
+      "target": "kpi_8",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_5",
+      "target": "kpi_9",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_5",
+      "target": "kpi_10",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_5",
+      "target": "class_separation",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_5",
+      "target": "categories",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_5",
+      "target": "confusion",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_5",
+      "target": "error_1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_5",
+      "target": "error_2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_5",
+      "target": "error_3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_5",
+      "target": "error_4",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_5",
+      "target": "kpi_check",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_5",
+      "target": "threshold_check",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_5",
+      "target": "filter_notice",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_6",
+      "target": "scope",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_6",
+      "target": "kpi_1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_6",
+      "target": "kpi_2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_6",
+      "target": "kpi_3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_6",
+      "target": "kpi_4",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_6",
+      "target": "kpi_5",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_6",
+      "target": "kpi_7",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_6",
+      "target": "kpi_8",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_6",
+      "target": "kpi_9",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_6",
+      "target": "kpi_10",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_6",
+      "target": "class_separation",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_6",
+      "target": "categories",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_6",
+      "target": "confusion",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_6",
+      "target": "error_1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_6",
+      "target": "error_2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_6",
+      "target": "error_3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_6",
+      "target": "error_4",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_6",
+      "target": "kpi_check",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_6",
+      "target": "threshold_check",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_6",
+      "target": "filter_notice",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_7",
+      "target": "scope",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_7",
+      "target": "kpi_1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_7",
+      "target": "kpi_2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_7",
+      "target": "kpi_3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_7",
+      "target": "kpi_4",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_7",
+      "target": "kpi_5",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_7",
+      "target": "kpi_6",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_7",
+      "target": "kpi_8",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_7",
+      "target": "kpi_9",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_7",
+      "target": "kpi_10",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_7",
+      "target": "class_separation",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_7",
+      "target": "categories",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_7",
+      "target": "confusion",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_7",
+      "target": "error_1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_7",
+      "target": "error_2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_7",
+      "target": "error_3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_7",
+      "target": "error_4",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_7",
+      "target": "kpi_check",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_7",
+      "target": "threshold_check",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_7",
+      "target": "filter_notice",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_8",
+      "target": "scope",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_8",
+      "target": "kpi_1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_8",
+      "target": "kpi_2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_8",
+      "target": "kpi_3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_8",
+      "target": "kpi_4",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_8",
+      "target": "kpi_5",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_8",
+      "target": "kpi_6",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_8",
+      "target": "kpi_7",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_8",
+      "target": "kpi_9",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_8",
+      "target": "kpi_10",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_8",
+      "target": "class_separation",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_8",
+      "target": "categories",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_8",
+      "target": "confusion",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_8",
+      "target": "error_1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_8",
+      "target": "error_2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_8",
+      "target": "error_3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_8",
+      "target": "error_4",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_8",
+      "target": "kpi_check",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_8",
+      "target": "threshold_check",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_8",
+      "target": "filter_notice",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_9",
+      "target": "scope",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_9",
+      "target": "kpi_1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_9",
+      "target": "kpi_2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_9",
+      "target": "kpi_3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_9",
+      "target": "kpi_4",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_9",
+      "target": "kpi_5",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_9",
+      "target": "kpi_6",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_9",
+      "target": "kpi_7",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_9",
+      "target": "kpi_8",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_9",
+      "target": "kpi_10",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_9",
+      "target": "class_separation",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_9",
+      "target": "categories",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_9",
+      "target": "confusion",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_9",
+      "target": "error_1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_9",
+      "target": "error_2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_9",
+      "target": "error_3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_9",
+      "target": "error_4",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_9",
+      "target": "kpi_check",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_9",
+      "target": "threshold_check",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_9",
+      "target": "filter_notice",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_10",
+      "target": "scope",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_10",
+      "target": "kpi_1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_10",
+      "target": "kpi_2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_10",
+      "target": "kpi_3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_10",
+      "target": "kpi_4",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_10",
+      "target": "kpi_5",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_10",
+      "target": "kpi_6",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_10",
+      "target": "kpi_7",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_10",
+      "target": "kpi_8",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_10",
+      "target": "kpi_9",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_10",
+      "target": "class_separation",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_10",
+      "target": "categories",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_10",
+      "target": "confusion",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_10",
+      "target": "error_1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_10",
+      "target": "error_2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_10",
+      "target": "error_3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_10",
+      "target": "error_4",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_10",
+      "target": "kpi_check",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_10",
+      "target": "threshold_check",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_10",
+      "target": "filter_notice",
+      "type": "NoFilter"
+    },
+    {
+      "source": "class_separation",
+      "target": "scope",
+      "type": "NoFilter"
+    },
+    {
+      "source": "class_separation",
+      "target": "kpi_1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "class_separation",
+      "target": "kpi_2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "class_separation",
+      "target": "kpi_3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "class_separation",
+      "target": "kpi_4",
+      "type": "NoFilter"
+    },
+    {
+      "source": "class_separation",
+      "target": "kpi_5",
+      "type": "NoFilter"
+    },
+    {
+      "source": "class_separation",
+      "target": "kpi_6",
+      "type": "NoFilter"
+    },
+    {
+      "source": "class_separation",
+      "target": "kpi_7",
+      "type": "NoFilter"
+    },
+    {
+      "source": "class_separation",
+      "target": "kpi_8",
+      "type": "NoFilter"
+    },
+    {
+      "source": "class_separation",
+      "target": "kpi_9",
+      "type": "NoFilter"
+    },
+    {
+      "source": "class_separation",
+      "target": "kpi_10",
+      "type": "NoFilter"
+    },
+    {
+      "source": "class_separation",
+      "target": "categories",
+      "type": "NoFilter"
+    },
+    {
+      "source": "class_separation",
+      "target": "confusion",
+      "type": "NoFilter"
+    },
+    {
+      "source": "class_separation",
+      "target": "error_1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "class_separation",
+      "target": "error_2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "class_separation",
+      "target": "error_3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "class_separation",
+      "target": "error_4",
+      "type": "NoFilter"
+    },
+    {
+      "source": "class_separation",
+      "target": "kpi_check",
+      "type": "NoFilter"
+    },
+    {
+      "source": "class_separation",
+      "target": "threshold_check",
+      "type": "NoFilter"
+    },
+    {
+      "source": "class_separation",
+      "target": "filter_notice",
+      "type": "NoFilter"
+    },
+    {
+      "source": "categories",
+      "target": "scope",
+      "type": "NoFilter"
+    },
+    {
+      "source": "categories",
+      "target": "kpi_1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "categories",
+      "target": "kpi_2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "categories",
+      "target": "kpi_3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "categories",
+      "target": "kpi_4",
+      "type": "NoFilter"
+    },
+    {
+      "source": "categories",
+      "target": "kpi_5",
+      "type": "NoFilter"
+    },
+    {
+      "source": "categories",
+      "target": "kpi_6",
+      "type": "NoFilter"
+    },
+    {
+      "source": "categories",
+      "target": "kpi_7",
+      "type": "NoFilter"
+    },
+    {
+      "source": "categories",
+      "target": "kpi_8",
+      "type": "NoFilter"
+    },
+    {
+      "source": "categories",
+      "target": "kpi_9",
+      "type": "NoFilter"
+    },
+    {
+      "source": "categories",
+      "target": "kpi_10",
+      "type": "NoFilter"
+    },
+    {
+      "source": "categories",
+      "target": "class_separation",
+      "type": "NoFilter"
+    },
+    {
+      "source": "categories",
+      "target": "confusion",
+      "type": "NoFilter"
+    },
+    {
+      "source": "categories",
+      "target": "error_1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "categories",
+      "target": "error_2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "categories",
+      "target": "error_3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "categories",
+      "target": "error_4",
+      "type": "NoFilter"
+    },
+    {
+      "source": "categories",
+      "target": "kpi_check",
+      "type": "NoFilter"
+    },
+    {
+      "source": "categories",
+      "target": "threshold_check",
+      "type": "NoFilter"
+    },
+    {
+      "source": "categories",
+      "target": "filter_notice",
+      "type": "NoFilter"
+    },
+    {
+      "source": "confusion",
+      "target": "scope",
+      "type": "NoFilter"
+    },
+    {
+      "source": "confusion",
+      "target": "kpi_1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "confusion",
+      "target": "kpi_2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "confusion",
+      "target": "kpi_3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "confusion",
+      "target": "kpi_4",
+      "type": "NoFilter"
+    },
+    {
+      "source": "confusion",
+      "target": "kpi_5",
+      "type": "NoFilter"
+    },
+    {
+      "source": "confusion",
+      "target": "kpi_6",
+      "type": "NoFilter"
+    },
+    {
+      "source": "confusion",
+      "target": "kpi_7",
+      "type": "NoFilter"
+    },
+    {
+      "source": "confusion",
+      "target": "kpi_8",
+      "type": "NoFilter"
+    },
+    {
+      "source": "confusion",
+      "target": "kpi_9",
+      "type": "NoFilter"
+    },
+    {
+      "source": "confusion",
+      "target": "kpi_10",
+      "type": "NoFilter"
+    },
+    {
+      "source": "confusion",
+      "target": "class_separation",
+      "type": "NoFilter"
+    },
+    {
+      "source": "confusion",
+      "target": "categories",
+      "type": "NoFilter"
+    },
+    {
+      "source": "confusion",
+      "target": "error_1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "confusion",
+      "target": "error_2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "confusion",
+      "target": "error_3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "confusion",
+      "target": "error_4",
+      "type": "NoFilter"
+    },
+    {
+      "source": "confusion",
+      "target": "kpi_check",
+      "type": "NoFilter"
+    },
+    {
+      "source": "confusion",
+      "target": "threshold_check",
+      "type": "NoFilter"
+    },
+    {
+      "source": "confusion",
+      "target": "filter_notice",
+      "type": "NoFilter"
+    },
+    {
+      "source": "error_1",
+      "target": "scope",
+      "type": "NoFilter"
+    },
+    {
+      "source": "error_1",
+      "target": "kpi_1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "error_1",
+      "target": "kpi_2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "error_1",
+      "target": "kpi_3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "error_1",
+      "target": "kpi_4",
+      "type": "NoFilter"
+    },
+    {
+      "source": "error_1",
+      "target": "kpi_5",
+      "type": "NoFilter"
+    },
+    {
+      "source": "error_1",
+      "target": "kpi_6",
+      "type": "NoFilter"
+    },
+    {
+      "source": "error_1",
+      "target": "kpi_7",
+      "type": "NoFilter"
+    },
+    {
+      "source": "error_1",
+      "target": "kpi_8",
+      "type": "NoFilter"
+    },
+    {
+      "source": "error_1",
+      "target": "kpi_9",
+      "type": "NoFilter"
+    },
+    {
+      "source": "error_1",
+      "target": "kpi_10",
+      "type": "NoFilter"
+    },
+    {
+      "source": "error_1",
+      "target": "class_separation",
+      "type": "NoFilter"
+    },
+    {
+      "source": "error_1",
+      "target": "categories",
+      "type": "NoFilter"
+    },
+    {
+      "source": "error_1",
+      "target": "confusion",
+      "type": "NoFilter"
+    },
+    {
+      "source": "error_1",
+      "target": "error_2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "error_1",
+      "target": "error_3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "error_1",
+      "target": "error_4",
+      "type": "NoFilter"
+    },
+    {
+      "source": "error_1",
+      "target": "kpi_check",
+      "type": "NoFilter"
+    },
+    {
+      "source": "error_1",
+      "target": "threshold_check",
+      "type": "NoFilter"
+    },
+    {
+      "source": "error_1",
+      "target": "filter_notice",
+      "type": "NoFilter"
+    },
+    {
+      "source": "error_2",
+      "target": "scope",
+      "type": "NoFilter"
+    },
+    {
+      "source": "error_2",
+      "target": "kpi_1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "error_2",
+      "target": "kpi_2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "error_2",
+      "target": "kpi_3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "error_2",
+      "target": "kpi_4",
+      "type": "NoFilter"
+    },
+    {
+      "source": "error_2",
+      "target": "kpi_5",
+      "type": "NoFilter"
+    },
+    {
+      "source": "error_2",
+      "target": "kpi_6",
+      "type": "NoFilter"
+    },
+    {
+      "source": "error_2",
+      "target": "kpi_7",
+      "type": "NoFilter"
+    },
+    {
+      "source": "error_2",
+      "target": "kpi_8",
+      "type": "NoFilter"
+    },
+    {
+      "source": "error_2",
+      "target": "kpi_9",
+      "type": "NoFilter"
+    },
+    {
+      "source": "error_2",
+      "target": "kpi_10",
+      "type": "NoFilter"
+    },
+    {
+      "source": "error_2",
+      "target": "class_separation",
+      "type": "NoFilter"
+    },
+    {
+      "source": "error_2",
+      "target": "categories",
+      "type": "NoFilter"
+    },
+    {
+      "source": "error_2",
+      "target": "confusion",
+      "type": "NoFilter"
+    },
+    {
+      "source": "error_2",
+      "target": "error_1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "error_2",
+      "target": "error_3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "error_2",
+      "target": "error_4",
+      "type": "NoFilter"
+    },
+    {
+      "source": "error_2",
+      "target": "kpi_check",
+      "type": "NoFilter"
+    },
+    {
+      "source": "error_2",
+      "target": "threshold_check",
+      "type": "NoFilter"
+    },
+    {
+      "source": "error_2",
+      "target": "filter_notice",
+      "type": "NoFilter"
+    },
+    {
+      "source": "error_3",
+      "target": "scope",
+      "type": "NoFilter"
+    },
+    {
+      "source": "error_3",
+      "target": "kpi_1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "error_3",
+      "target": "kpi_2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "error_3",
+      "target": "kpi_3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "error_3",
+      "target": "kpi_4",
+      "type": "NoFilter"
+    },
+    {
+      "source": "error_3",
+      "target": "kpi_5",
+      "type": "NoFilter"
+    },
+    {
+      "source": "error_3",
+      "target": "kpi_6",
+      "type": "NoFilter"
+    },
+    {
+      "source": "error_3",
+      "target": "kpi_7",
+      "type": "NoFilter"
+    },
+    {
+      "source": "error_3",
+      "target": "kpi_8",
+      "type": "NoFilter"
+    },
+    {
+      "source": "error_3",
+      "target": "kpi_9",
+      "type": "NoFilter"
+    },
+    {
+      "source": "error_3",
+      "target": "kpi_10",
+      "type": "NoFilter"
+    },
+    {
+      "source": "error_3",
+      "target": "class_separation",
+      "type": "NoFilter"
+    },
+    {
+      "source": "error_3",
+      "target": "categories",
+      "type": "NoFilter"
+    },
+    {
+      "source": "error_3",
+      "target": "confusion",
+      "type": "NoFilter"
+    },
+    {
+      "source": "error_3",
+      "target": "error_1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "error_3",
+      "target": "error_2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "error_3",
+      "target": "error_4",
+      "type": "NoFilter"
+    },
+    {
+      "source": "error_3",
+      "target": "kpi_check",
+      "type": "NoFilter"
+    },
+    {
+      "source": "error_3",
+      "target": "threshold_check",
+      "type": "NoFilter"
+    },
+    {
+      "source": "error_3",
+      "target": "filter_notice",
+      "type": "NoFilter"
+    },
+    {
+      "source": "error_4",
+      "target": "scope",
+      "type": "NoFilter"
+    },
+    {
+      "source": "error_4",
+      "target": "kpi_1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "error_4",
+      "target": "kpi_2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "error_4",
+      "target": "kpi_3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "error_4",
+      "target": "kpi_4",
+      "type": "NoFilter"
+    },
+    {
+      "source": "error_4",
+      "target": "kpi_5",
+      "type": "NoFilter"
+    },
+    {
+      "source": "error_4",
+      "target": "kpi_6",
+      "type": "NoFilter"
+    },
+    {
+      "source": "error_4",
+      "target": "kpi_7",
+      "type": "NoFilter"
+    },
+    {
+      "source": "error_4",
+      "target": "kpi_8",
+      "type": "NoFilter"
+    },
+    {
+      "source": "error_4",
+      "target": "kpi_9",
+      "type": "NoFilter"
+    },
+    {
+      "source": "error_4",
+      "target": "kpi_10",
+      "type": "NoFilter"
+    },
+    {
+      "source": "error_4",
+      "target": "class_separation",
+      "type": "NoFilter"
+    },
+    {
+      "source": "error_4",
+      "target": "categories",
+      "type": "NoFilter"
+    },
+    {
+      "source": "error_4",
+      "target": "confusion",
+      "type": "NoFilter"
+    },
+    {
+      "source": "error_4",
+      "target": "error_1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "error_4",
+      "target": "error_2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "error_4",
+      "target": "error_3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "error_4",
+      "target": "kpi_check",
+      "type": "NoFilter"
+    },
+    {
+      "source": "error_4",
+      "target": "threshold_check",
+      "type": "NoFilter"
+    },
+    {
+      "source": "error_4",
+      "target": "filter_notice",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_check",
+      "target": "scope",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_check",
+      "target": "kpi_1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_check",
+      "target": "kpi_2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_check",
+      "target": "kpi_3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_check",
+      "target": "kpi_4",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_check",
+      "target": "kpi_5",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_check",
+      "target": "kpi_6",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_check",
+      "target": "kpi_7",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_check",
+      "target": "kpi_8",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_check",
+      "target": "kpi_9",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_check",
+      "target": "kpi_10",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_check",
+      "target": "class_separation",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_check",
+      "target": "categories",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_check",
+      "target": "confusion",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_check",
+      "target": "error_1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_check",
+      "target": "error_2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_check",
+      "target": "error_3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_check",
+      "target": "error_4",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_check",
+      "target": "threshold_check",
+      "type": "NoFilter"
+    },
+    {
+      "source": "kpi_check",
+      "target": "filter_notice",
+      "type": "NoFilter"
+    },
+    {
+      "source": "threshold_check",
+      "target": "scope",
+      "type": "NoFilter"
+    },
+    {
+      "source": "threshold_check",
+      "target": "kpi_1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "threshold_check",
+      "target": "kpi_2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "threshold_check",
+      "target": "kpi_3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "threshold_check",
+      "target": "kpi_4",
+      "type": "NoFilter"
+    },
+    {
+      "source": "threshold_check",
+      "target": "kpi_5",
+      "type": "NoFilter"
+    },
+    {
+      "source": "threshold_check",
+      "target": "kpi_6",
+      "type": "NoFilter"
+    },
+    {
+      "source": "threshold_check",
+      "target": "kpi_7",
+      "type": "NoFilter"
+    },
+    {
+      "source": "threshold_check",
+      "target": "kpi_8",
+      "type": "NoFilter"
+    },
+    {
+      "source": "threshold_check",
+      "target": "kpi_9",
+      "type": "NoFilter"
+    },
+    {
+      "source": "threshold_check",
+      "target": "kpi_10",
+      "type": "NoFilter"
+    },
+    {
+      "source": "threshold_check",
+      "target": "class_separation",
+      "type": "NoFilter"
+    },
+    {
+      "source": "threshold_check",
+      "target": "categories",
+      "type": "NoFilter"
+    },
+    {
+      "source": "threshold_check",
+      "target": "confusion",
+      "type": "NoFilter"
+    },
+    {
+      "source": "threshold_check",
+      "target": "error_1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "threshold_check",
+      "target": "error_2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "threshold_check",
+      "target": "error_3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "threshold_check",
+      "target": "error_4",
+      "type": "NoFilter"
+    },
+    {
+      "source": "threshold_check",
+      "target": "kpi_check",
+      "type": "NoFilter"
+    },
+    {
+      "source": "threshold_check",
+      "target": "filter_notice",
+      "type": "NoFilter"
+    },
+    {
+      "source": "filter_notice",
+      "target": "scope",
+      "type": "NoFilter"
+    },
+    {
+      "source": "filter_notice",
+      "target": "kpi_1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "filter_notice",
+      "target": "kpi_2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "filter_notice",
+      "target": "kpi_3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "filter_notice",
+      "target": "kpi_4",
+      "type": "NoFilter"
+    },
+    {
+      "source": "filter_notice",
+      "target": "kpi_5",
+      "type": "NoFilter"
+    },
+    {
+      "source": "filter_notice",
+      "target": "kpi_6",
+      "type": "NoFilter"
+    },
+    {
+      "source": "filter_notice",
+      "target": "kpi_7",
+      "type": "NoFilter"
+    },
+    {
+      "source": "filter_notice",
+      "target": "kpi_8",
+      "type": "NoFilter"
+    },
+    {
+      "source": "filter_notice",
+      "target": "kpi_9",
+      "type": "NoFilter"
+    },
+    {
+      "source": "filter_notice",
+      "target": "kpi_10",
+      "type": "NoFilter"
+    },
+    {
+      "source": "filter_notice",
+      "target": "class_separation",
+      "type": "NoFilter"
+    },
+    {
+      "source": "filter_notice",
+      "target": "categories",
+      "type": "NoFilter"
+    },
+    {
+      "source": "filter_notice",
+      "target": "confusion",
+      "type": "NoFilter"
+    },
+    {
+      "source": "filter_notice",
+      "target": "error_1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "filter_notice",
+      "target": "error_2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "filter_notice",
+      "target": "error_3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "filter_notice",
+      "target": "error_4",
+      "type": "NoFilter"
+    },
+    {
+      "source": "filter_notice",
+      "target": "kpi_check",
+      "type": "NoFilter"
+    },
+    {
+      "source": "filter_notice",
+      "target": "threshold_check",
+      "type": "NoFilter"
+    }
+  ]
+}

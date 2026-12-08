@@ -1,0 +1,35 @@
+table 'Prior Default'
+	lineageTag: 5d47b4e4-0277-55da-95e1-c7aab09c978b
+
+	column 'Prior Default Code'
+		dataType: string
+		lineageTag: 2ac38a52-afe5-54e8-8beb-5cc39b5554ff
+		summarizeBy: none
+		sourceColumn: Prior Default Code
+
+		annotation SummarizationSetBy = User
+
+	column 'Prior Default on File'
+		dataType: string
+		lineageTag: fc8654c3-e45f-59df-9eb8-82a9d4cb4076
+		summarizeBy: none
+		sourceColumn: Prior Default on File
+		sortByColumn: 'Prior Default Order'
+
+		annotation SummarizationSetBy = User
+
+	column 'Prior Default Order'
+		dataType: int64
+		lineageTag: d2f5e7e8-6ba0-5b94-a7eb-a3c88b2c306a
+		summarizeBy: none
+		sourceColumn: Prior Default Order
+
+		annotation SummarizationSetBy = User
+
+	partition 'Prior Default' = m
+		mode: import
+		source =
+				#table(type table [#"Prior Default Code" = text, #"Prior Default on File" = text, #"Prior Default Order" = Int64.Type],
+				    {{"N", "No prior default", 1}, {"Y", "Prior default on file", 2}})
+
+	annotation PBI_ResultType = Table
